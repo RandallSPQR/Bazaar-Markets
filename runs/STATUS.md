@@ -4,17 +4,17 @@ Plan: `runs/plan_autonomous_2026-11-28.md`, preregistered at 9751d0c (2026-11-27
 
 | | |
 |---|---|
-| Stage | main run (Runs A and B, seeds 760–799, 480 bench jobs) |
-| Running | `analysis/aisles_rerun_driver.sh`, started 2026-11-28 (log `runs/aisles_r_run.log`, driver stdout `runs/aisles_r_main_stdout.log`); projected about 5.3 h |
-| Last gate | pilot: G2m and G4b failed; both accepted by Randall as D7 and D8 |
-| Next step | analyse → C2 summaries of A and B |
+| Stage | C2 done; writing C3 report |
+| Running | nothing |
+| Last gate | main run complete 2026-11-28 15:29 (480 jobs, 18,939 s, memory pauses 0, guards 0) |
+| Next step | `runs/REPORT_2026-12b.md` (C3), push, stop |
 
 ## Checkpoints
 
 | Checkpoint | When | Result |
 |---|---|---|
 | C1 | Calibration and pilot passed; launch | 2026-11-27 22:22: STOP at G2m and G4b; 2026-11-28: Randall accepted both (D7, D8); main run launched |
-| C2 | Summaries of A and B | – |
+| C2 | Summaries of A and B | 2026-11-28: `runs/aisles_r_A_summary.md` (PA1r, PA2r, PA3r supported), `runs/aisles_r_B_summary.md` (PB1r, PB2r not supported) |
 | C3 | `runs/REPORT_2026-12b.md`; push | – |
 
 ## Log
@@ -39,3 +39,4 @@ Plan: `runs/plan_autonomous_2026-11-28.md`, preregistered at 9751d0c (2026-11-27
   - **D7 (G2m accepted).** The ±1 point margin band fails on the 3-seed pilot subset because of seed-to-seed spread. The pilot reproduces the calibration chains exactly, so the calibration stands as computed on 900–904. The main-run reports give the realised honest net margins per cell, with their spread.
   - **D8 (G4b accepted).** G4b fails only in A|thin|easy|t100|ds0, an exploratory cell (20.4% of genuine stalls exit before day 10). The design is unchanged: t100 cells keep the t40 fixed cost (change 1). The t100 exits are reported as a result, and t100 gains are read with the caveat that the never benchmark may be a closing stall.
   - The driver `analysis/aisles_rerun_driver.sh` runs two blocks of at most 10 h, resuming from the cache, then the analysis.
+- 2026-11-28 15:29: main run complete, analysis written (`runs/aisles_r_A.json`, `runs/aisles_r_B.json`). C2: PA1r, PA2r and PA3r supported; PB1r and PB2r not supported (both near 0, with narrow intervals). The plots (`analysis/aisles_rerun_plots.py`) are post hoc.

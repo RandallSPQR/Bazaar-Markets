@@ -1,0 +1,56 @@
+block 1 start 2026-11-28 10:13:27
+2026-11-28 10:13:28 run record {"code_dirty": false, "command": "/Users/randallbennington/Bazaar Markets/analysis/aisles_rerun.py --phase run --runs A,B --max-secs 36000 --tests engine 1.3.1 unchanged; tests/test_v130.py + tests/test_v131.py 29 passed; full suite 1901 passed at 9023acf", "commit": "097366b", "engine": "1.3.1", "numpy": "2.5.4", "phase": "run A,B", "platform": "macOS-27.2.1-arm64-arm-64bit", "python": "3.12.7", "script_sha256": "b67dd1b019494712af307fe96d3228227e7c06eee53d4ac897f274a81dd90d0f", "started": "2026-11-28 10:13:28", "tests": "engine 1.3.1 unchanged; tests/test_v130.py + tests/test_v131.py 29 passed; full suite 1901 passed at 9023acf", "workers": 7}
+2026-11-28 10:13:28 480 jobs, 480 to run (0 cached); workers 7; load [2.62, 2.21, 2.15]; memory {'swap_free_mb': 906.81, 'free_pct': 77}
+2026-11-28 10:22:46 10/480 jobs, 558 s, load [8.26, 7.18, 4.98], memory {'swap_free_mb': 906.81, 'free_pct': 76}
+2026-11-28 10:27:38 20/480 jobs, 850 s, load [8.07, 7.73, 5.87], memory {'swap_free_mb': 906.81, 'free_pct': 76}
+2026-11-28 10:34:56 30/480 jobs, 1288 s, load [11.93, 9.34, 7.27], memory {'swap_free_mb': 906.81, 'free_pct': 76}
+2026-11-28 10:38:58 40/480 jobs, 1530 s, load [10.53, 9.88, 7.99], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 10:44:55 50/480 jobs, 1887 s, load [16.79, 11.41, 9.19], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 10:49:01 60/480 jobs, 2132 s, load [9.2, 10.31, 9.27], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 10:53:52 70/480 jobs, 2424 s, load [9.91, 9.64, 9.25], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 11:00:52 80/480 jobs, 2844 s, load [10.38, 9.87, 9.57], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 11:08:50 90/480 jobs, 3322 s, load [11.99, 10.79, 9.94], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 11:16:21 100/480 jobs, 3773 s, load [9.6, 9.9, 9.72], memory {'swap_free_mb': 906.81, 'free_pct': 76}
+2026-11-28 11:21:43 110/480 jobs, 4095 s, load [12.19, 10.26, 9.89], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 11:27:41 120/480 jobs, 4453 s, load [10.37, 11.07, 10.5], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 11:32:56 130/480 jobs, 4768 s, load [11.15, 11.28, 10.77], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 11:38:30 140/480 jobs, 5102 s, load [9.52, 10.91, 10.79], memory {'swap_free_mb': 906.81, 'free_pct': 76}
+2026-11-28 11:45:13 150/480 jobs, 5505 s, load [11.03, 10.36, 10.52], memory {'swap_free_mb': 906.81, 'free_pct': 76}
+2026-11-28 11:50:23 160/480 jobs, 5815 s, load [8.37, 9.87, 10.32], memory {'swap_free_mb': 906.81, 'free_pct': 76}
+2026-11-28 12:00:12 170/480 jobs, 6404 s, load [9.97, 11.03, 10.95], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 12:06:48 180/480 jobs, 6800 s, load [10.19, 9.97, 10.41], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 12:15:40 190/480 jobs, 7332 s, load [9.46, 9.81, 10.08], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 12:21:30 200/480 jobs, 7682 s, load [11.86, 10.0, 9.98], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 12:29:01 210/480 jobs, 8133 s, load [10.75, 9.91, 9.84], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 12:35:45 220/480 jobs, 8537 s, load [12.77, 10.43, 9.96], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 12:41:15 230/480 jobs, 8867 s, load [8.76, 9.2, 9.5], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 12:49:18 240/480 jobs, 9349 s, load [11.96, 10.31, 9.92], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 12:56:26 250/480 jobs, 9778 s, load [17.6, 13.22, 11.46], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 13:05:00 260/480 jobs, 10291 s, load [9.32, 10.6, 10.79], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 13:10:45 270/480 jobs, 10637 s, load [10.04, 9.93, 10.36], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 13:18:16 280/480 jobs, 11087 s, load [9.1, 8.88, 9.57], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 13:25:56 290/480 jobs, 11548 s, load [11.44, 9.76, 9.56], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 13:31:57 300/480 jobs, 11909 s, load [10.79, 9.45, 9.37], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 13:39:21 310/480 jobs, 12353 s, load [15.5, 10.72, 9.74], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 13:44:43 320/480 jobs, 12675 s, load [9.23, 9.63, 9.5], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 13:52:23 330/480 jobs, 13135 s, load [9.27, 9.33, 9.42], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 13:57:49 340/480 jobs, 13461 s, load [15.17, 10.52, 9.82], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 14:04:35 350/480 jobs, 13866 s, load [10.32, 11.39, 10.68], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 14:09:36 360/480 jobs, 14168 s, load [9.07, 10.69, 10.58], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 14:16:19 370/480 jobs, 14570 s, load [10.89, 10.53, 10.4], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 14:23:09 380/480 jobs, 14981 s, load [8.57, 9.16, 9.73], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 14:27:46 390/480 jobs, 15258 s, load [8.27, 8.71, 9.36], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 14:33:51 400/480 jobs, 15623 s, load [8.76, 9.51, 9.68], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 14:41:56 410/480 jobs, 16108 s, load [9.21, 8.83, 9.21], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 14:49:20 420/480 jobs, 16552 s, load [8.26, 8.56, 8.98], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 14:55:51 430/480 jobs, 16943 s, load [8.37, 9.15, 9.24], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 15:01:47 440/480 jobs, 17299 s, load [8.66, 10.13, 9.84], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 15:11:08 450/480 jobs, 17860 s, load [8.22, 9.34, 9.67], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 15:17:19 460/480 jobs, 18231 s, load [9.1, 9.79, 9.82], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 15:24:10 470/480 jobs, 18642 s, load [8.52, 9.26, 9.59], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 15:29:07 480/480 jobs, 18939 s, load [6.4, 9.39, 9.72], memory {'swap_free_mb': 906.81, 'free_pct': 75}
+2026-11-28 15:29:07 run A,B: 480 jobs done, complete True, memory pauses 0
+all runs complete 2026-11-28 15:29:07
+2026-11-28 15:29:07 analyse A,B: 480 jobs in the cache; seeds {'A': [760, 761, 762, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779], 'B': [780, 781, 782, 783, 784, 785, 786, 787, 788, 789, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799]}
+2026-11-28 15:29:07 analysis written: runs/aisles_r_A.json, runs/aisles_r_B.json
+analysis done 2026-11-28 15:29:07
