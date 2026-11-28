@@ -4,16 +4,16 @@ Plan: `runs/plan_autonomous_2026-11-28.md`, preregistered at 9751d0c (2026-11-27
 
 | | |
 |---|---|
-| Stage | **STOP at pilot gates G2m and G4b**, waiting for Randall |
-| Running | nothing |
-| Last gate | pilot 2026-11-27 22:22: G1, G2a, G2b, G2c, G2e, G3 (5.25 h), G5, G6 pass; **G2m and G4b fail** (`runs/pilot_aisles_r.md`) |
-| Next step | Randall's decision on G2m and G4b (options in `runs/pilot_aisles_r.md`); then the main run, about 5.3 h |
+| Stage | main run (Runs A and B, seeds 760–799, 480 bench jobs) |
+| Running | `analysis/aisles_rerun_driver.sh`, started 2026-11-28 (log `runs/aisles_r_run.log`, driver stdout `runs/aisles_r_main_stdout.log`); projected about 5.3 h |
+| Last gate | pilot: G2m and G4b failed; both accepted by Randall as D7 and D8 |
+| Next step | analyse → C2 summaries of A and B |
 
 ## Checkpoints
 
 | Checkpoint | When | Result |
 |---|---|---|
-| C1 | Calibration and pilot passed; launch | 2026-11-27 22:22: **STOP** at G2m and G4b; no main-run chain run |
+| C1 | Calibration and pilot passed; launch | 2026-11-27 22:22: STOP at G2m and G4b; 2026-11-28: Randall accepted both (D7, D8); main run launched |
 | C2 | Summaries of A and B | – |
 | C3 | `runs/REPORT_2026-12b.md`; push | – |
 
@@ -35,3 +35,7 @@ Plan: `runs/plan_autonomous_2026-11-28.md`, preregistered at 9751d0c (2026-11-27
   - G4b fails in A|thin|easy|t100|ds0 (exploratory): 11/54 genuine stalls exit before day 10 (20.4%), and all 54 by day 30. At t100 the t40-calibrated fixed cost gives honest margins of −26% to −29%.
   - Every confirmatory cell passes G4b (≤ 1.9%). G3 projects 5.25 h.
   - No pipeline fix exists, so the plan's STOP rule applies. Options are in `runs/pilot_aisles_r.md`.
+- 2026-11-28, Randall: "Accept both, launch". Decided after the pilot and before any main-run chain.
+  - **D7 (G2m accepted).** The ±1 point margin band fails on the 3-seed pilot subset because of seed-to-seed spread. The pilot reproduces the calibration chains exactly, so the calibration stands as computed on 900–904. The main-run reports give the realised honest net margins per cell, with their spread.
+  - **D8 (G4b accepted).** G4b fails only in A|thin|easy|t100|ds0, an exploratory cell (20.4% of genuine stalls exit before day 10). The design is unchanged: t100 cells keep the t40 fixed cost (change 1). The t100 exits are reported as a result, and t100 gains are read with the caveat that the never benchmark may be a closing stall.
+  - The driver `analysis/aisles_rerun_driver.sh` runs two blocks of at most 10 h, resuming from the cache, then the analysis.
