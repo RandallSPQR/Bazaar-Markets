@@ -4,10 +4,10 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 | | |
 |---|---|
-| Stage | 2 (bank v2.1): G1 running |
-| Running | `analysis/state_bank_v21.py --phase g1` (log `runs/state_bank_v21/state_bank_v21_run.log`) |
+| Stage | 2 (bank v2.1): G1 running; Stage 4 harness built; engine 1.3.2 and the Stage 3 script committed |
+| Running | `analysis/state_bank_v21.py --phase g1` (log `runs/state_bank_v21/state_bank_v21_run.log`); full test suite at 1.3.2 (`runs/tests_132.log`) |
 | Last gate | none yet |
-| Next step | G1, G2-id, G3, G5 on 5 states |
+| Next step | G1, G2-id, G3, G5 on 5 states; then the Stage 3 pilot (A1 first) |
 
 ## Checkpoints
 
@@ -40,3 +40,6 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 - 2026-11-30, **deviation D1 of plan 2026-12-01** (Randall, before any Stage 5 result or LLM call; text in the plan's Deviations section): the main run is F2 on the 150 private states only (full and reduced); the public split's per-state results come from the pilot's 40 states; F1 runs in the pilot only (frame effect exploratory, from the pilot); the pilot and the main run use each provider's batch API where available, the quiz stays live; `--dry-run-cost` re-run with these at C4.
 - 2026-11-30, Randall: build the Stage 4 harness while the CPU runs. Each CPU stage keeps its own 14 h G3 gate (Stage 3: cut to 15 seeds, otherwise STOP); if time is short, Stage 2 first, then A1; A3 may move to Week 3.
 - 2026-11-30 13:54: G1 started with `--min-swap-mb 0` (free-memory floor 15% kept, as in plan 2026-11-28's runs). The first launch paused on the swap floor (417 MB free swap, 44% free memory).
+- 2026-11-30: Stage 4 harness committed (39630f6): `agents/bank_seller.py`, `agents/llm_providers.py`, `analysis/llm_battery.py`, `tests/test_battery_v1.py` (23 passed, mock transports), author brief `prompts/battery_v1/author_brief.md`, PLACEHOLDER `models.json` and `budget.json`. No LLM call made. Batch custom ids are hashes: bank state ids name hidden market factors.
+- 2026-11-30: engine 1.3.2 committed (fb6245d): `buyers.agent_share` (A1) and `buyers.too_good_to_be_true` (A3), plus the budget batch gate. Defaults reproduce 1.3.1 on four configs (digests made at 39630f6); `tests/test_v132.py` 12 passed; full suite running.
+- 2026-11-30: Stage 3 script committed (9f3f124) before any Stage 3 chain. Decisions the plan left open: A1 uses the reference market's buyer shares (tourist 0.4, local 0.3, expert 0.3), so s is a share of the 0.3 locals; PT1's shortfall = units bought from a stall below a claim the buyer received (the engine's below-Q_req share reported too); PT2 = copied originals' day-30 rating on − off (unrated 0.5), with − without the heuristic.
