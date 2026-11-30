@@ -7,7 +7,7 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 | Stage | **2 STOPPED at G3** (decision needed); Stage 3 pilot running |
 | Running | `analysis/agent_shoppers.py --phase pilot` (log `runs/pilot_agent_shoppers/run.log`); full test suite at 1.3.2 (`runs/tests_132.log`) |
 | Last gate | Stage 2 G1: G1, G2-id, G5 and the lag check pass; **G3 fails (29.9 h > 14 h)** |
-| Next step | Randall: an option for Stage 2 (below); Stage 3 pilot gates, then C2 |
+| Next step | Stage 3 pilot gates, then C2; then Stage 3 main and the Stage 2 replay in blocks (D2) |
 
 ## Checkpoints
 
@@ -27,6 +27,10 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 2. Price table: —
 3. `max_usd_run`, `max_usd_day`: —
 4. "spend approved" to the Stage 4 dry-run cost: —
+
+## Open items for later weeks
+
+- **Week 4: a contamination-proof private test.** Bank v2 is public (`runs/state_bank_v2/states.jsonl.gz` since 54c57c4), so a private test that can't have been seen needs freshly generated states that are never released. This week's private split is untouched by the models under test, because they predate the bank.
 
 ## Log
 
@@ -56,3 +60,8 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
     - (c) Only the states the battery scores: the 150 private (14.5 h at K 20, 7.3 h at K 10), plus the 40 pilot public states (about 4 h at K 20, 2 h at K 10). The other 110 public states would have no welfare fields.
     - (d) (b) and (c) together: about 9.3 h.
   - No Stage 2 continuation beyond G1 has been run.
+- 2026-11-30, Randall's decisions (plan deviations D2–D4):
+  - **D2.** Stage 2 runs option (a): all 300 states at K 20, G3 waived, blocks of ≤ 10 h. The order is the 40 pilot public states, then the 150 private, then the other 110 public, with a ping after the first set.
+  - **D3.** A1 keeps the reference shares; s* is reported both as the share of locals and as the total share of buyers who don't inspect.
+  - **D4.** R and lme4 for the variance model.
+  - The Week 4 open item above.

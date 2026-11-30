@@ -276,3 +276,16 @@ CHECKPOINT C7. Push the result commits. No tag (tags are Randall's). Then stop.
   - The pilot and the main run go through each provider's batch API where one is available. The comprehension quiz (5a) stays live.
   - `--dry-run-cost` is re-run with these changes at C4.
   - Unchanged: H1 and H2 (private split, F2; H2 compares full and reduced observations on the private split), the held-out confirmation (6 held-out paraphrases × 150 private states × F2 × full × 1 repeat) and the pilot design.
+- **D2 (2026-11-30, Randall; decided after Stage 2's G1 and before any welfare result).**
+  - Stage 2's G3 (29.9 h projected against 14 h) is waived. The replay runs all 300 states at K = 20 in blocks of at most 10 h, in this order:
+    1. the 40 pilot public states of Stage 5b (`default_rng([2026, 12, 3])`, as `analysis/llm_battery.pilot_states`), with a ping when done;
+    2. the 150 private states;
+    3. the remaining 110 public states.
+  - It runs after the Stage 3 pilot and main runs, or shares the workers with them, with the memory guard on.
+- **D3 (2026-11-30, Randall; before any Stage 3 main-run chain).** A1 keeps the preregistered reference market (tourist 0.4, local 0.3, expert 0.3). The crossing point s* is reported two ways:
+  - as the agent share of locals;
+  - as the total share of buyers who don't inspect, 0.4 + 0.3 × s* (tourists never inspect, experts always do).
+
+  The summary notes that PS3's "about two thirds" guess was in the second unit.
+- **D4 (2026-11-30, Randall).** The Stage 5 variance model uses R with lme4 (versions recorded). statsmodels is used only if the R install fails, and that is reported.
+
