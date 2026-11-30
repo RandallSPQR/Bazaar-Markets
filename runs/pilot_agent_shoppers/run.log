@@ -1,0 +1,9 @@
+2026-11-30 14:28:28 run record {"code_dirty": false, "command": "/Users/randallbennington/Bazaar Markets/analysis/agent_shoppers.py --phase pilot --workers 7 --tests engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite running (runs/tests_132.log)", "commit": "26aaa5b", "engine": "1.3.2", "numpy": "2.5.4", "platform": "macOS-27.2.1-arm64-arm-64bit", "python": "3.12.7", "script_sha256": "b28fee48ac2dc453f340615babef4df764b8f4c8006063ab4d46466f3c2e0443", "started": "2026-11-30 14:28:28", "tests": "engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite running (runs/tests_132.log)", "workers": 7}
+2026-11-30 14:28:28 138 jobs, 138 to run; workers 7; load [32.03, 116.32, 96.95]; memory {'swap_free_mb': 1001.06, 'free_pct': 43}
+2026-11-30 14:44:07 25/138 jobs, 940 s, load [99.38, 162.48, 143.33], memory {'swap_free_mb': 1001.06, 'free_pct': 45}
+2026-11-30 14:59:12 50/138 jobs, 1844 s, load [15.21, 33.2, 69.58], memory {'swap_free_mb': 1001.06, 'free_pct': 45}
+2026-11-30 15:13:58 75/138 jobs, 2730 s, load [14.15, 16.8, 35.07], memory {'swap_free_mb': 1001.06, 'free_pct': 44}
+2026-11-30 15:16:58 100/138 jobs, 2910 s, load [10.83, 15.09, 30.96], memory {'swap_free_mb': 1001.06, 'free_pct': 74}
+2026-11-30 15:21:44 125/138 jobs, 3196 s, load [13.9, 13.95, 25.86], memory {'swap_free_mb': 1001.06, 'free_pct': 75}
+2026-11-30 15:27:11 138/138 jobs, 3524 s, load [5.6, 10.01, 20.35], memory {'swap_free_mb': 1001.06, 'free_pct': 75}
+2026-11-30 15:27:12 pilot: G1 True; G2-D True; G2-s0 True; G2-th True; G3 3.18 h (15 seeds 2.39 h); G5 {'stuck_buyers': 0, 'idle_choosers': 0, 'fallbacks': 0, 'parked': 0}; all pass True

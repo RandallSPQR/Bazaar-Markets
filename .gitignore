@@ -35,3 +35,5 @@ runs/state_bank_v21/states_v21.jsonl.gz
 
 # LLM battery v1: private-split draws, response cache and batch state (plan 2026-12-01); local only
 runs/llm_battery_v1/private/
+runs/pilot_agent_shoppers/cache.jsonl
+runs/agent_shoppers/cache.jsonl
