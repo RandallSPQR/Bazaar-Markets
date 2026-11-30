@@ -1,0 +1,91 @@
+==> Downloading bottle manifests
+✔︎ Bottle Manifest nlopt (2.11.0)
+==> Fetching downloads for: nlopt
+✔︎ Bottle nlopt (2.11.0)
+==> Pouring nlopt--2.11.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/nlopt/2.11.0: 24 files, 581.3KB
+Installing packages into ‘/opt/homebrew/lib/R/4.6/site-library’
+(as ‘lib’ is unspecified)
+trying URL 'https://cloud.r-project.org/src/contrib/nloptr_2.2.1.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/lme4_2.1-0.tar.gz'
+* installing *source* package ‘nloptr’ ...
+** this is package ‘nloptr’ version ‘2.2.1’
+** package ‘nloptr’ successfully unpacked and MD5 sums checked
+** using staged installation
+'config' variable 'CXX11FLAGS' is defunct
+checking whether the C++ compiler works... yes
+checking for C++ compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C++... yes
+checking whether clang++ -std=gnu++20 accepts -g... yes
+checking for clang++ -std=gnu++20 option to enable C++11 features... -std=gnu++11
+checking how to run the C++ preprocessor... clang++ -std=gnu++20 -std=gnu++11 -E
+checking whether the compiler supports GNU C++... (cached) yes
+checking whether clang++ -std=gnu++20 -std=gnu++11 accepts -g... (cached) yes
+checking for clang++ -std=gnu++20 -std=gnu++11 option to enable C++11 features... (cached) -std=gnu++11
+checking for pkg-config... /opt/homebrew/bin/pkg-config
+checking if pkg-config knows NLopt... yes
+checking for pkg-config checking NLopt version... >= 2.7.0
+Copying headers found in /opt/homebrew/opt/nlopt/include into inst/include
+configure: creating ./config.status
+config.status: creating src/Makevars
+** libs
+using C compiler: ‘Apple clang version 17.0.0 (clang-1700.0.13.5)’
+using C++ compiler: ‘Apple clang version 17.0.0 (clang-1700.0.13.5)’
+using SDK: ‘MacOSX15.5.sdk’
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG -I/opt/homebrew/opt/nlopt/include  -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2   -c dummy.cpp -o dummy.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG -I/opt/homebrew/opt/nlopt/include  -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c init_nloptr.c -o init_nloptr.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG -I/opt/homebrew/opt/nlopt/include  -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c nloptr.c -o nloptr.o
+clang++ -std=gnu++20 -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -L/opt/homebrew/opt/gettext/lib -L/opt/homebrew/opt/readline/lib -L/opt/homebrew/opt/xz/lib -L/opt/homebrew/lib -o nloptr.so dummy.o init_nloptr.o nloptr.o -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -lRlapack -L/opt/homebrew/opt/openblas/lib -lopenblas -L/opt/homebrew/opt/gcc/lib/gcc/current/gcc/aarch64-apple-darwin27/16 -L/opt/homebrew/opt/gcc/lib/gcc/current/gcc -L/opt/homebrew/opt/gcc/lib/gcc/current -lemutls_w -lheapt_w -lgfortran -lquadmath -L/opt/homebrew/opt/nlopt/lib -lnlopt -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -lR
+installing to /opt/homebrew/lib/R/4.6/site-library/00LOCK-nloptr/00new/nloptr/libs
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+*** copying figures
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (nloptr)
+* installing *source* package ‘lme4’ ...
+** this is package ‘lme4’ version ‘2.1-0’
+** package ‘lme4’ successfully unpacked and MD5 sums checked
+** using staged installation
+** libs
+using C++ compiler: ‘Apple clang version 17.0.0 (clang-1700.0.13.5)’
+using SDK: ‘MacOSX15.5.sdk’
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/homebrew/Cellar/r/4.6.2/lib/R/library/Matrix/include' -I'/opt/homebrew/lib/R/4.6/site-library/Rcpp/include' -I'/opt/homebrew/lib/R/4.6/site-library/RcppEigen/include' -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fPIC  -g -O2   -c external.cpp -o external.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/homebrew/Cellar/r/4.6.2/lib/R/library/Matrix/include' -I'/opt/homebrew/lib/R/4.6/site-library/Rcpp/include' -I'/opt/homebrew/lib/R/4.6/site-library/RcppEigen/include' -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fPIC  -g -O2   -c glmFamily.cpp -o glmFamily.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/homebrew/Cellar/r/4.6.2/lib/R/library/Matrix/include' -I'/opt/homebrew/lib/R/4.6/site-library/Rcpp/include' -I'/opt/homebrew/lib/R/4.6/site-library/RcppEigen/include' -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fPIC  -g -O2   -c optimizer.cpp -o optimizer.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/homebrew/Cellar/r/4.6.2/lib/R/library/Matrix/include' -I'/opt/homebrew/lib/R/4.6/site-library/Rcpp/include' -I'/opt/homebrew/lib/R/4.6/site-library/RcppEigen/include' -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fPIC  -g -O2   -c predModule.cpp -o predModule.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/homebrew/Cellar/r/4.6.2/lib/R/library/Matrix/include' -I'/opt/homebrew/lib/R/4.6/site-library/Rcpp/include' -I'/opt/homebrew/lib/R/4.6/site-library/RcppEigen/include' -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fPIC  -g -O2   -c respModule.cpp -o respModule.o
+clang++ -std=gnu++20 -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -L/opt/homebrew/opt/gettext/lib -L/opt/homebrew/opt/readline/lib -L/opt/homebrew/opt/xz/lib -L/opt/homebrew/lib -o lme4.so external.o glmFamily.o optimizer.o predModule.o respModule.o -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -lR
+installing to /opt/homebrew/lib/R/4.6/site-library/00LOCK-lme4/00new/lme4/libs
+** R
+** data
+*** moving datasets to lazyload DB
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (lme4)
+
+The downloaded source packages are in
+	‘/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/Rtmpwfc581/downloaded_packages’
+R version 4.6.2 (2026-10-29) 
+lme4 2.1.0 
+nloptr 2.2.1 
+Matrix 1.7.6 
+exit 0

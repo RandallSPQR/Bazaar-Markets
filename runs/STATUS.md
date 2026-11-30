@@ -65,3 +65,8 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - **D3.** A1 keeps the reference shares; s* is reported both as the share of locals and as the total share of buyers who don't inspect.
   - **D4.** R and lme4 for the variance model.
   - The Week 4 open item above.
+- 2026-11-30, **D4 done: R 4.6.2 (Homebrew), lme4 2.1.0, nloptr 2.2.1, Matrix 1.7.6.**
+  - The first try failed: nloptr needs NLopt or CMake to build. `brew install nlopt` fixed it, without CMake.
+  - Homebrew warned that the Command Line Tools (16.4) are outdated. The warning only blocked a pkgconf reinstall, which isn't needed.
+  - Check: lme4 reproduces the sleepstudy fit (fixed effects 251.405, 10.467).
+  - Logs: `runs/r_install.log`, `runs/r_install_2.log`. statsmodels is not used.

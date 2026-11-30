@@ -1,0 +1,792 @@
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:832729e175b3c0864c8417ebc2bdcf1509e3856a08bd866c8bb0de806da6964e
+#=#=#                                                                          ####                                                                       6.7%#########                                                                 13.3%#############                                                             18.7%##############                                                            20.6%################                                                          22.4%##################                                                        25.1%####################                                                      28.4%######################                                                    31.1%#######################                                                   33.1%########################                                                  34.6%##########################                                                36.6%############################                                              39.6%#############################                                             41.4%###############################                                           43.1%################################                                          44.5%#################################                                         46.5%###################################                                       49.7%######################################                                    52.9%#######################################                                   55.1%##########################################                                58.4%############################################                              61.7%##############################################                            64.8%################################################                          67.3%##################################################                        69.5%###################################################                       71.3%####################################################                      73.4%######################################################                    76.3%#########################################################                 79.9%############################################################              84.6%################################################################          89.2%##################################################################        92.6%####################################################################      95.2%######################################################################    97.8%######################################################################## 100.0%
+==> Pouring portable-ruby-4.0.10.arm64_big_sur.bottle.tar.gz
+==> Auto-updated Homebrew!
+Updated 2 taps (homebrew/core and homebrew/cask).
+==> New Formulae
+abtop: Terminal monitor for AI coding agent sessions
+ade: Graph construction, manipulation, and processing framework
+agent-deck: Terminal command center for AI coding agents
+agent-desktop: Native desktop automation CLI for AI agents
+agrum: C++ Library for Probabilistic Graphical Models
+annotsv: Annotation and ranking of structural variations
+apicula: Open source tools for Gowin FPGAs
+arm-optimized-routines: Optimized implementations of various library functions for Arm processors
+ascelerate: Command-line tool for the App Store Connect API
+beszel: Lightweight server monitoring with historical data, Docker stats, and alerts
+beszel-agent: Agent for the Beszel lightweight server monitoring platform
+blint: Security linter and SBOM generator for binaries
+bqlog: Cross-language logging library
+buildkite: Work with Buildkite from the command-line
+calcure: Modern TUI calendar and task manager
+cellpose: Generalist algorithm for cell and nucleus segmentation
+csound-plugins: Additional opcodes for Csound
+curl-impersonate: Curl build that makes HTTP requests look like they came from a real browser
+cx: CLI for querying and managing Coralogix observability data
+dep-scan: Security and risk audit tool for project dependencies and container images
+designcraft-cli: Headless DesignCraft CLI and MCP server to script, export and validate layouts
+dezoomify-cli: Download zoomable images from museum websites, image galleries, and map viewers
+discordchatexporter: Saves Discord chat logs to a file
+dotnet@10: .NET Core
+drydock: Dashboard for a fleet of Git repositories
+emeraldian: Terminal UI for Obsidian vaults, with a graph and an assistant
+engram: Persistent memory system for AI coding agents
+entire-cli: Capture AI agent sessions in your Git workflow
+erpc: Fault-tolerant RPC proxy with re-org-aware permanent caching
+filmcraft-cli: Headless FilmCraft CLI and MCP server to edit, render and export video projects
+gam: Command-line management for Google Workspace
+gemini-api-cli: CLI for Gemini models, media generation, and managed agents
+gitea-cli: Official command-line tool for Gitea
+gitea-importer: CLI to migrate repositories from GitHub, GitLab and Gitea into Gitea
+globus-cli: Command-line interface to Globus
+goda: Go dependency analysis toolkit
+godu: Simple golang utility helping to discover large files/folders
+goose-lang: Systems programming language with flat, pointer-free data structures
+gridcraft-cli: Headless GridCraft CLI and MCP server to inspect, convert and script workbooks
+gtk4-layer-shell: GTK4 library to create desktop components using the Layer Shell Wayland protocol
+hoppr: Collects, processes and bundles components listed in CycloneDX SBOMs
+icu4c@79: C/C++ and Java libraries for Unicode and globalization
+ikea-availability-checker: Check availability of IKEA products in stores and countries
+jotter: Jupyter notebook TUI with Vim keys, inline plots and rendered LaTeX
+kanzo: Self-hosted kanban board and MCP server for coding agents
+knife: Reverse engineering toolkit for PE, ELF, and Mach-O binaries
+kontext: Identity, credentials, and governance for AI agents
+krunkit: CLI tool to start VMs with libkrun
+ku: Keyboard-driven Kubernetes terminal interface
+lan-orangutan: Self-hosted network scanner and device inventory with a web dashboard
+levelrail: Command-line client for the Levelrail self-hosted deployment platform
+libgovirt: GObject-based library to access oVirt REST API
+libkrun: Dynamic library providing KVM-based process isolation capabilities
+libkrunfw: Dynamic library bundling the guest payload consumed by libkrun
+libpkl: C library calling into Pkl's message passing API
+libxml++@2: C++ wrapper for libxml
+lightcraft-cli: Headless LightCraft CLI and MCP server to develop and export photos
+llamastash: Terminal-native local LLM orchestrator and proxy
+lovable-oj: Experimental next generation frontend tooling
+lsoff: List listening TCP and UDP ports
+macpow: Real-time power consumption monitor for Apple Silicon Macs
+mdspan: Reference implementation of mdspan targeting C++23
+meow: High-performance, rule-based tunneling proxy kernel
+muvm: Run programs from your system in a microVM
+nelm@1: Kubernetes deployment tool that manages and deploys Helm Charts
+netbird: Securely connects across any network with one identity-based platform
+nextpnr-himbaechel: Portable FPGA place and route tool for Gowin FPGAs
+ng-log: C++ library for application-level logging
+openssh-sk-provider: Standalone FIDO2 SecurityKeyProvider (sk-libfido2) for the system OpenSSH
+oscar64: C/C++ cross-compiler, assembler, and runtime for Commodore 64 and 6502
+otel-tui: Terminal OpenTelemetry viewer
+pdfcraft-cli: Headless PdfCraft CLI and MCP server to create, edit, inspect and fill PDFs
+percona-xtrabackup@8.4: Open source hot backup tool for InnoDB and XtraDB databases
+php@8.5: General-purpose scripting language
+postgresql@19: Object-relational database system
+rea: Reverse engineering CLI and MCP server for agents
+roborev: Background code review with AI agents
+rustfs-cli: S3-compatible command-line client written in Rust
+ryl: Fast YAML linter and formatter written in Rust
+safe-chain: Malware protection for npm, yarn, pnpm, pip, uv and other package managers
+sbom-tools: SBOM multi-tool: diff, quality, compliance, vulnerability tracking, VEXes, etc.
+sbomasm: Tool to assemble and edit SBOMs
+sbomqs: SBOM quality scorer and compliance checker
+slivar: Filter and annotate genetic variants with expressions, for trios and cohorts
+spidermonkey@140: JavaScript-C Engine
+sping: Real-time connectivity monitor with network diagnostics
+sqlmux: Terminal database client with tmux-style panes and Vim keybindings
+ssh-tpm-agent: SSH agent for Trusted Platform Module (TPM) key storage
+strobealign: Fast short-read aligner using dynamic seed size with strobemers
+svt-jpegxs: JPEG XS codec
+tennis: Print stylish CSV tables in your terminal
+tidemail: TUI email client, supports IMAP, Gmail & Outlook OAuth
+toit: High-level programming language and SDK
+tpcgen-cli: Fast TPC-H and TPC-DS data generator
+upki: Implements platform-independent browser-grade certificate infrastructure
+upmd: Run tasks and dependency-aware workflows from Markdown
+uutils-grep: Cross-platform Rust rewrite of GNU grep
+uutils-sed: Cross-platform Rust rewrite of GNU sed
+vectorcraft-cli: Headless VectorCraft CLI and MCP server to convert, inspect and script artwork
+verdict: Compute quality functions of 2 and 3-dimensional regions
+wordcraft-cli: Headless WordCraft CLI and MCP server to convert, inspect and script documents
+worldmonitor: Command-line client for the World Monitor global intelligence API
+xfr: Modern network bandwidth testing with TUI
+ziggy: Data serialization language for expressing clear API messages, config files, etc
+zmij: Fast floating-point-to-string conversion library for C and C++
+zvec-grep: Agent-friendly hybrid workspace search across code and non-code content
+==> New Casks
+agent-orchestrator: Supervisor for coding agents running in parallel Git worktrees
+airbuild: AI agents that build iOS apps and handle App Store review
+alfred@5: Application launcher and productivity software
+anicraft: 2D animation editor
+anomaly-spaceman: Tiling window manager
+anydrag: Move any window by holding a modifier key and dragging anywhere on it
+ardia: Chromium-based web browser with a vertical tab sidebar
+artcraft-launcher: Installer and updater for the Craft App Suite
+audioroute: System and per-app audio capture tool
+bambu-studio@beta: 3D model slicing software for 3D printers, maintained by Bambu Lab
+bambusuite: Software for laser cutting, blade cutting and pen drawing
+beat-link-trigger: Event trigger and show automation tool for Pioneer CDJs
+bibigpt: AI video and audio summariser
+blave: Algorithmic trading and backtesting app using AI agents
+blick: Video editor
+bloopemail: Email client
+byos: Companion app for Byos Secure Edge devices
+bytemail: Email client with an AI assistant
+chapar: Native API client
+clamshell: Keep the computer awake with the lid closed and the built-in display dark
+cleeen: Disk cleaner
+clipboard-remote: Share clipboard contents between devices over a local network
+codeburn-app: Track AI coding token usage and cost
+codeql-bundle: Semantic code analysis engine with precompiled standard query packs
+deutschlandgpt: Desktop client for the DeutschlandGPT AI assistant
+devtools: Collection of developer utilities
+dimble: Menu bar manager
+diri: Terminal workspace for running coding agents in parallel
+dotnet-sdk@10: Developer platform
+emeet-studio: Companion app for EMEET webcams
+emeetlink: Configuration utility for EMEET webcams and speakerphones
+expose: Tunnel for sharing local web services
+fleet-desktop: Self-service portal for devices managed by Fleet
+floodtide: Find and install updates for installed applications
+font-agrave-pro
+font-cal-sans-text-ui
+font-chunkfive
+font-dinish
+font-firjar
+font-geist-serif
+font-libron
+font-lucide: Lucide icons as a TrueType font
+font-madhuban
+font-mengshen-handwritten
+font-nordwand-mono
+font-redaction
+font-redaction-10
+font-redaction-100
+font-redaction-20
+font-redaction-35
+font-redaction-50
+font-redaction-70
+fore-studio-vitals: System monitor with per-app metrics and history
+freellmapi: Local OpenAI-compatible LLM router
+ftop: System monitor tool
+gallery-remote: Present photo slideshows on devices over a local network
+greycard: Raw photo editor
+herdr-app: Desktop app for terminals and coding agents
+hora-calendar: Google Calendar client
+hotkeyclash: Keyboard shortcut conflict detector
+hyperframes: Video editor for HTML-based compositions
+hyprmac: Tiling window manager
+image-optimizer: Tool to optimise images and vector graphics
+insta360-wave-controller: Controller for Insta360 Wave devices
+jellybox: Music player for Jellyfin, Navidrome and Emby servers
+junie: AI coding agent by JetBrains
+kero: Terminal app optimised for agents
+keyboop: Keyboard layout switcher with local voice dictation
+kiwidesk: Tiling window manager
+kugelblitz: 3D globe and atlas for exploring geodata
+ladybird: Web browser
+lap: Local-first photo manager
+lattice: LaTeX editor
+layout-department: Imposition software for laying out books, zines and booklets from PDFs
+localsr: Offline image and video upscaler
+lumo: AI assistant
+macdirstat: Disk space analyser
+mactoy: Ventoy installer and disk image flasher
+magpie: Model gateway for AI coding agents
+materialcraft: Node-based procedural material designer
+max-messages: Archive and browse conversations from the Messages app
+mistral-vibe-app: AI chat and coding agent
+multidock: Extra panels for apps, files and folders
+nebius: Command-line interface for Nebius
+nextcloud-office: Desktop editors for documents, spreadsheets and presentations
+nod: Personal AI agent
+notational-velocity: Store and retrieve notes
+nvalt: Note taking app, fork of Notational Velocity
+obelisk: Game launcher for Steam, Epic Games and GOG libraries
+octo-browser: Anti-detect browser for managing multiple profiles
+oleafly: LaTeX, Typst and Markdown editor for research writing
+omniwm@canary: Tiling window manager
+open-screen-sharing: Remote desktop client for VNC and RDP
+opencodex: Proxy that connects AI coding agents to other LLM providers
+opendisplay-receiver: Receiver that turns a computer into a second display for OpenDisplay
+openframe-console: Desktop client for IT management notifications and sessions
+openscreen: Screen recorder and demo video editor
+pake-app: Turn websites into desktop apps without a toolchain
+parallels@26: Desktop virtualization software
+passenger-ide: IDE for C# and .NET
+peel: App uninstaller and disk space cleaner
+pen: Agentic design canvas
+plezy: Client for Plex, Jellyfin and Emby media servers
+portkiller: Monitor listening ports and kill their processes
+prusaslicer@preview: G-code generator for 3D printers (RepRap, Makerbot, Ultimaker etc.)
+qoder: Agentic coding platform
+read-ai: Meeting recorder, transcriber and summariser
+realtek-rtl815x-ethernet: DriverKit driver for Realtek USB Ethernet adapters
+rencal: Desktop calendar
+rew: Record, visualise and measure audio
+rustgis: GIS platform
+sable: Client for the Matrix chat network
+screendrop: Screenshot and screen recording tool
+screenshot-remote: Capture screenshots on remote computers over a local network
+search-browser: WebKit-based web browser
+setshot: Snapshot and diff system settings changes
+shellrs: SSH and SFTP client
+sidebarfavorites-manager: Finder sidebar icon customiser
+smartgit@preview: Git client
+solidcraft: Parametric 3D CAD modeller
+sound-studio: Audio recorder and editor
+spencer: Window and workspace layout manager across Spaces and displays
+spotify-soloist: Headless Spotify client
+sprites: Command-line interface for Fly.io Sprites
+stablebar: Configurable menu bar
+status-trio: Menu bar and Dock monitor for Wi-Fi, battery, and volume
+supertab: Switcher panel for apps, windows, clipboard history and files
+swi-prolog-app: ISO/Edinburgh-style Prolog interpreter
+t3-code-cli: Server and command-line interface for T3 Code
+tab-finder: Searchable list of open browser tabs
+tactile: System-wide haptic feedback for Force Touch trackpads
+taperlabs-shadow: AI meeting notetaker
+task-manager-tmog: System monitor that identifies resource-heavy processes
+teamwork-graph-cli: Command-line interface for Atlassian Teamwork Graph
+tendedero: Screenshot and screen recording manager
+texpile: Desktop editor for LaTeX, Typst, and Markdown
+texturecraft: 3D texture painting tool
+textus: Writing environment for Markdown with AI writing tools
+thinkrail: Agentic development environment
+time-messenger: Corporate messenger
+tinycast: Application launcher and productivity tool
+tinycast@beta: Application launcher and productivity tool
+tldv: AI meeting recorder and note taker
+tree-outliner: Text outliner
+tutti: Workspace for connecting and coordinating AI agents
+upload-remote: Transfer files between devices over a local network
+velaterm: Terminal multiplexer and agentic development environment for AI coding agents
+wallpapermachine: Player for Wallpaper Engine live wallpapers
+wblock: Ad blocker for Safari
+weftcut: Video editor controlled from MCP clients
+wiso-steuer-2027: Tax declaration for the fiscal year 2026
+writer: Local-first Markdown editor
+xcasca: SSH terminal and SFTP file transfer client
+yandex-document: Document and spreadsheet editor
+zeal: Offline documentation browser
+zephium: WebKit-based browser with built-in AI tools
+
+You have 31 outdated formulae and 1 outdated cask installed.
+
+==> Downloading https://raw.githubusercontent.com/Homebrew/homebrew-core/bdfe2ff74ed3c21022a9ebbdc9f4eced20931734/Formula/p/pkgconf.rb
+Already downloaded: /Users/randallbennington/Library/Caches/Homebrew/downloads/f4e5d48c6f8bbd623b3f5100586975fb299bd469f1b02cdfe39e27dcfbc5ad10--pkgconf.rb
+==> Fetching downloads for: pkgconf
+✔︎ API Source pkgconf.rb
+✔︎ Formula pkgconf (3.0.11)
+==> Reinstalling pkgconf 
+Error: Your Command Line Tools are too outdated.
+
+Update them from Software Update in System Settings.
+
+If that doesn't show you any updates, run:
+  sudo rm -rf /Library/Developer/CommandLineTools
+  sudo xcode-select --install
+
+Alternatively, manually download them from:
+  https://developer.apple.com/download/all/.
+You should download the Command Line Tools for Xcode 27.0.
+==> Downloading bottle manifests
+✔︎ Bottle Manifest r (4.6.2)
+==> Would install 1 formula:
+r 4.6.2 (54.8MB)
+==> Would install 24 dependencies for r:
+libpng      1.6.59
+freetype    2.15.0
+fontconfig  2.18.4
+glib        2.90.2
+xorgproto   2026.1
+libxau      1.0.12
+libxdmcp    1.1.5
+libxcb      1.17.0
+libx11      1.8.14
+libxext     1.3.7
+libxrender  0.9.13
+lzo         2.10
+pixman      0.46.4
+cairo       1.18.6
+gmp         6.3.0
+isl         0.28
+mpfr        4.2.2
+libmpc      1.4.1
+gcc         16.2.0
+jpeg-turbo  3.2.1
+libomp      23.1.6
+openblas    0.3.34
+libtommath  1.3.0
+tcl-tk      9.1.0
+==> Would upgrade 5 dependencies for r:
+brotli        1.1.0   -> 1.2.1
+libunistring  1.4.2   -> 1.5
+pcre2         10.47   -> 10.49
+lz4           1.10.0  -> 1.11.1
+zstd          1.5.7_1 -> 1.6.0
+==> Fetching downloads for: r
+✔︎ Bottle Manifest brotli (1.2.1)
+✔︎ Bottle Manifest libpng (1.6.59)
+✔︎ Bottle Manifest freetype (2.15.0)
+✔︎ Bottle Manifest libunistring (1.5)
+✔︎ Bottle Manifest fontconfig (2.18.4)
+✔︎ Bottle Manifest pcre2 (10.49)
+✔︎ Bottle Manifest glib (2.90.2)
+✔︎ Bottle Manifest xorgproto (2026.1)
+✔︎ Bottle Manifest libxau (1.0.12)
+✔︎ Bottle Manifest libxdmcp (1.1.5)
+✔︎ Bottle Manifest libxcb (1.17.0)
+✔︎ Bottle Manifest libx11 (1.8.14)
+✔︎ Bottle Manifest libxext (1.3.7)
+✔︎ Bottle Manifest libxrender (0.9.13)
+✔︎ Bottle Manifest lzo (2.10)
+✔︎ Bottle Manifest pixman (0.46.4)
+✔︎ Bottle fontconfig (2.18.4)
+✔︎ Bottle Manifest cairo (1.18.6)
+✔︎ Bottle brotli (1.2.1)
+✔︎ Bottle libxau (1.0.12)
+✔︎ Bottle libxdmcp (1.1.5)
+✔︎ Bottle xorgproto (2026.1)
+✔︎ Bottle libunistring (1.5)
+✔︎ Bottle libpng (1.6.59)
+✔︎ Bottle libxext (1.3.7)
+✔︎ Bottle freetype (2.15.0)
+✔︎ Bottle pcre2 (10.49)
+✔︎ Bottle Manifest gmp (6.3.0)
+✔︎ Bottle Manifest isl (0.28)
+✔︎ Bottle Manifest mpfr (4.2.2)
+✔︎ Bottle Manifest libmpc (1.4.1)
+✔︎ Bottle Manifest lz4 (1.11.1)
+✔︎ Bottle Manifest zstd (1.6.0)
+✔︎ Bottle Manifest gcc (16.2.0)
+✔︎ Bottle libxcb (1.17.0)
+✔︎ Bottle libx11 (1.8.14)
+✔︎ Bottle Manifest jpeg-turbo (3.2.1)
+✔︎ Bottle Manifest libomp (23.1.6)
+✔︎ Bottle Manifest openblas (0.3.34)
+✔︎ Bottle Manifest libtommath (1.3.0)
+✔︎ Bottle Manifest tcl-tk (9.1.0)
+✔︎ Bottle libxrender (0.9.13)
+✔︎ Bottle lzo (2.10)
+✔︎ Bottle pixman (0.46.4)
+✔︎ Bottle cairo (1.18.6)
+✔︎ Bottle isl (0.28)
+✔︎ Bottle glib (2.90.2)
+✔︎ Bottle jpeg-turbo (3.2.1)
+✔︎ Bottle lz4 (1.11.1)
+✔︎ Bottle gmp (6.3.0)
+✔︎ Bottle libmpc (1.4.1)
+✔︎ Bottle zstd (1.6.0)
+✔︎ Bottle libomp (23.1.6)
+✔︎ Bottle mpfr (4.2.2)
+✔︎ Bottle libtommath (1.3.0)
+✔︎ Bottle tcl-tk (9.1.0)
+✔︎ Bottle openblas (0.3.34)
+✔︎ Bottle r (4.6.2)
+✔︎ Bottle gcc (16.2.0)
+==> Installing dependencies for r: brotli, libpng, freetype, libunistring, fontconfig, pcre2, glib, xorgproto, libxau, libxdmcp, libxcb, libx11, libxext, libxrender, lzo, pixman, cairo, gmp, isl, mpfr, libmpc, gcc, jpeg-turbo, libomp, openblas, libtommath and tcl-tk
+==> Upgrading r dependency: brotli (1.1.0 -> 1.2.1)
+==> Pouring brotli--1.2.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/brotli/1.2.1: 33 files, 1.9MB
+==> Installing r dependency: libpng (1.6.59)
+==> Pouring libpng--1.6.59.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libpng/1.6.59: 28 files, 1.4MB
+==> Installing r dependency: freetype (2.15.0)
+==> Pouring freetype--2.15.0.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/freetype/2.15.0: 68 files, 2.9MB
+==> Upgrading r dependency: libunistring (1.4.2 -> 1.5)
+==> Pouring libunistring--1.5.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libunistring/1.5: 59 files, 5.8MB
+==> Installing r dependency: fontconfig (2.18.4)
+==> Pouring fontconfig--2.18.4.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/fontconfig/2.18.4: 102 files, 1.9MB
+==> Upgrading r dependency: pcre2 (10.47 -> 10.49)
+==> Pouring pcre2--10.49.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pcre2/10.49: 245 files, 7.3MB
+==> Installing r dependency: glib (2.90.2)
+==> Pouring glib--2.90.2.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/glib/2.90.2: 502 files, 40.1MB
+==> Installing r dependency: xorgproto (2026.1)
+==> Pouring xorgproto--2026.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xorgproto/2026.1: 268 files, 4.1MB
+==> Installing r dependency: libxau (1.0.12)
+==> Pouring libxau--1.0.12.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libxau/1.0.12: 21 files, 120.2KB
+==> Installing r dependency: libxdmcp (1.1.5)
+==> Pouring libxdmcp--1.1.5.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libxdmcp/1.1.5: 12 files, 125.8KB
+==> Installing r dependency: libxcb (1.17.0)
+==> Pouring libxcb--1.17.0.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/libxcb/1.17.0: 2,498 files, 7.4MB
+==> Installing r dependency: libx11 (1.8.14)
+==> Pouring libx11--1.8.14.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libx11/1.8.14: 1,028 files, 7MB
+==> Installing r dependency: libxext (1.3.7)
+==> Pouring libxext--1.3.7.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libxext/1.3.7: 88 files, 456.1KB
+==> Installing r dependency: libxrender (0.9.13)
+==> Pouring libxrender--0.9.13.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libxrender/0.9.13: 13 files, 215.8KB
+==> Installing r dependency: lzo (2.10)
+==> Pouring lzo--2.10.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/lzo/2.10: 32 files, 562.8KB
+==> Installing r dependency: pixman (0.46.4)
+==> Pouring pixman--0.46.4.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/pixman/0.46.4: 11 files, 1.4MB
+==> Installing r dependency: cairo (1.18.6)
+==> Pouring cairo--1.18.6.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/cairo/1.18.6: 58 files, 4.6MB
+==> Installing r dependency: gmp (6.3.0)
+==> Pouring gmp--6.3.0.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/gmp/6.3.0: 22 files, 3.4MB
+==> Installing r dependency: isl (0.28)
+==> Pouring isl--0.28.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/isl/0.28: 80 files, 8MB
+==> Installing r dependency: mpfr (4.2.2)
+==> Pouring mpfr--4.2.2.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/mpfr/4.2.2: 31 files, 3.3MB
+==> Installing r dependency: libmpc (1.4.1)
+==> Pouring libmpc--1.4.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libmpc/1.4.1: 14 files, 527.6KB
+==> Installing r dependency: gcc (16.2.0)
+==> Pouring gcc--16.2.0.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/gcc/16.2.0: 1,705 files, 500.6MB
+==> Installing r dependency: jpeg-turbo (3.2.1)
+==> Pouring jpeg-turbo--3.2.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/jpeg-turbo/3.2.1: 47 files, 4.1MB
+==> Installing r dependency: libomp (23.1.6)
+==> Pouring libomp--23.1.6.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libomp/23.1.6: 11 files, 1.8MB
+==> Installing r dependency: openblas (0.3.34)
+==> Pouring openblas--0.3.34.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openblas/0.3.34: 30 files, 40.3MB
+==> Installing r dependency: libtommath (1.3.0)
+==> Pouring libtommath--1.3.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libtommath/1.3.0: 12 files, 509.5KB
+==> Installing r dependency: tcl-tk (9.1.0)
+==> Pouring tcl-tk--9.1.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/tcl-tk/9.1.0: 3,168 files, 38.9MB
+==> Installing r
+==> Pouring r--4.6.2.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/r/4.6.2: 2,532 files, 77.6MB
+==> `brew cleanup` has not been run in the last 30 days, running now...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+Removing: /opt/homebrew/Cellar/brotli/1.1.0... (25 files, 1MB)
+Removing: /opt/homebrew/Cellar/gettext/0.22.5... (2,044 files, 22.7MB)
+Removing: /opt/homebrew/Cellar/libunistring/1.3... (59 files, 5.7MB)
+Removing: /opt/homebrew/Cellar/libunistring/1.4.2... (59 files, 5.7MB)
+Removing: /Users/randallbennington/Library/Caches/Homebrew/libunistring--1.4.2... (1.9MB)
+Removing: /Users/randallbennington/Library/Caches/Homebrew/libunistring_bottle_manifest--1.4.2-1... (13.2KB)
+Removing: /opt/homebrew/Cellar/pcre2/10.44... (237 files, 6.6MB)
+Removing: /opt/homebrew/Cellar/pcre2/10.47... (244 files, 7.3MB)
+Removing: /Users/randallbennington/Library/Caches/Homebrew/api-source/Homebrew/homebrew-core/321cc32b673be8312b8dfc0c34173dc0b775f06f/Formula/p/pkgconf.rb... (5.4KB)
+Removing: /Users/randallbennington/Library/Caches/Homebrew/api-source/Homebrew/homebrew-core/8e0a7f17d2a3ee4ff0af6b68f3db0ad527b76573/Formula/p/pkgconf.rb... (5.3KB)
+Removing: /Users/randallbennington/Library/Caches/Homebrew/bootsnap/a209b610b2cbd8d0fd2b4c65d15e3a103ac552cf26545c5bf094dd74895b899f... (792 files, 7.2MB)
+Removing: /Users/randallbennington/Library/Caches/Homebrew/bootsnap/1648b9c0eb5134fdce8dfbcecb391fcc931156d9b42dd086d11aea90ad04efe9... (784 files, 7.2MB)
+Removing: /Users/randallbennington/Library/Logs/Homebrew/python@3.14... (64B)
+Removing: /opt/homebrew/var/homebrew/tmp/.cellar/lz4... (27 files, 833.4KB)
+Removing: /opt/homebrew/var/homebrew/tmp/.cellar/zstd... (34 files, 2.7MB)
+Pruned 1 symbolic links and 2 directories from /opt/homebrew
+Installing package into ‘/opt/homebrew/lib/R/4.6/site-library’
+(as ‘lib’ is unspecified)
+also installing the dependencies ‘rbibutils’, ‘Rdpack’, ‘minqa’, ‘nloptr’, ‘reformulas’, ‘Rcpp’, ‘RcppEigen’
+
+trying URL 'https://cloud.r-project.org/src/contrib/rbibutils_2.4.1.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/Rdpack_2.6.6.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/minqa_1.2.8.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/nloptr_2.2.1.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/reformulas_0.4.4.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/Rcpp_1.1.2.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/RcppEigen_0.3.4.0.2.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/lme4_2.1-0.tar.gz'
+* installing *source* package ‘rbibutils’ ...
+** this is package ‘rbibutils’ version ‘2.4.1’
+** package ‘rbibutils’ successfully unpacked and MD5 sums checked
+** using staged installation
+** libs
+using C compiler: ‘Apple clang version 17.0.0 (clang-1700.0.13.5)’
+using SDK: ‘MacOSX15.5.sdk’
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c adsout.c -o adsout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c any2xml.c -o any2xml.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c args.c -o args.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bib2be.c -o bib2be.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibcore.c -o bibcore.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibentrydirectout.c -o bibentrydirectout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibentryout.c -o bibentryout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibl.c -o bibl.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c biblatexin.c -o biblatexin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c biblatexout.c -o biblatexout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibprog.c -o bibprog.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibtexdirectin.c -o bibtexdirectin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibtexin.c -o bibtexin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibtexout.c -o bibtexout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibtextypes.c -o bibtextypes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bibutils.c -o bibutils.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bltypes.c -o bltypes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c bu_auth.c -o bu_auth.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c charsets.c -o charsets.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c common_be_bed.c -o common_be_bed.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c common_bt_blt_btd_out.c -o common_bt_blt_btd_out.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c common_bt_btd.c -o common_bt_btd.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c common_bt_btd_blt.c -o common_bt_btd_blt.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c common_bt_btd_out.c -o common_bt_btd_out.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c common_most.c -o common_most.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c copacin.c -o copacin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c copactypes.c -o copactypes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c ebiin.c -o ebiin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c endin.c -o endin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c endout.c -o endout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c endtypes.c -o endtypes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c endxmlin.c -o endxmlin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c entities.c -o entities.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c fields.c -o fields.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c gb18030.c -o gb18030.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c generic.c -o generic.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c init.c -o init.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c intlist.c -o intlist.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c is_ws.c -o is_ws.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c isiin.c -o isiin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c isiout.c -o isiout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c isitypes.c -o isitypes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c iso639_1.c -o iso639_1.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c iso639_2.c -o iso639_2.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c iso639_3.c -o iso639_3.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c latex.c -o latex.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c latex_parse.c -o latex_parse.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c marc_auth.c -o marc_auth.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c medin.c -o medin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c modsin.c -o modsin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c modsout.c -o modsout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c modstypes.c -o modstypes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c name.c -o name.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c nbibin.c -o nbibin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c nbibout.c -o nbibout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c nbibtypes.c -o nbibtypes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c notes.c -o notes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c pages.c -o pages.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c reftypes.c -o reftypes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c risin.c -o risin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c risout.c -o risout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c ristypes.c -o ristypes.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c serialno.c -o serialno.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c slist.c -o slist.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c str.c -o str.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c str_conv.c -o str_conv.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c strsearch.c -o strsearch.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c title.c -o title.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c tomods.c -o tomods.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c type.c -o type.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c unicode.c -o unicode.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c url.c -o url.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c utf8.c -o utf8.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c vplist.c -o vplist.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c wordin.c -o wordin.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c wordout.c -o wordout.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c xml.c -o xml.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c xml2any.c -o xml2any.o
+clang -std=gnu23 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG   -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2  -c xml_encoding.c -o xml_encoding.o
+clang -std=gnu23 -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -L/opt/homebrew/opt/gettext/lib -L/opt/homebrew/opt/readline/lib -L/opt/homebrew/opt/xz/lib -L/opt/homebrew/lib -o rbibutils.so adsout.o any2xml.o args.o bib2be.o bibcore.o bibentrydirectout.o bibentryout.o bibl.o biblatexin.o biblatexout.o bibprog.o bibtexdirectin.o bibtexin.o bibtexout.o bibtextypes.o bibutils.o bltypes.o bu_auth.o charsets.o common_be_bed.o common_bt_blt_btd_out.o common_bt_btd.o common_bt_btd_blt.o common_bt_btd_out.o common_most.o copacin.o copactypes.o ebiin.o endin.o endout.o endtypes.o endxmlin.o entities.o fields.o gb18030.o generic.o init.o intlist.o is_ws.o isiin.o isiout.o isitypes.o iso639_1.o iso639_2.o iso639_3.o latex.o latex_parse.o marc_auth.o medin.o modsin.o modsout.o modstypes.o name.o nbibin.o nbibout.o nbibtypes.o notes.o pages.o reftypes.o risin.o risout.o ristypes.o serialno.o slist.o str.o str_conv.o strsearch.o title.o tomods.o type.o unicode.o url.o utf8.o vplist.o wordin.o wordout.o xml.o xml2any.o xml_encoding.o -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -lR
+installing to /opt/homebrew/lib/R/4.6/site-library/00LOCK-rbibutils/00new/rbibutils/libs
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (rbibutils)
+* installing *source* package ‘nloptr’ ...
+** this is package ‘nloptr’ version ‘2.2.1’
+** package ‘nloptr’ successfully unpacked and MD5 sums checked
+** using staged installation
+'config' variable 'CXX11FLAGS' is defunct
+checking whether the C++ compiler works... yes
+checking for C++ compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C++... yes
+checking whether clang++ -std=gnu++20 accepts -g... yes
+checking for clang++ -std=gnu++20 option to enable C++11 features... -std=gnu++11
+checking how to run the C++ preprocessor... clang++ -std=gnu++20 -std=gnu++11 -E
+checking whether the compiler supports GNU C++... (cached) yes
+checking whether clang++ -std=gnu++20 -std=gnu++11 accepts -g... (cached) yes
+checking for clang++ -std=gnu++20 -std=gnu++11 option to enable C++11 features... (cached) -std=gnu++11
+checking for pkg-config... /opt/homebrew/bin/pkg-config
+checking if pkg-config knows NLopt... no
+checking for cmake... no
+
+------------------ CMAKE NOT FOUND --------------------
+
+CMake was not found on the PATH. Please install CMake:
+
+ - sudo yum install cmake          (Fedora/CentOS; inside a terminal)
+ - sudo apt install cmake          (Debian/Ubuntu; inside a terminal).
+ - sudo pacman -S cmake            (Arch Linux; inside a terminal).
+ - brew install --cask cmake       (MacOS; inside a terminal with Homebrew)
+ - sudo port install cmake         (MacOS; inside a terminal with MacPorts)
+
+Alternatively install CMake from: <https://cmake.org/>
+
+-------------------------------------------------------
+
+ERROR: configuration failed for package ‘nloptr’
+* removing ‘/opt/homebrew/lib/R/4.6/site-library/nloptr’
+* installing *source* package ‘Rcpp’ ...
+** this is package ‘Rcpp’ version ‘1.1.2’
+** package ‘Rcpp’ successfully unpacked and MD5 sums checked
+** using staged installation
+** libs
+using C++ compiler: ‘Apple clang version 17.0.0 (clang-1700.0.13.5)’
+using SDK: ‘MacOSX15.5.sdk’
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG -I../inst/include/  -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2   -c api.cpp -o api.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG -I../inst/include/  -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2   -c attributes.cpp -o attributes.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG -I../inst/include/  -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2   -c barrier.cpp -o barrier.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG -I../inst/include/  -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2   -c date.cpp -o date.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG -I../inst/include/  -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2   -c module.cpp -o module.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG -I../inst/include/  -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2   -c rcpp_init.cpp -o rcpp_init.o
+clang++ -std=gnu++20 -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -L/opt/homebrew/opt/gettext/lib -L/opt/homebrew/opt/readline/lib -L/opt/homebrew/opt/xz/lib -L/opt/homebrew/lib -o Rcpp.so api.o attributes.o barrier.o date.o module.o rcpp_init.o -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -lR
+installing to /opt/homebrew/lib/R/4.6/site-library/00LOCK-Rcpp/00new/Rcpp/libs
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (Rcpp)
+* installing *source* package ‘Rdpack’ ...
+** this is package ‘Rdpack’ version ‘2.6.6’
+** package ‘Rdpack’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (Rdpack)
+* installing *source* package ‘minqa’ ...
+** this is package ‘minqa’ version ‘1.2.8’
+** package ‘minqa’ successfully unpacked and MD5 sums checked
+** using staged installation
+** libs
+using Fortran compiler: ‘GNU Fortran (Homebrew GCC 16.2.0) 16.2.0’
+using C++ compiler: ‘Apple clang version 17.0.0 (clang-1700.0.13.5)’
+using SDK: ‘MacOSX15.5.sdk’
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c altmov.f -o altmov.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c bigden.f -o bigden.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c biglag.f -o biglag.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c bobyqa.f -o bobyqa.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c bobyqb.f -o bobyqb.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c lagmax.f -o lagmax.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/homebrew/lib/R/4.6/site-library/Rcpp/include' -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include    -fPIC  -g -O2   -c minqa.cpp -o minqa.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c newuoa.f -o newuoa.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c newuob.f -o newuob.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c prelim.f -o prelim.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c rescue.f -o rescue.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c trsapp.f -o trsapp.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c trsbox.f -o trsbox.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c trstep.f -o trstep.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c uobyqa.f -o uobyqa.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c uobyqb.f -o uobyqb.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c update.f -o update.o
+/opt/homebrew/opt/gcc/bin/gfortran  -fPIC  -g -O2  -c updatebobyqa.f -o updatebobyqa.o
+clang++ -std=gnu++20 -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -L/opt/homebrew/opt/gettext/lib -L/opt/homebrew/opt/readline/lib -L/opt/homebrew/opt/xz/lib -L/opt/homebrew/lib -o minqa.so altmov.o bigden.o biglag.o bobyqa.o bobyqb.o lagmax.o minqa.o newuoa.o newuob.o prelim.o rescue.o trsapp.o trsbox.o trstep.o uobyqa.o uobyqb.o update.o updatebobyqa.o -L/opt/homebrew/opt/gcc/lib/gcc/current/gcc/aarch64-apple-darwin27/16 -L/opt/homebrew/opt/gcc/lib/gcc/current/gcc -L/opt/homebrew/opt/gcc/lib/gcc/current -lemutls_w -lheapt_w -lgfortran -lquadmath -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -lR
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/altmov.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/bigden.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/biglag.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/bobyqa.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/bobyqb.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/lagmax.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/newuoa.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/newuob.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/prelim.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/rescue.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/trsapp.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/trsbox.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/trstep.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/uobyqa.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/uobyqb.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/update.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+ld: warning: object file (/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpHjiZll/R.INSTALL994d1f00b7c/minqa/src/updatebobyqa.o) was built for newer 'macOS' version (27.0) than being linked (15.5)
+installing to /opt/homebrew/lib/R/4.6/site-library/00LOCK-minqa/00new/minqa/libs
+** R
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (minqa)
+* installing *source* package ‘RcppEigen’ ...
+** this is package ‘RcppEigen’ version ‘0.3.4.0.2’
+** package ‘RcppEigen’ successfully unpacked and MD5 sums checked
+** using staged installation
+** libs
+using C++ compiler: ‘Apple clang version 17.0.0 (clang-1700.0.13.5)’
+using SDK: ‘MacOSX15.5.sdk’
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/homebrew/lib/R/4.6/site-library/Rcpp/include' -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include   -I../inst/include -fPIC  -g -O2   -c RcppEigen.cpp -o RcppEigen.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/homebrew/lib/R/4.6/site-library/Rcpp/include' -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include   -I../inst/include -fPIC  -g -O2   -c RcppExports.cpp -o RcppExports.o
+clang++ -std=gnu++20 -I"/opt/homebrew/Cellar/r/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/homebrew/lib/R/4.6/site-library/Rcpp/include' -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/xz/include -I/opt/homebrew/include   -I../inst/include -fPIC  -g -O2   -c fastLm.cpp -o fastLm.o
+clang++ -std=gnu++20 -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -L/opt/homebrew/opt/gettext/lib -L/opt/homebrew/opt/readline/lib -L/opt/homebrew/opt/xz/lib -L/opt/homebrew/lib -o RcppEigen.so RcppEigen.o RcppExports.o fastLm.o -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -lRlapack -L/opt/homebrew/opt/openblas/lib -lopenblas -L/opt/homebrew/opt/gcc/lib/gcc/current/gcc/aarch64-apple-darwin27/16 -L/opt/homebrew/opt/gcc/lib/gcc/current/gcc -L/opt/homebrew/opt/gcc/lib/gcc/current -lemutls_w -lheapt_w -lgfortran -lquadmath -L/opt/homebrew/Cellar/r/4.6.2/lib/R/lib -lR
+installing to /opt/homebrew/lib/R/4.6/site-library/00LOCK-RcppEigen/00new/RcppEigen/libs
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (RcppEigen)
+* installing *source* package ‘reformulas’ ...
+** this is package ‘reformulas’ version ‘0.4.4’
+** package ‘reformulas’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (reformulas)
+ERROR: dependency ‘nloptr’ is not available for package ‘lme4’
+Perhaps try a variation of:
+install.packages('nloptr')
+* removing ‘/opt/homebrew/lib/R/4.6/site-library/lme4’
+
+The downloaded source packages are in
+	‘/private/var/folders/cv/h_p7wrzd3gq95_gdmgbc2yt80000gn/T/RtmpubM5Qx/downloaded_packages’
+Warning messages:
+1: In install.packages("lme4", repos = "https://cloud.r-project.org") :
+  installation of package ‘nloptr’ had non-zero exit status
+2: In install.packages("lme4", repos = "https://cloud.r-project.org") :
+  installation of package ‘lme4’ had non-zero exit status
+R version 4.6.2 (2026-10-29) 
+Error in packageVersion("lme4") : there is no package called ‘lme4’
+Calls: cat -> packageVersion
+Execution halted
+exit 1
