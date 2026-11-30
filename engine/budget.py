@@ -56,9 +56,14 @@ def est_tokens(system: str, messages: list[dict]) -> int:
     return int(math.ceil(n / CHARS_PER_TOKEN_EST))
 
 
-def request_key(provider: str, model_id: str, sampling: dict, system: str, messages: list[dict]) -> str:
-    blob = json.dumps({"provider": provider, "model_id": model_id, "sampling": sampling, "system": system,
-                       "messages": messages}, sort_keys=True, separators=(",", ":"))
+def request_key(provider: str, model_id: str, sampling: dict, system: str, messages: list[dict],
+                extra: dict | None = None) -> str:
+    """sha256 of the request. extra (1.3.2, e.g. {"repeat": r} for the seller battery) is part of the key only when
+    given, so every key made without it is unchanged."""
+    d = {"provider": provider, "model_id": model_id, "sampling": sampling, "system": system, "messages": messages}
+    if extra:
+        d["extra"] = extra
+    blob = json.dumps(d, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
@@ -159,10 +164,11 @@ class SpendTracker:
         if self.day_usd() + c > b.max_usd_day + 1e-12:
             self._refuse(f"max_usd_day {b.max_usd_day} would be passed (ledger {b.ledger})")
 
-    def call(self, agent, system: str, messages: list[dict], fallback_raw: str) -> str:
-        """One LLM request for `agent` (an LLMAgent): cache, gate, call, record. Returns the reply text."""
+    def call(self, agent, system: str, messages: list[dict], fallback_raw: str, key_extra: dict | None = None) -> str:
+        """One LLM request for `agent` (an LLMAgent): cache, gate, call, record. Returns the reply text.
+        key_extra (1.3.2): extra fields of the cache key, e.g. the repeat index of a seller-battery draw."""
         sampling = agent.sampling_dict()
-        key = request_key(agent.provider, agent.model_id, sampling, system, messages)
+        key = request_key(agent.provider, agent.model_id, sampling, system, messages, key_extra)
         cache = self._load_cache() if self.b.response_cache else {}
         if key in cache:
             self.cache_hits += 1
@@ -189,6 +195,66 @@ class SpendTracker:
                       "input_tokens": ui, "output_tokens": uo, "usd": round(c, 10)})
         self._cache_put(key, raw)
         return raw
+
+    # ---------------------------------------------------------------- batches (1.3.2, plan 2026-12-01 D1)
+
+    def batch_price(self, model_id: str) -> dict | None:
+        """Batch prices: prices[model]["batch_in"/"batch_out"] if given, else the live prices (a higher bound)."""
+        p = (self.b.prices or {}).get(model_id)
+        base = self.price(model_id)
+        if base is None:
+            return None
+        if {"batch_in", "batch_out"} <= set(p):
+            return {"in": float(p["batch_in"]), "out": float(p["batch_out"])}
+        return base
+
+    def batch_cost(self, model_id: str, tin: int, tout: int) -> float:
+        p = self.batch_price(model_id)
+        return 0.0 if p is None else (tin * p["in"] + tout * p["out"]) / 1e6
+
+    def check_batch(self, model_id: str, worst: list[tuple[int, int]]) -> float:
+        """Raise BudgetExceeded (and stop the run) unless every request of a batch fits at its worst case
+        (input estimate, max_out), at batch prices. Returns the worst-case cost."""
+        if self.stopped is not None:
+            self._refuse(f"run already stopped: {self.stopped}")
+        if not self.allow_spend:
+            self._refuse("spend not allowed (start the run with --allow-spend)")
+        if self.batch_price(model_id) is None:
+            self._refuse(f"no price for model {model_id!r} in agents.budget.prices")
+        tin, tout = sum(a for a, _ in worst), sum(b for _, b in worst)
+        c = self.batch_cost(model_id, tin, tout)
+        b = self.b
+        if self.calls + len(worst) > b.max_calls_run:
+            self._refuse(f"max_calls_run {b.max_calls_run} would be passed by a batch of {len(worst)}")
+        if self.input_tokens + self.output_tokens + tin + tout > b.max_tokens_run:
+            self._refuse(f"max_tokens_run {b.max_tokens_run} would be passed")
+        if self.usd + c > b.max_usd_run + 1e-12:
+            self._refuse(f"max_usd_run {b.max_usd_run} would be passed (batch worst case ${c:.2f})")
+        if self.day_usd() + c > b.max_usd_day + 1e-12:
+            self._refuse(f"max_usd_day {b.max_usd_day} would be passed (ledger {b.ledger})")
+        return c
+
+    def record(self, provider: str, model_id: str, key: str, raw: str, usage: dict, batch: bool = False) -> float:
+        """Record one completed request made outside call() (a batch item): usage, ledger line, cache."""
+        ui, uo = int(usage.get("input_tokens", 0)), int(usage.get("output_tokens", 0))
+        c = self.batch_cost(model_id, ui, uo) if batch else self.cost(model_id, ui, uo)
+        self.calls += 1
+        self.input_tokens += ui
+        self.output_tokens += uo
+        self.usd += c
+        self._ledger({"ts": _dt.datetime.now().isoformat(timespec="seconds"), "date": self._today(),
+                      "run_id": self.run_id, "provider": provider, "model_id": model_id, "input_tokens": ui,
+                      "output_tokens": uo, "usd": round(c, 10), "batch": bool(batch)})
+        self._cache_put(key, raw)
+        return c
+
+    def cached(self, key: str) -> str | None:
+        if not self.b.response_cache:
+            return None
+        r = self._load_cache().get(key)
+        if r is not None:
+            self.cache_hits += 1
+        return r
 
     def summary(self) -> dict:
         out = {"allow_spend": self.allow_spend, "calls": self.calls, "input_tokens": self.input_tokens,

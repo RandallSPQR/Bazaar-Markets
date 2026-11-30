@@ -1,0 +1,10 @@
+{
+ "_note": "PLACEHOLDER: Randall sets max_usd_run and max_usd_day and the price table (plan 2026-12-01, items 2 and 3 before Stage 5). prices: model_id -> {\"in\", \"out\"} in $ per million tokens (live), and optionally {\"batch_in\", \"batch_out\"} (else batch calls are charged at live prices, a higher bound). Every limit 0 = no call possible.",
+ "max_calls_run": 0,
+ "max_tokens_run": 0,
+ "max_usd_run": 0.0,
+ "max_usd_day": 0.0,
+ "prices": {},
+ "ledger": "runs/llm_ledger.jsonl",
+ "response_cache": "runs/llm_battery_v1/private/response_cache.jsonl"
+}

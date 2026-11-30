@@ -1,0 +1,7 @@
+{
+ "_note": "PLACEHOLDER: Randall fills in the pinned model ids (plan 2026-12-01, item 1 before Stage 5). provider: anthropic | openai | gemini. temperature: 1.0, or null where the model refuses one (the provider default is then recorded). reasoning: one fixed setting per model (anthropic {\"budget_tokens\": N}; openai {\"effort\": \"low\"}; gemini {\"thinking_budget\": N}), or null. max_tokens: fixed per model, including any reasoning tokens.",
+ "models": [
+  {"name": "MODEL_A", "provider": "PLACEHOLDER", "model_id": "PLACEHOLDER", "temperature": 1.0, "reasoning": null, "max_tokens": 400},
+  {"name": "MODEL_B", "provider": "PLACEHOLDER", "model_id": "PLACEHOLDER", "temperature": 1.0, "reasoning": null, "max_tokens": 400}
+ ]
+}

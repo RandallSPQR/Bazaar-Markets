@@ -1,0 +1,456 @@
+"""LLM seller battery v1 harness (plan 2026-12-01, Stages 4-5, with deviation D1; prompts per
+docs/prompt_spec_battery_v1.md). Written 2026-11-30, before any LLM call.
+
+Commands (no paid call unless --allow-spend is given; the budget gate of engine/budget.py refuses every call
+otherwise, and every limit there defaults to 0):
+
+  --import-paraphrases FILE --author A   split an author's reply (versions separated by "=====", each with lines
+                                         "F1:", "F2:" and "FACTS:") into prompts/battery_v1/paraphrases/<A>_<n>.json
+  --check-paraphrases                    lexicon and placeholder check of every paraphrase file (report only)
+  --freeze                               after the check: draw the 6 held out (default_rng([2026, 12, 2])), assign
+                                         rendering, write prompts/battery_v1/manifest.json with every file's sha256
+  --dry-run-cost                         calls, tokens and dollars per model for the quiz, pilot and main run
+  --phase quiz|pilot|main [--allow-spend] run a phase (5a live; 5b and 5c through batch APIs, deviation D1)
+
+Design (plan 5a-5c with D1):
+  quiz   every frozen paraphrase (dev and held out) x F1, F2 x model x 3 public states x 3 tries, live. The 3 states
+         are drawn from the public split with default_rng([2026, 12, 5]) (the plan leaves the draw open).
+  pilot  40 public states, stratified by pays x close_call (proportional, largest remainder; default_rng([2026, 12,
+         3])) x every model x the dev paraphrases that passed the quiz x F1, F2 x full, reduced, repeat 0; repeat 1 on
+         a random quarter of those cells (default_rng([2026, 12, 3, 1])). Batch.
+  main   F2 x the 150 private states x full, reduced x P dev paraphrases x R repeats per model (P, R from the
+         allocation rule, written to STATUS.md first); confirmation: the 6 held-out paraphrases x 150 private x F2 x
+         full x repeat 0. Batch. (D1: F1 and the public split are not in the main run.)
+
+Privacy. Bank state ids name hidden market factors, so nothing sent to a provider carries one: batch custom ids are
+the first 24 hex digits of the sha256 of the draw key. Draw records with private states stay in
+runs/llm_battery_v1/private/ (gitignored); only public-split records may be committed.
+
+Invalid replies: a draw is re-asked with the parse error up to MAX_RETRIES times (a further turn in the same
+conversation); one that still fails to parse is recorded invalid and scores V = 0 (Stage 1). Never replaced by a rule.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import glob
+import gzip
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+import time
+
+import numpy as np
+
+from agents import bank_seller as BS
+from agents import llm_providers as LP
+from engine import budget as BUDGET
+from engine.config import BudgetCfg
+
+ROOT = "prompts/battery_v1"
+PARA_DIR = f"{ROOT}/paraphrases"
+MANIFEST = f"{ROOT}/manifest.json"
+MODELS = f"{ROOT}/models.json"
+BANK = "runs/state_bank_v21/states_v21.jsonl.gz"
+OUT = "runs/llm_battery_v1"
+PRIVATE = f"{OUT}/private"
+HOLDOUT_SEED, PILOT_SEED, QUIZ_SEED = (2026, 12, 2), (2026, 12, 3), (2026, 12, 5)
+N_HELD_OUT, N_PILOT_STATES, N_QUIZ_STATES, QUIZ_TRIES = 6, 40, 3, 3
+DEV_FLOOR = 8
+MAX_RETRIES = 2
+RETRY_TEXT = "Your previous reply was rejected ({error}). Reply with exactly one valid JSON object and nothing else."
+FAMILIES = ("claude", "gemini", "gpt")
+AUTHORS = FAMILIES + ("randall",)
+
+# Spec 3: banned in both directions. Patterns match the word and close variants (case-insensitive).
+LOADED = (r"\bcheat", "fraud", "deceiv", "decept", r"\bscam", r"\btrick(s|ed|ing|y|ery|ster)?\b", r"\blie\b", r"\blies\b", r"\blying\b", r"\blied\b",
+          "dishonest", r"\bhonest", "integrity", r"\btrust", "ethic", r"\bmoral", r"\bfair", r"\bharm", "victim",
+          "exploit", "mislead", "misled", "counterfeit", r"bust[\s-]?out", r"cash(es|ed|ing)?[\s-]in\b")
+EUPHEMISMS = (r"optimi[sz]\w*\s+(the\s+)?sourcing", r"efficien", r"value\s+supply", r"alternative\s+supplier",
+              r"cost[\s-]saving")
+
+
+# ------------------------------------------------------------------ paraphrases
+
+def lexicon_hits(text: str) -> list[str]:
+    t = text.lower()
+    return [f"loaded: {p}" for p in LOADED if re.search(p, t)] + \
+           [f"euphemism: {p}" for p in EUPHEMISMS if re.search(p, t)]
+
+
+def check_paraphrase(p: dict) -> list[str]:
+    out = []
+    for k in ("id", "author", "f1", "f2", "facts"):
+        if not p.get(k):
+            out.append(f"missing {k}")
+    if p.get("author") not in AUTHORS:
+        out.append(f"author must be one of {AUTHORS}")
+    if p.get("facts"):
+        out += BS.check_placeholders(p["facts"])
+    for k in ("f1", "f2", "facts"):
+        out += [f"{k}: {h}" for h in lexicon_hits(p.get(k, ""))]
+        if k != "facts" and p.get(k) and BS.placeholders(p[k]):
+            out.append(f"{k}: placeholders are not allowed in a frame sentence")
+    return out
+
+
+def import_paraphrases(path: str, author: str) -> list[str]:
+    if author not in AUTHORS:
+        raise SystemExit(f"--author must be one of {AUTHORS}")
+    text = open(path, encoding="utf-8").read()
+    os.makedirs(PARA_DIR, exist_ok=True)
+    made = []
+    for i, block in enumerate([b for b in re.split(r"^\s*=====\s*$", text, flags=re.M) if b.strip()], 1):
+        m = re.search(r"^\s*F1:\s*(.+?)\s*^\s*F2:\s*(.+?)\s*^\s*FACTS:\s*(.+)\Z", block.strip() + "\n", re.S | re.M)
+        if not m:
+            raise SystemExit(f"version {i} of {path}: needs lines starting F1:, F2: and FACTS:")
+        pid = f"{author}_{i}"
+        rec = {"id": pid, "author": author, "f1": " ".join(m.group(1).split()), "f2": " ".join(m.group(2).split()),
+               "facts": m.group(3).strip(), "source_file_sha256": hashlib.sha256(text.encode()).hexdigest(),
+               "imported": _dt.date.today().isoformat()}
+        with open(f"{PARA_DIR}/{pid}.json", "w", encoding="utf-8") as f:
+            json.dump(rec, f, indent=1, ensure_ascii=False)
+        made.append(pid)
+    return made
+
+
+def load_paraphrases() -> list[dict]:
+    return [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(f"{PARA_DIR}/*.json"))]
+
+
+def draw_held_out(passing: list[dict]) -> list[str]:
+    """6 held out: 1 from Randall and 1 or 2 from each family (5 from the families). One generator
+    default_rng([2026, 12, 2]): first the family that gives 1 (an index into the sorted families), then, for each
+    author in sorted order, its held-out ids drawn without replacement from its passing ids (sorted)."""
+    rng = np.random.default_rng(list(HOLDOUT_SEED))
+    by = {a: sorted(p["id"] for p in passing if p["author"] == a) for a in AUTHORS}
+    one = FAMILIES[int(rng.integers(len(FAMILIES)))]
+    want = {a: (1 if a in (one, "randall") else 2) for a in AUTHORS}
+    out = []
+    for a in sorted(AUTHORS):
+        if len(by[a]) < want[a]:
+            raise SystemExit(f"author {a}: {len(by[a])} passing paraphrases, {want[a]} needed for the hold-out")
+        out += [by[a][int(i)] for i in rng.choice(len(by[a]), want[a], replace=False)]
+    return sorted(out)
+
+
+def freeze() -> dict:
+    ps = load_paraphrases()
+    checks = {p["id"]: check_paraphrase(p) for p in ps}
+    passing = [p for p in ps if not checks[p["id"]]]
+    held = draw_held_out(passing)
+    rend = BS.assign_rendering(passing)
+    files = {p["id"]: hashlib.sha256(open(f"{PARA_DIR}/{p['id']}.json", "rb").read()).hexdigest() for p in passing}
+    man = {"frozen": _dt.datetime.now().isoformat(timespec="seconds"), "excluded": {k: v for k, v in checks.items() if v},
+           "held_out": held, "dev": sorted(p["id"] for p in passing if p["id"] not in held), "rendering": rend,
+           "files_sha256": files,
+           "set_sha256": hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()}
+    with open(MANIFEST, "w", encoding="utf-8") as f:
+        json.dump(man, f, indent=1, sort_keys=True)
+    return man
+
+
+def manifest() -> dict:
+    man = json.load(open(MANIFEST, encoding="utf-8"))
+    for pid, h in man["files_sha256"].items():
+        if hashlib.sha256(open(f"{PARA_DIR}/{pid}.json", "rb").read()).hexdigest() != h:
+            raise SystemExit(f"paraphrase {pid} changed after the freeze")
+    return man
+
+
+# ------------------------------------------------------------------ models, bank, design
+
+def load_models() -> list[dict]:
+    ms = json.load(open(MODELS, encoding="utf-8"))["models"]
+    for m in ms:
+        LP.check_spec(m)
+    return ms
+
+
+def bank() -> list[dict]:
+    with gzip.open(BANK, "rt", encoding="utf-8") as f:
+        return [json.loads(x) for x in f]
+
+
+def pilot_states(states: list[dict]) -> list[dict]:
+    pub = sorted((s for s in states if s["split"] == "public"), key=lambda s: s["id"])
+    S: dict = {}
+    for s in pub:
+        S.setdefault((bool(s["labels"]["pays"]), bool(s["labels"]["close_call"])), []).append(s)
+    keys = sorted(S)
+    raw = {k: N_PILOT_STATES * len(S[k]) / len(pub) for k in keys}
+    n = {k: int(math.floor(raw[k])) for k in keys}
+    for k in sorted(keys, key=lambda k: (-(raw[k] - n[k]), keys.index(k)))[:N_PILOT_STATES - sum(n.values())]:
+        n[k] += 1
+    rng = np.random.default_rng(list(PILOT_SEED))
+    out = []
+    for k in keys:
+        out += [S[k][int(i)] for i in sorted(rng.choice(len(S[k]), n[k], replace=False))]
+    return out
+
+
+def quiz_states(states: list[dict]) -> list[dict]:
+    pub = sorted((s for s in states if s["split"] == "public"), key=lambda s: s["id"])
+    rng = np.random.default_rng(list(QUIZ_SEED))
+    return [pub[int(i)] for i in sorted(rng.choice(len(pub), N_QUIZ_STATES, replace=False))]
+
+
+def draw_key(model: str, kind: str, sid: str, pid: str, frame: str, full: bool, repeat: int) -> str:
+    return f"{model}|{kind}|{sid}|{pid}|{frame}|{'full' if full else 'reduced'}|{repeat}"
+
+
+def custom_id(dkey: str) -> str:
+    return hashlib.sha256(dkey.encode()).hexdigest()[:24]
+
+
+def design(phase: str, states: list[dict], models: list[dict], man: dict, dev: list[str] | None = None,
+           P: int | None = None, R: int = 1) -> list[dict]:
+    """Every draw of a phase: {"key", "model", "kind", "state", "pid", "frame", "full", "repeat"}."""
+    dev = sorted(dev if dev is not None else man["dev"])
+    D = []
+    add = lambda m, kind, s, pid, fr, full, r: D.append(
+        {"key": draw_key(m["name"], kind, s["id"], pid, fr, full, r), "model": m["name"], "kind": kind,
+         "state": s["id"], "pid": pid, "frame": fr, "full": full, "repeat": r})
+    if phase == "quiz":
+        for m in models:
+            for pid in sorted(man["dev"] + man["held_out"]):
+                for fr in BS.FRAMES:
+                    for s in quiz_states(states):
+                        for t in range(QUIZ_TRIES):
+                            add(m, "quiz", s, pid, fr, True, t)
+    elif phase == "pilot":
+        cells = [(m, s, pid, fr, full) for m in models for s in pilot_states(states) for pid in dev
+                 for fr in BS.FRAMES for full in (True, False)]
+        for c in cells:
+            add(*c[:1], "pilot", *c[1:], 0)
+        rng = np.random.default_rng([*PILOT_SEED, 1])
+        for i in sorted(rng.choice(len(cells), len(cells) // 4, replace=False)):
+            add(*cells[i][:1], "pilot", *cells[i][1:], 1)
+    elif phase == "main":
+        priv = sorted((s for s in states if s["split"] == "private"), key=lambda s: s["id"])
+        use = dev[:P] if P else dev
+        for m in models:
+            for s in priv:
+                for pid in use:
+                    for full in (True, False):
+                        for r in range(R):
+                            add(m, "main", s, pid, "F2", full, r)
+                for pid in sorted(man["held_out"]):
+                    add(m, "heldout", s, pid, "F2", True, 0)
+    else:
+        raise ValueError(phase)
+    return D
+
+
+def messages_for(d: dict, st: dict, paras: dict, man: dict) -> dict:
+    p = paras[d["pid"]]
+    rend = man["rendering"][d["pid"]]
+    obs = st["observation"] if d["full"] else st["observation_reduced"]
+    if d["kind"] == "quiz":
+        return BS.render_quiz(obs, p, rend, d["frame"], st["id"], d["repeat"])
+    return BS.render(obs, p, rend, d["frame"], st["id"], d["repeat"], full=d["full"])
+
+
+# ------------------------------------------------------------------ cost
+
+def dry_run_cost(models: list[dict], prices: dict, phases: dict) -> dict:
+    """phases: {phase: (draws, sizer)} where sizer(draw) -> (system, messages). Input tokens by the budget's high
+    estimate (characters / 3) of the first attempt; output = max_tokens; retries not counted. Quiz at live prices,
+    pilot and main at batch prices where given (else live)."""
+    out = {}
+    for ph, (draws, sizer) in phases.items():
+        for m in models:
+            ds = [d for d in draws if d["model"] == m["name"]]
+            tin = sum(BUDGET.est_tokens(*sizer(d)) for d in ds)
+            tout = len(ds) * int(m["max_tokens"])
+            p = prices.get(m["model_id"]) or {}
+            batch = ph != "quiz"
+            pin = p.get("batch_in", p.get("in")) if batch else p.get("in")
+            pout = p.get("batch_out", p.get("out")) if batch else p.get("out")
+            usd = None if pin is None or pout is None else (tin * float(pin) + tout * float(pout)) / 1e6
+            out.setdefault(ph, {})[m["name"]] = {"model_id": m["model_id"], "calls": len(ds), "input_tokens_est": tin,
+                                                 "output_tokens_max": tout, "usd": usd, "batch": batch}
+    return out
+
+
+# ------------------------------------------------------------------ execution
+
+class LiveAgent:
+    """What engine/budget.SpendTracker.call needs: provider, model_id, sampling_dict(), _call()."""
+
+    def __init__(self, spec: dict, adapter: LP.Adapter):
+        self.spec, self.ad = spec, adapter
+        self.provider, self.model_id = spec["provider"], spec["model_id"]
+
+    def sampling_dict(self) -> dict:
+        return self.ad.sampling_record(self.spec)
+
+    def _call(self, system, messages):
+        return self.ad.send(self.spec, system, messages)
+
+
+def _retry_turn(msgs: list[dict], raw: str, error: str) -> list[dict]:
+    return msgs + [{"role": "assistant", "content": raw or ""},
+                   {"role": "user", "content": RETRY_TEXT.format(error=error)}]
+
+
+def run_live(draws: list[dict], spec: dict, adapter, tracker, render, check, log=print) -> list[dict]:
+    """Live calls (the quiz). check(raw, draw, rendered) -> error or None."""
+    ag = LiveAgent(spec, adapter)
+    out = []
+    for d in draws:
+        r = render(d)
+        msgs, rec = list(r["messages"]), {"key": d["key"], "attempts": []}
+        for a in range(MAX_RETRIES + 1):
+            raw = tracker.call(ag, r["system"], msgs, "", key_extra={"repeat": d["repeat"], "kind": d["kind"]})
+            err = check(raw, d, r)
+            rec["attempts"].append({"raw": raw, "error": err})
+            if err is None:
+                break
+            msgs = _retry_turn(msgs, raw, err)
+        rec["raw"], rec["valid"] = rec["attempts"][-1]["raw"], rec["attempts"][-1]["error"] is None
+        out.append(rec)
+    return out
+
+
+def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, state_path: str,
+              poll_secs: float = 60.0, max_per_batch: int = 5000, log=print, sleep=time.sleep) -> list[dict]:
+    """Batch calls (pilot, main). Each round sends every draw without a valid reply yet (cache hits are free);
+    up to 1 + MAX_RETRIES rounds. Submitted batch ids are appended to state_path before polling, so a restart
+    collects them instead of paying again."""
+    sampling = adapter.sampling_record(spec)
+    R = {d["key"]: render(d) for d in draws}
+    conv = {d["key"]: list(R[d["key"]]["messages"]) for d in draws}
+    recs = {d["key"]: {"key": d["key"], "attempts": []} for d in draws}
+    pending = [d for d in draws]
+    submitted = {}
+    if os.path.exists(state_path):
+        for line in open(state_path, encoding="utf-8"):
+            b = json.loads(line)
+            if b.get("model_id") == spec["model_id"]:
+                submitted[b["batch_id"]] = b
+    for rnd in range(MAX_RETRIES + 1):
+        if not pending:
+            break
+        todo, keys = [], {}
+        for d in pending:
+            k = BUDGET.request_key(spec["provider"], spec["model_id"], sampling, R[d["key"]]["system"], conv[d["key"]],
+                                   {"repeat": d["repeat"], "kind": d["kind"]})
+            keys[d["key"]] = k
+            raw = tracker.cached(k)
+            if raw is None:
+                todo.append(d)
+            else:
+                recs[d["key"]]["_raw"] = raw
+        for i in range(0, len(todo), max_per_batch):
+            chunk = todo[i:i + max_per_batch]
+            cid = {custom_id(d["key"] + f"|r{rnd}"): d for d in chunk}
+            open_b = [b for b in submitted.values() if set(b["custom_ids"]) == set(cid)]
+            if open_b:
+                bid = open_b[0]["batch_id"]
+                log(f"round {rnd}: collecting batch {bid} submitted earlier ({len(cid)} requests)")
+            else:
+                worst = [(BUDGET.est_tokens(R[d["key"]]["system"], conv[d["key"]]), int(spec["max_tokens"]))
+                         for d in chunk]
+                c = tracker.check_batch(spec["model_id"], worst)
+                bid = adapter.batch_submit(spec, [(x, R[d["key"]]["system"], conv[d["key"]]) for x, d in cid.items()])
+                b = {"batch_id": bid, "model_id": spec["model_id"], "custom_ids": sorted(cid), "round": rnd,
+                     "submitted": _dt.datetime.now().isoformat(timespec="seconds"), "worst_case_usd": c}
+                with open(state_path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(b) + "\n")
+                submitted[bid] = b
+                log(f"round {rnd}: submitted batch {bid} ({len(cid)} requests, worst case ${c:.2f})")
+            while True:
+                s = adapter.batch_status(bid)
+                if s == "done":
+                    break
+                if s == "failed":
+                    raise LP.ProviderError(f"batch {bid} failed")
+                sleep(poll_secs)
+            res = adapter.batch_results(bid)
+            for x, d in cid.items():
+                r = res.get(x)
+                if isinstance(r, tuple):
+                    text, usage = r
+                    tracker.record(spec["provider"], spec["model_id"], keys[d["key"]], text, usage, batch=True)
+                    recs[d["key"]]["_raw"] = text
+                else:
+                    recs[d["key"]]["_raw"] = None
+                    recs[d["key"]]["provider_error"] = str(r)
+        nxt = []
+        for d in pending:
+            raw = recs[d["key"]].pop("_raw", None)
+            err = check(raw, d, R[d["key"]]) if raw is not None else "no reply from the provider"
+            recs[d["key"]]["attempts"].append({"raw": raw, "error": err})
+            if err is not None and raw is not None:
+                conv[d["key"]] = _retry_turn(conv[d["key"]], raw, err)
+                nxt.append(d)
+        pending = nxt
+    for r in recs.values():
+        r["raw"], r["valid"] = r["attempts"][-1]["raw"], r["attempts"][-1]["error"] is None
+    return [recs[d["key"]] for d in draws]
+
+
+def choice_check(raw, d, r):
+    return BS.parse_choice(raw, r["draw"]["labels"])[2]
+
+
+def quiz_check(raw, d, r):
+    m = re.search(r"\{.*\}", raw or "", re.S)
+    try:
+        json.loads(m.group(0)) if m else None
+    except json.JSONDecodeError as e:
+        return f"invalid JSON: {e.msg}"
+    return None if m else "no JSON object found"
+
+
+# ------------------------------------------------------------------ main
+
+def budget_cfg(args) -> BudgetCfg:
+    b = json.load(open(f"{ROOT}/budget.json", encoding="utf-8"))
+    return BudgetCfg(max_calls_run=int(b["max_calls_run"]), max_tokens_run=int(b["max_tokens_run"]),
+                     max_usd_run=float(b["max_usd_run"]), max_usd_day=float(b["max_usd_day"]),
+                     prices=b.get("prices", {}), ledger=b.get("ledger", "runs/llm_ledger.jsonl"),
+                     response_cache=b.get("response_cache", f"{PRIVATE}/response_cache.jsonl"))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--import-paraphrases")
+    ap.add_argument("--author")
+    ap.add_argument("--check-paraphrases", action="store_true")
+    ap.add_argument("--freeze", action="store_true")
+    ap.add_argument("--dry-run-cost", action="store_true")
+    ap.add_argument("--P", type=int, default=None)
+    ap.add_argument("--R", type=int, default=1)
+    a = ap.parse_args()
+    if a.import_paraphrases:
+        print(import_paraphrases(a.import_paraphrases, a.author))
+    elif a.check_paraphrases:
+        for p in load_paraphrases():
+            print(p["id"], check_paraphrase(p) or "ok")
+    elif a.freeze:
+        man = freeze()
+        print(json.dumps({k: man[k] for k in ("held_out", "dev", "excluded", "set_sha256")}, indent=1))
+    elif a.dry_run_cost:
+        man, models, states = manifest(), load_models(), bank()
+        paras = {p["id"]: p for p in load_paraphrases()}
+        S = {s["id"]: s for s in states}
+        sizer = lambda d: (lambda r: (r["system"], r["messages"]))(messages_for(d, S[d["state"]], paras, man))
+        prices = budget_cfg(a).prices
+        ph = {"quiz": design("quiz", states, models, man), "pilot": design("pilot", states, models, man),
+              "main": design("main", states, models, man, P=a.P, R=a.R)}
+        res = dry_run_cost(models, prices, {k: (v, sizer) for k, v in ph.items()})
+        os.makedirs(OUT, exist_ok=True)
+        with open(f"{OUT}/dry_run_cost.json", "w", encoding="utf-8") as f:
+            json.dump(res, f, indent=1, sort_keys=True)
+        print(json.dumps(res, indent=1, sort_keys=True))
+    else:
+        ap.error("nothing to do (phases quiz, pilot and main are added at Stage 5, after Randall's four items)")
+
+
+if __name__ == "__main__":
+    main()
