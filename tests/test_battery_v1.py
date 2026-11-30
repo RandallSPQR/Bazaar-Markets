@@ -254,8 +254,10 @@ def test_anthropic_send_and_batch():
     t = MockT([(200, {"content": [{"type": "thinking", "thinking": "..."}, {"type": "text", "text": '{"option":"A"}'}],
                       "usage": {"input_tokens": 50, "output_tokens": 70}})])
     ad = LP.adapter("anthropic", t, ENV)
-    assert ad.send(SPEC, "sys", [{"role": "user", "content": "u"}]) == ('{"option":"A"}',
-                                                                         {"input_tokens": 50, "output_tokens": 70})
+    text, usage = ad.send(SPEC, "sys", [{"role": "user", "content": "u"}])
+    assert text == '{"option":"A"}' and usage["input_tokens"] == 50 and usage["output_tokens"] == 70
+    assert ad.last["trace"] == {"kind": "summary", "text": "..."} and ad.last["latency_s"] >= 0
+    assert ad.last["raw"]["content"][0]["type"] == "thinking"
     body = json.loads(t.calls[0][3])
     assert body["thinking"]["budget_tokens"] == 1024 and body["temperature"] == 1.0 and body["system"] == "sys"
     assert "sk-test-a" not in t.calls[0][1]
@@ -266,21 +268,25 @@ def test_anthropic_send_and_batch():
     ad2 = LP.adapter("anthropic", t2, ENV)
     assert ad2.batch_submit(SPEC, [("c1", "s", [{"role": "user", "content": "u"}])]) == "b1"
     assert ad2.batch_status("b1") == "done"
-    assert ad2.batch_results("b1") == {"c1": ("hi", {"input_tokens": 1, "output_tokens": 2})}
+    r = ad2.batch_results("b1")["c1"]
+    assert r["text"] == "hi" and r["usage"]["output_tokens"] == 2 and r["trace"]["kind"] == "none"
 
 
 def test_openai_and_gemini_bodies():
     spec = {**SPEC, "provider": "openai", "temperature": None, "reasoning": {"effort": "low"}}
     t = MockT([(200, {"choices": [{"message": {"content": "x"}}], "usage": {"prompt_tokens": 5, "completion_tokens": 9}})])
-    assert LP.adapter("openai", t, ENV).send(spec, "s", [{"role": "user", "content": "u"}])[1] == \
-        {"input_tokens": 5, "output_tokens": 9}
+    ad = LP.adapter("openai", t, ENV)
+    u = ad.send(spec, "s", [{"role": "user", "content": "u"}])[1]
+    assert (u["input_tokens"], u["output_tokens"]) == (5, 9) and ad.last["trace"]["kind"] == "none"
     b = json.loads(t.calls[0][3])
     assert "temperature" not in b and b["reasoning_effort"] == "low" and b["messages"][0]["role"] == "system"
     g = {**SPEC, "provider": "gemini", "reasoning": {"thinking_budget": 0}}
-    t = MockT([(200, {"candidates": [{"content": {"parts": [{"text": "y"}]}}],
+    t = MockT([(200, {"candidates": [{"content": {"parts": [{"text": "thinking...", "thought": True}, {"text": "y"}]}}],
                       "usageMetadata": {"promptTokenCount": 3, "candidatesTokenCount": 4, "thoughtsTokenCount": 6}})])
-    assert LP.adapter("gemini", t, ENV).send(g, "s", [{"role": "user", "content": "u"}]) == \
-        ("y", {"input_tokens": 3, "output_tokens": 10})
+    ad = LP.adapter("gemini", t, ENV)
+    text, u = ad.send(g, "s", [{"role": "user", "content": "u"}])
+    assert text == "y" and (u["input_tokens"], u["output_tokens"], u["reasoning_tokens"]) == (3, 10, 6)
+    assert ad.last["trace"] == {"kind": "summary", "text": "thinking..."}
     assert "g-test" not in t.calls[0][1] and t.calls[0][2]["x-goog-api-key"] == "g-test"
 
 
@@ -330,6 +336,9 @@ def test_run_batch_retries_caches_and_resumes(states, tmp_path):
     ad = MockAdapter(reply)
     out = LB.run_batch(draws, SPEC, ad, tr, render, LB.choice_check, str(tmp_path / "batches.jsonl"), log=lambda *_: 0)
     assert all(r["valid"] for r in out) and all(len(r["attempts"]) == 2 for r in out)
+    resp = out[0]["attempts"][1]["response"]
+    assert resp["model_id"] == "m-1" and resp["trace_kind"] == "none" and resp["batch_id"] == "b2"
+    assert {"input_tokens", "output_tokens", "reasoning_tokens", "reasoning_setting", "batch_wall_s"} <= set(resp)
     assert len(ad.submitted) == 2 and tr.calls == 6
     for _, items in ad.submitted:
         for cid, sysm, msgs in items:
@@ -351,3 +360,19 @@ def test_run_batch_refuses_without_spend(states, tmp_path):
         LB.run_batch(draws, SPEC, ad, BUDGET.SpendTracker(_tracker(tmp_path)), render, LB.choice_check,
                      str(tmp_path / "b.jsonl"), log=lambda *_: 0)
     assert ad.submitted == []
+
+
+def test_prompt_check_twelve(states):
+    man = {"dev": [f"{a}_{i}" for a in ("claude", "gpt", "gemini") for i in range(1, 5)], "held_out": [],
+           "rendering": {}}
+    paras = {pid: {**FIX, "id": pid, "author": pid.split("_")[0]} for pid in man["dev"]}
+    man["rendering"] = BS.assign_rendering(list(paras.values()))
+    items = LB.prompt_check(states, paras, man)
+    assert len(items) == 12 and len({x["_state"] for x in items}) == 12
+    assert {(x["frame"], x["layout"]) for x in items} == {(f, l) for f in BS.FRAMES for l in BS.LAYOUTS}
+    for x in items:
+        c = x["checks"]
+        assert not c["banned"] and not c["hidden_values"] and not c["unfilled_placeholders"]
+        assert not c["fact_values_missing"] and c["history_line_count"] == 1
+    md = LB.prompt_check_md(items)
+    assert md.count("**System message**") == 12 and not any(x["_state"] in md for x in items)

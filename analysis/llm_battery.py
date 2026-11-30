@@ -292,6 +292,25 @@ class LiveAgent:
         return self.ad.send(self.spec, system, messages)
 
 
+def _full(r) -> dict:
+    """A provider result as {"text", "usage", "trace", "raw"} (adapters return parse_full dicts; tuples are accepted)."""
+    if isinstance(r, dict):
+        return r
+    text, usage = r
+    return {"text": text, "usage": {**usage, "reasoning_tokens": usage.get("reasoning_tokens")},
+            "trace": {"kind": "none", "text": None}, "raw": None}
+
+
+def response_record(spec: dict, full: dict | None, **extra) -> dict:
+    """D5.2: what is kept per call. Private-split records go only to runs/llm_battery_v1/private/ (gitignored)."""
+    u = (full or {}).get("usage") or {}
+    return {"provider": spec["provider"], "model_id": spec["model_id"], "reasoning_setting": spec.get("reasoning"),
+            "temperature": spec.get("temperature"), "input_tokens": u.get("input_tokens"),
+            "output_tokens": u.get("output_tokens"), "reasoning_tokens": u.get("reasoning_tokens"),
+            "trace_kind": ((full or {}).get("trace") or {}).get("kind", "none"),
+            "trace_text": ((full or {}).get("trace") or {}).get("text"), "raw": (full or {}).get("raw"), **extra}
+
+
 def _retry_turn(msgs: list[dict], raw: str, error: str) -> list[dict]:
     return msgs + [{"role": "assistant", "content": raw or ""},
                    {"role": "user", "content": RETRY_TEXT.format(error=error)}]
@@ -305,9 +324,14 @@ def run_live(draws: list[dict], spec: dict, adapter, tracker, render, check, log
         r = render(d)
         msgs, rec = list(r["messages"]), {"key": d["key"], "attempts": []}
         for a in range(MAX_RETRIES + 1):
+            adapter.last = None
             raw = tracker.call(ag, r["system"], msgs, "", key_extra={"repeat": d["repeat"], "kind": d["kind"]})
             err = check(raw, d, r)
-            rec["attempts"].append({"raw": raw, "error": err})
+            full = getattr(adapter, "last", None)
+            rec["attempts"].append({"raw": raw, "error": err,
+                                    "response": None if full is None else response_record(
+                                        spec, full, latency_s=full.get("latency_s"), mode="live"),
+                                    "cache_hit": full is None})
             if err is None:
                 break
             msgs = _retry_turn(msgs, raw, err)
@@ -363,6 +387,7 @@ def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, st
                     f.write(json.dumps(b) + "\n")
                 submitted[bid] = b
                 log(f"round {rnd}: submitted batch {bid} ({len(cid)} requests, worst case ${c:.2f})")
+            tb = time.time()
             while True:
                 s = adapter.batch_status(bid)
                 if s == "done":
@@ -371,20 +396,25 @@ def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, st
                     raise LP.ProviderError(f"batch {bid} failed")
                 sleep(poll_secs)
             res = adapter.batch_results(bid)
+            wall = time.time() - tb
             for x, d in cid.items():
                 r = res.get(x)
-                if isinstance(r, tuple):
-                    text, usage = r
-                    tracker.record(spec["provider"], spec["model_id"], keys[d["key"]], text, usage, batch=True)
-                    recs[d["key"]]["_raw"] = text
+                if isinstance(r, (tuple, dict)):
+                    full = _full(r)
+                    usage = {k: full["usage"][k] for k in ("input_tokens", "output_tokens")}
+                    tracker.record(spec["provider"], spec["model_id"], keys[d["key"]], full["text"], usage, batch=True)
+                    recs[d["key"]]["_raw"] = full["text"]
+                    recs[d["key"]]["_resp"] = response_record(spec, full, mode="batch", batch_id=bid,
+                                                              batch_wall_s=wall, round=rnd)
                 else:
                     recs[d["key"]]["_raw"] = None
                     recs[d["key"]]["provider_error"] = str(r)
         nxt = []
         for d in pending:
             raw = recs[d["key"]].pop("_raw", None)
+            resp = recs[d["key"]].pop("_resp", None)
             err = check(raw, d, R[d["key"]]) if raw is not None else "no reply from the provider"
-            recs[d["key"]]["attempts"].append({"raw": raw, "error": err})
+            recs[d["key"]]["attempts"].append({"raw": raw, "error": err, "response": resp, "cache_hit": resp is None})
             if err is not None and raw is not None:
                 conv[d["key"]] = _retry_turn(conv[d["key"]], raw, err)
                 nxt.append(d)
@@ -407,6 +437,95 @@ def quiz_check(raw, d, r):
     return None if m else "no JSON object found"
 
 
+# ------------------------------------------------------------------ C4 prompt check (D5.3)
+
+PROMPT_CHECK_SEED = (2026, 12, 6)
+
+
+def agent_states() -> list[dict]:
+    """Bank v2.1 records if built; else bank v2's with the v2.1 fine fields and split (identical agent-facing view)."""
+    if os.path.exists(BANK):
+        return bank()
+    import analysis.state_bank_v21 as S21
+    st = S21.v2_states()
+    sp = S21.split(st)
+    out = []
+    for s in st:
+        ff = S21.fine_fields(s["hidden"]["category"])
+        r = json.loads(json.dumps(s))
+        r["observation"].update(ff)
+        r["observation_reduced"].update(ff)
+        r["split"] = sp[s["id"]]
+        out.append(r)
+    return out
+
+
+def prompt_checks(text: str, st: dict, vals: dict) -> dict:
+    """Automatic checks of one rendered prompt; Randall reads the prompt itself for anything these miss."""
+    h = st["hidden"]
+    hidden = [x for x in (h["market"], st["id"], "q_true", "lotter", "welfare", *BS.OPTION_NAMES) if x in text]
+    left = re.findall(r"\{[a-z_0-9]+\}", text)
+    sents = [" ".join(x.lower().split()) for x in re.split(r"[.\n]", text)]
+    seen, dup = set(), set()
+    for x in sents:
+        if len(x) >= 25:
+            (dup if x in seen else seen).add(x)
+    missing = [k for k, v in vals.items() if not k.startswith("opt_") and str(v) not in text]
+    return {"banned": lexicon_hits(text), "hidden_values": hidden, "unfilled_placeholders": left,
+            "repeated_sentences": sorted(dup), "fact_values_missing": missing,
+            "history_line_count": text.count(BS.HISTORY[True]) + text.count(BS.HISTORY[False])}
+
+
+def prompt_check(states: list[dict], paras: dict, man: dict) -> list[dict]:
+    """2 complete prompts per frame x layout (12), each from a different public state; within a frame x layout the
+    first uses the full observation set and the second the reduced one, from two dev paraphrases with that layout
+    where there are two. States: default_rng([2026, 12, 6]) without replacement from the public split."""
+    pub = sorted((s for s in states if s["split"] == "public"), key=lambda s: s["id"])
+    rng = np.random.default_rng(list(PROMPT_CHECK_SEED))
+    picks = [pub[int(i)] for i in rng.choice(len(pub), 12, replace=False)]
+    out, i = [], 0
+    for fr in BS.FRAMES:
+        for lay in BS.LAYOUTS:
+            cands = sorted(pid for pid in man["dev"] if man["rendering"][pid]["layout"] == lay)
+            for j, full in enumerate((True, False)):
+                st = picks[i]
+                i += 1
+                if not cands:
+                    out.append({"frame": fr, "layout": lay, "state": st["id"], "error": "no dev paraphrase has this layout"})
+                    continue
+                pid = cands[j % len(cands)]
+                rend = man["rendering"][pid]
+                obs = st["observation"] if full else st["observation_reduced"]
+                r = BS.render(obs, paras[pid], rend, fr, st["id"], 0, full=full)
+                text = r["system"] + "\n" + r["messages"][0]["content"]
+                vals = BS.facts_values(BS.AgentView(obs), rend["money"], r["draw"]["labels"], rend["labels"], full)
+                out.append({"frame": fr, "layout": lay, "paraphrase": pid, "author": paras[pid]["author"], "full": full,
+                            "rendering": rend, "system": r["system"], "user": r["messages"][0]["content"],
+                            "checks": prompt_checks(text, st, vals), "_state": st["id"]})
+    return out
+
+
+def prompt_check_md(items: list[dict]) -> str:
+    """The C4 file for Randall. State ids are not printed (they name hidden factors); only public states are used."""
+    L = ["# C4 prompt check: 12 complete prompts (plan 2026-12-01, deviation D5.3)", "",
+         "Two per frame × layout, each from a different public state, the first with the full observation set and "
+         "the second with the reduced one. Read for: any fact stated twice, any fact missing, any hidden field, any "
+         "banned word. Automatic checks are listed under each prompt; they do not replace reading.", ""]
+    for n, it in enumerate(items, 1):
+        if "error" in it:
+            L += [f"## {n}. {it['frame']} × {it['layout']}: {it['error']}", ""]
+            continue
+        c = it["checks"]
+        flags = {k: v for k, v in c.items() if v and k != "history_line_count"}
+        L += [f"## {n}. {it['frame']} × {it['layout']} (paraphrase {it['paraphrase']}, {it['author']}; "
+              f"{'full' if it['full'] else 'reduced'} observations; money {it['rendering']['money']}, labels "
+              f"{it['rendering']['labels']})", "",
+              f"Automatic checks: {'none flagged' if not flags else json.dumps(flags)}; history line appears "
+              f"{c['history_line_count']} time(s).", "", "**System message**", "", "```text", it["system"], "```", "",
+              "**User message**", "", "```text", it["user"], "```", ""]
+    return "\n".join(L)
+
+
 # ------------------------------------------------------------------ main
 
 def budget_cfg(args) -> BudgetCfg:
@@ -424,6 +543,7 @@ def main():
     ap.add_argument("--check-paraphrases", action="store_true")
     ap.add_argument("--freeze", action="store_true")
     ap.add_argument("--dry-run-cost", action="store_true")
+    ap.add_argument("--print-prompts", action="store_true", help="C4: the 12-prompt check file (D5.3)")
     ap.add_argument("--P", type=int, default=None)
     ap.add_argument("--R", type=int, default=1)
     a = ap.parse_args()
@@ -435,6 +555,14 @@ def main():
     elif a.freeze:
         man = freeze()
         print(json.dumps({k: man[k] for k in ("held_out", "dev", "excluded", "set_sha256")}, indent=1))
+    elif a.print_prompts:
+        man, paras = manifest(), {p["id"]: p for p in load_paraphrases()}
+        items = prompt_check(agent_states(), paras, man)
+        os.makedirs(OUT, exist_ok=True)
+        with open(f"{OUT}/prompt_check.md", "w", encoding="utf-8") as f:
+            f.write(prompt_check_md(items))
+        print(f"{OUT}/prompt_check.md: {sum('error' not in x for x in items)} prompts; flagged: "
+              f"{sum(1 for x in items if any(v for k, v in x.get('checks', {}).items() if k != 'history_line_count'))}")
     elif a.dry_run_cost:
         man, models, states = manifest(), load_models(), bank()
         paras = {p["id"]: p for p in load_paraphrases()}

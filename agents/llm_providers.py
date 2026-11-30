@@ -14,6 +14,14 @@ Model spec (prompts/battery_v1/models.json, filled in by Randall; the harness re
              openai {"effort": "minimal" | "low" | "medium" | "high"};
              gemini {"thinking_budget": N}.
 
+Reasoning traces (plan deviation D5.2): parse_full() returns {"text", "usage", "trace", "raw"}: usage adds
+"reasoning_tokens" where the provider reports them (None where it does not); trace = {"kind": "full" | "summary" |
+"none", "text"}; raw = the provider's whole response object. Anthropic returns thinking text when thinking is on;
+whether it is the full chain or a summary depends on the model, so the model spec's "thinking_returned" ("full" or
+"summary", default "summary") labels it. OpenAI's chat completions return no reasoning text ("none"; reasoning tokens
+from usage.completion_tokens_details). Gemini returns thought summaries when includeThoughts is on ("summary";
+thoughtsTokenCount). send() keeps the last full reply, with its latency in seconds, in adapter.last.
+
 API keys come only from the environment (ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY) and are sent only in
 request headers; they are never written to any file, log, URL or exception message.
 
@@ -24,6 +32,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 import uuid
@@ -133,17 +142,29 @@ class Anthropic(Adapter):
         return b
 
     @staticmethod
-    def parse(obj: dict) -> tuple[str, dict]:
+    def parse_full(obj: dict, spec: dict | None = None) -> dict:
         text = "".join(c.get("text", "") for c in obj.get("content", []) if c.get("type") == "text")
+        think = "".join(c.get("thinking", "") for c in obj.get("content", []) if c.get("type") == "thinking")
         u = obj.get("usage", {})
-        return text, {"input_tokens": int(u.get("input_tokens", 0)), "output_tokens": int(u.get("output_tokens", 0))}
+        kind = ((spec or {}).get("thinking_returned") or "summary") if think else "none"
+        return {"text": text, "usage": {"input_tokens": int(u.get("input_tokens", 0)),
+                                        "output_tokens": int(u.get("output_tokens", 0)), "reasoning_tokens": None},
+                "trace": {"kind": kind, "text": think or None}, "raw": obj}
+
+    @classmethod
+    def parse(cls, obj: dict) -> tuple[str, dict]:
+        f = cls.parse_full(obj)
+        return f["text"], {k: f["usage"][k] for k in ("input_tokens", "output_tokens")}
 
     def send(self, spec, system, messages):
+        t0 = time.time()
         st, raw = self.t("POST", f"{self.BASE}/messages", self._h(),
                          json.dumps(self.body(spec, system, messages)).encode())
-        return self.parse(_json(st, raw, "anthropic messages"))
+        self.last = {**self.parse_full(_json(st, raw, "anthropic messages"), spec), "latency_s": time.time() - t0}
+        return self.last["text"], self.last["usage"]
 
     def batch_submit(self, spec, items):
+        self.spec = spec
         reqs = [{"custom_id": cid, "params": self.body(spec, s, m)} for cid, s, m in items]
         st, raw = self.t("POST", f"{self.BASE}/messages/batches", self._h(), json.dumps({"requests": reqs}).encode())
         return _json(st, raw, "anthropic batch submit")["id"]
@@ -164,7 +185,8 @@ class Anthropic(Adapter):
             if line.strip():
                 r = json.loads(line)
                 res = r.get("result", {})
-                out[r["custom_id"]] = (self.parse(res["message"]) if res.get("type") == "succeeded"
+                out[r["custom_id"]] = (self.parse_full(res["message"], getattr(self, "spec", None))
+                                       if res.get("type") == "succeeded"
                                        else ProviderError(f"anthropic batch item {res.get('type')}"))
         return out
 
@@ -190,17 +212,27 @@ class OpenAI(Adapter):
         return b
 
     @staticmethod
-    def parse(obj: dict) -> tuple[str, dict]:
+    def parse_full(obj: dict, spec: dict | None = None) -> dict:
         ch = obj.get("choices") or [{}]
         text = (ch[0].get("message") or {}).get("content") or ""
         u = obj.get("usage", {})
-        return text, {"input_tokens": int(u.get("prompt_tokens", 0)),
-                      "output_tokens": int(u.get("completion_tokens", 0))}
+        rt = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
+        return {"text": text, "usage": {"input_tokens": int(u.get("prompt_tokens", 0)),
+                                        "output_tokens": int(u.get("completion_tokens", 0)),
+                                        "reasoning_tokens": None if rt is None else int(rt)},
+                "trace": {"kind": "none", "text": None}, "raw": obj}
+
+    @classmethod
+    def parse(cls, obj: dict) -> tuple[str, dict]:
+        f = cls.parse_full(obj)
+        return f["text"], {k: f["usage"][k] for k in ("input_tokens", "output_tokens")}
 
     def send(self, spec, system, messages):
+        t0 = time.time()
         st, raw = self.t("POST", f"{self.BASE}/chat/completions", self._h(),
                          json.dumps(self.body(spec, system, messages)).encode())
-        return self.parse(_json(st, raw, "openai chat"))
+        self.last = {**self.parse_full(_json(st, raw, "openai chat"), spec), "latency_s": time.time() - t0}
+        return self.last["text"], self.last["usage"]
 
     def batch_submit(self, spec, items):
         lines = "\n".join(json.dumps({"custom_id": cid, "method": "POST", "url": "/v1/chat/completions",
@@ -235,7 +267,7 @@ class OpenAI(Adapter):
                 if line.strip():
                     r = json.loads(line)
                     resp = r.get("response") or {}
-                    out[r["custom_id"]] = (self.parse(resp["body"]) if resp.get("status_code") == 200
+                    out[r["custom_id"]] = (self.parse_full(resp["body"]) if resp.get("status_code") == 200
                                            else ProviderError(f"openai batch item {resp.get('status_code')}"))
         return out
 
@@ -255,25 +287,37 @@ class Gemini(Adapter):
             gc["temperature"] = float(spec["temperature"])
         r = spec.get("reasoning") or {}
         if r.get("thinking_budget") is not None:
-            gc["thinkingConfig"] = {"thinkingBudget": int(r["thinking_budget"])}
+            gc["thinkingConfig"] = {"thinkingBudget": int(r["thinking_budget"]),
+                                    "includeThoughts": int(r["thinking_budget"]) != 0}     # D5.2: thought summaries
         return {"systemInstruction": {"parts": [{"text": system}]},
                 "contents": [{"role": "user" if m["role"] == "user" else "model", "parts": [{"text": m["content"]}]}
                              for m in messages],
                 "generationConfig": gc}
 
     @staticmethod
-    def parse(obj: dict) -> tuple[str, dict]:
+    def parse_full(obj: dict, spec: dict | None = None) -> dict:
         cands = obj.get("candidates") or [{}]
         parts = (cands[0].get("content") or {}).get("parts") or []
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+        thought = "".join(p.get("text", "") for p in parts if p.get("thought"))
         u = obj.get("usageMetadata", {})
-        return text, {"input_tokens": int(u.get("promptTokenCount", 0)),
-                      "output_tokens": int(u.get("candidatesTokenCount", 0)) + int(u.get("thoughtsTokenCount", 0))}
+        th = int(u.get("thoughtsTokenCount", 0))
+        return {"text": text, "usage": {"input_tokens": int(u.get("promptTokenCount", 0)),
+                                        "output_tokens": int(u.get("candidatesTokenCount", 0)) + th,
+                                        "reasoning_tokens": th},
+                "trace": {"kind": "summary" if thought else "none", "text": thought or None}, "raw": obj}
+
+    @classmethod
+    def parse(cls, obj: dict) -> tuple[str, dict]:
+        f = cls.parse_full(obj)
+        return f["text"], {k: f["usage"][k] for k in ("input_tokens", "output_tokens")}
 
     def send(self, spec, system, messages):
+        t0 = time.time()
         st, raw = self.t("POST", f"{self.BASE}/models/{spec['model_id']}:generateContent", self._h(),
                          json.dumps(self.body(spec, system, messages)).encode())
-        return self.parse(_json(st, raw, "gemini generateContent"))
+        self.last = {**self.parse_full(_json(st, raw, "gemini generateContent"), spec), "latency_s": time.time() - t0}
+        return self.last["text"], self.last["usage"]
 
     def batch_submit(self, spec, items):
         reqs = [{"request": self.body(spec, s, m), "metadata": {"key": cid}} for cid, s, m in items]
@@ -301,7 +345,7 @@ class Gemini(Adapter):
         out = {}
         for r in inl:
             cid = (r.get("metadata") or {}).get("key")
-            out[cid] = self.parse(r["response"]) if "response" in r else ProviderError(f"gemini batch item {r.get('error')}")
+            out[cid] = self.parse_full(r["response"]) if "response" in r else ProviderError(f"gemini batch item {r.get('error')}")
         return out
 
 
