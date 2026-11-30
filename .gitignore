@@ -29,3 +29,6 @@ secrets/
 
 # Release archives (uploaded to Zenodo, not tracked)
 dist/
+
+# Bank v2.1 full file: identifies the private split (plan 2026-12-01); local only
+runs/state_bank_v21/states_v21.jsonl.gz
