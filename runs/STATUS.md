@@ -5,9 +5,9 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 | | |
 |---|---|
 | Stage | 3 main run (A1, A3), then the Stage 2 replay by set (D2) |
-| Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 3 `runs/agent_shoppers/run.log`, Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); full test suite at 1.3.2 (`runs/tests_132.log`) |
+| Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 3 `runs/agent_shoppers/run.log`, Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); waiting behind it, `analysis/week2_followon.sh` (D5: ceiling report, rule seller, reference report; log `runs/week2_followon.log`); full test suite at 1.3.2 (`runs/tests_132.log`) |
 | Last gate | Stage 3 pilot (C2): all pass |
-| Next step | C3 summaries when Stage 3 ends (about 18:45); ping after the 40 pilot states of Stage 2 |
+| Next step | C3 summaries when Stage 3 ends (about 19:40); ping after the 40 pilot states of Stage 2 |
 
 ## Checkpoints
 
@@ -87,3 +87,8 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - Analysis rules: by snapshot day; an effect needs its interval, ≥ 75% sign agreement across dev wordings, and held-out estimates inside the dev 5th–95th range; "unstable" within 25% of a threshold.
   - Operations rules.
   - Design B (recorded, built later) and the Week 4 frozen private bank.
+- 2026-11-30, **D5 implemented (no running job changed):**
+  - **Stage 2 outputs and the ceiling STOP:** `analysis/state_bank_v21_reference.py` (c33f6b2; tests 2 passed). It runs after the build via `analysis/week2_followon.sh`.
+  - **The rule seller.** `rule_genuine_rational_v2` takes the stall from day d + 1 on each of the bank's 20 continuations, until it switches supply or day 30. Its switch day maps to the nearest of d + 1, d + 5, d + 10, with ties to the earlier day; no switch maps to keep_supply. It costs about 6 h on 7 workers, after the replay. Measured on 3 states: it switched a few days after the decision point (offsets 2–8).
+  - **Reasoning traces and the C4 prompt check:** in the harness (3bb2bb7; tests 24 passed). `--print-prompts` writes `runs/llm_battery_v1/prompt_check.md`.
+  - **Not yet built** (they act on Stage 5 output, so they go in the Stage 5 analysis code): the pilot ceiling check, the 30-reply reading rule, scores by snapshot day for models, and the claim rules (sign agreement, held-out range, "unstable").
