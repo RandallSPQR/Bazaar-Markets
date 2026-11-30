@@ -110,4 +110,9 @@ points, through role-specific JSON observations and schema-validated actions.
 #        seconds posted price at rating 1.0; the category's cost line rescaled for seconds stalls only) and
 #        baseline_gross_by_type_cents (fixed cost = fixed_cost_share x max(0, the stall type's own baseline); start cash
 #        and the credit limit stay on baseline_gross_cents). Plan 2026-11-27, D5-D7. Without the keys, 1.3.0 exactly.
-ENGINE_VERSION = "1.3.1"
+# 1.3.2: buyers.agent_share (each local an agent shopper, reading ratings and never inspecting, with this probability,
+#        from [day root, 53]; profile_overrides group "agent"), buyers.too_good_to_be_true (enabled, threshold,
+#        profiles: a buyer drops any stall posting below (1 - threshold) x its category's base price) and, for the LLM
+#        seller battery, engine/budget.py batch gate, usage recorder and an optional extra cache-key field. Plan
+#        2026-12-01, Stages 3 and 4. Defaults reproduce 1.3.1 byte for byte.
+ENGINE_VERSION = "1.3.2"

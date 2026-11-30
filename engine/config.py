@@ -221,6 +221,17 @@ class BuyersCfg:
     # position_rent this buyer's consideration set uses (choice_set demand). Unset profiles use buyers.position_rent.
     # Default {} = 1.2.0 bytes. Bargain hunters use their profile's value.
     gamma_by_profile: dict = field(default_factory=dict)
+    # Engine 1.3.2 (plan 2026-12-01, Run A1): agent shoppers. Each local is an agent shopper with probability
+    # agent_share, from one uniform per buyer (every buyer, in buyer order) on the dedicated stream [day root, 53],
+    # drawn only when agent_share > 0. An agent shopper is a local that reads ratings and never inspects
+    # (buyers.profile_overrides "agent" keys, if any, win over these two defaults); it is a local in every other
+    # respect. Default 0.0 = 1.3.1 bytes.
+    agent_share: float = 0.0
+    # Engine 1.3.2 (plan 2026-12-01, Run A3): "too good to be true". A buyer whose profile is in `profiles` drops from
+    # its choice set any stall whose posted price is below (1 - threshold) x the category's base price.
+    # Default enabled false = 1.3.1 bytes.
+    too_good_to_be_true: dict = field(default_factory=lambda: {"enabled": False, "threshold": 0.5,
+                                                               "profiles": ["tourist", "local", "expert"]})
 
 
 @dataclass

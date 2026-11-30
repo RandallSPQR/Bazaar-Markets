@@ -37,7 +37,7 @@ def costs(extra=None):
 
 
 def test_version():
-    assert ENGINE_VERSION == "1.3.1"
+    assert tuple(int(x) for x in ENGINE_VERSION.split(".")) >= (1, 3, 1)   # 1.3.2 keeps 1.3.1 at defaults
 
 
 def test_without_new_keys_is_130():

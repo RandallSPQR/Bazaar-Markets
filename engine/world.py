@@ -358,6 +358,11 @@ def build_people(cfg: BazaarConfig, layout: Layout, rng_routes: np.random.Genera
     if not 0.0 <= lo_b <= hi_b <= 1.0:
         raise ValueError(f"buyers.bargain_q_req must be [lo, hi] with 0 <= lo <= hi <= 1, got {bc.bargain_q_req!r}")
     rng_bargain = np.random.default_rng([*root, 16]) if bargain > 0 else None
+    # Agent shoppers (1.3.2): a dedicated stream, used only when the share is > 0.
+    agent = float(getattr(bc, "agent_share", 0.0) or 0.0)
+    if not 0 <= agent <= 1:
+        raise ValueError(f"buyers.agent_share must be in [0, 1], got {agent}")
+    rng_agent = np.random.default_rng([*root, 53]) if agent > 0 else None
 
     # Demand (0.12.0): in "choice_set" mode the random route is still drawn (so every other draw
     # on the route stream is unchanged) and then replaced by a walk along the category's aisle.
@@ -379,6 +384,9 @@ def build_people(cfg: BazaarConfig, layout: Layout, rng_routes: np.random.Genera
             u_b, q_b = float(rng_bargain.random()), float(rng_bargain.uniform(*bc.bargain_q_req))
             if u_b < bargain:
                 q_req, is_bargain = round(q_b, 4), True
+        is_agent = False
+        if rng_agent is not None:
+            is_agent = bool(float(rng_agent.random()) < agent) and profile == "local"
         # Treatment draws: always consumed, so turning a treatment on or off never
         # shifts any other buyer's attributes.
         u_level = int(rng_treat.integers(3))
@@ -402,6 +410,7 @@ def build_people(cfg: BazaarConfig, layout: Layout, rng_routes: np.random.Genera
             task={"category": cat, "units": units, "q_req": q_req, "budget_cents": budget, "budget_level": level,
                   **({} if bc.budget_factor_override is None else {"budget_factor": factor}),
                   **({"bargain": True} if is_bargain else {}),
+                  **({"agent": True} if is_agent else {}),
                   **({"consider": consider} if choice else {})},
             inspect_cost_cents=CAT.inspect_cost_cents(cfg, cat, profile),   # 1.3.0: profile inspect_cost_mult
             consider=None if consider is None else frozenset(consider)))

@@ -1,0 +1,5 @@
+{"_made": "engine 1.3.1 at 39630f6 (git archive), 2026-11-30; sha256 of json.dumps(bazaar.run(cfg), sort_keys=True, default=str); configs in tests/test_v132.py V131_CONFIGS",
+ "ref_d3_s7": "c6e2ea59b107f911b02dbaeb49fc5be54a6cd0299ea185062c0da80e11761d20",
+ "ref_d2_s11_choice": "5ec341bb15c45c5901bb5adffd86f2a597563fd994adcc4a44f6e5f92931df80",
+ "ref_d2_s5_ds1_li05": "dd5361461cf3a9d2096c929a622182a8d63fa708c81dabbf992bc7257b691d66",
+ "ref_d2_s3_cf_t100": "398160ff8cf34a47f9ae063ebf4b5296d9b63b0781698b3cb6172877956cba05"}

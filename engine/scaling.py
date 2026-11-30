@@ -129,6 +129,8 @@ FIELDS: dict[str, tuple[str, str]] = {
     "brands.counterfeit_day": (NONE, "day number (days are not ticks)"),
     "brands.counterfeit_price_factor": (NONE, "price ratio"),
     "buyers.bargain_share": (NONE, "share"),
+    "buyers.agent_share": (NONE, "share of locals"),
+    "buyers.too_good_to_be_true": (NONE, "switch, price ratio and profile labels"),
     "buyers.demand_mode": (NONE, "label"),
     "buyers.consider": (NONE, "stalls per buyer"),
     "buyers.position_rent": (NONE, "per position rank"),

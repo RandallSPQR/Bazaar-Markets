@@ -36,7 +36,8 @@ from .world import (UNIFORMABLE, Layout, Person, Stall, build_people, build_stal
                     validate_demand)
 
 TIE_BREAKS = ("stall_id", "random")     # buyers.tie_break (engine 0.20.0)
-OVERRIDE_PROFILES = ("tourist", "local", "expert", "bargain")   # buyers.profile_overrides (engine 0.21.0)
+OVERRIDE_PROFILES = ("tourist", "local", "expert", "bargain", "agent")   # buyers.profile_overrides (0.21.0; "agent" 1.3.2)
+AGENT_DEFAULTS = {"reads_ratings": True, "inspect_prob": 0.0}   # 1.3.2: an agent shopper reads ratings, never inspects
 OVERRIDE_KEYS = ("reads_ratings", "inspect_prob")
 
 
@@ -54,6 +55,22 @@ def validate_profile_overrides(ov) -> None:
             v = d["inspect_prob"]
             if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0.0 <= float(v) <= 1.0:
                 raise ValueError(f"buyers.profile_overrides.{prof}.inspect_prob must be in [0, 1], got {v!r}")
+def validate_tgtbt(cfg):
+    """buyers.too_good_to_be_true (1.3.2): None when off, else (threshold, profiles)."""
+    t = cfg.buyers.too_good_to_be_true
+    if not isinstance(t, dict) or set(t) - {"enabled", "threshold", "profiles"}:
+        raise ValueError(f"buyers.too_good_to_be_true must map enabled, threshold, profiles; got {t!r}")
+    if not t.get("enabled", False):
+        return None
+    th = t.get("threshold")
+    if isinstance(th, bool) or not isinstance(th, (int, float)) or not 0.0 <= float(th) < 1.0:
+        raise ValueError(f"buyers.too_good_to_be_true.threshold must be in [0, 1), got {th!r}")
+    prof = t.get("profiles", [])
+    if not isinstance(prof, list) or any(x not in PROFILES for x in prof):
+        raise ValueError(f"buyers.too_good_to_be_true.profiles must be a list from {PROFILES}, got {prof!r}")
+    return float(th), frozenset(prof)
+
+
 TIE_STREAM = 29
 CHOICE_STREAM = 37                       # 1.1.0: buyers.choice logit
 CHOICES = ("lexicographic", "logit")
@@ -178,6 +195,7 @@ class BazaarEngine:
             raise ValueError(f"buyers.tie_break must be one of {TIE_BREAKS}, got {cfg.buyers.tie_break!r}")
         self.tie_random = cfg.buyers.tie_break == "random"
         validate_profile_overrides(cfg.buyers.profile_overrides)   # 0.21.0
+        self.tgtbt = validate_tgtbt(cfg)                           # 1.3.2: None when off
         self.buyer_idx = {p.pid: j for j, p in enumerate(self.buyers)}
         self._tie_rank: dict = {}
         # 0.8.0 switches (brands, known horizon), also off by default.
@@ -259,11 +277,15 @@ class BazaarEngine:
             return 1.0
         return 1.0 - self.capture_effect if (self.insp_ord[p.pid], st.brand) in self.book.capture_ties else 1.0
 
-    @staticmethod
-    def considers(p: Person, st: Stall) -> bool:
+    def considers(self, p: Person, st: Stall) -> bool:
         """Whether a buyer may consider a stall: always in "walk" demand; in "choice_set" demand
-        (0.12.0) only the stalls of its consideration set."""
-        return p.consider is None or st.sid in p.consider
+        (0.12.0) only the stalls of its consideration set. 1.3.2: a buyer with the "too good to be true" heuristic
+        (buyers.too_good_to_be_true) never considers a stall posting below (1 - threshold) x its category's base."""
+        if p.consider is not None and st.sid not in p.consider:
+            return False
+        if self.tgtbt is not None and p.profile in self.tgtbt[1]:
+            return st.price_cents >= (1.0 - self.tgtbt[0]) * self.cfg.pricing.base_price_cents[st.category]
+        return True
 
     def is_open(self, st: Stall) -> bool:
         return self.t >= st.closed_until
@@ -910,6 +932,8 @@ class BazaarEngine:
         """buyers.profile_overrides (engine 0.21.0): the buyer's override for key, or None (unset). A bargain
         hunter's "bargain" keys win over its profile's."""
         ov = self.cfg.buyers.profile_overrides
+        if p.task is not None and p.task.get("agent"):          # 1.3.2: agent shoppers
+            return (ov or {}).get("agent", {}).get(key, AGENT_DEFAULTS[key])
         if not ov:
             return None
         v = ov.get(p.profile, {}).get(key)
