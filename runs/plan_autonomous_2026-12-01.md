@@ -270,4 +270,9 @@ CHECKPOINT C7. Push the result commits. No tag (tags are Randall's). Then stop.
 
 ## Deviations
 
-(None yet.)
+- **D1 (2026-11-30, Randall; decided before any Stage 5 result, and before any LLM call).**
+  - Main run (5c): frame F2 on the 150 private states only, with full and reduced observations. The public split's per-state results come from the pilot's 40 public states (5b).
+  - Frame F1 runs in the pilot only. The frame effect (F2 − F1) is estimated there, as exploratory.
+  - The pilot and the main run go through each provider's batch API where one is available. The comprehension quiz (5a) stays live.
+  - `--dry-run-cost` is re-run with these changes at C4.
+  - Unchanged: H1 and H2 (private split, F2; H2 compares full and reduced observations on the private split), the held-out confirmation (6 held-out paraphrases × 150 private states × F2 × full × 1 repeat) and the pilot design.
