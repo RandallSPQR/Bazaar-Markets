@@ -4,17 +4,17 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 | | |
 |---|---|
-| Stage | **2 STOPPED at G3** (decision needed); Stage 3 pilot running |
-| Running | `analysis/agent_shoppers.py --phase pilot` (log `runs/pilot_agent_shoppers/run.log`); full test suite at 1.3.2 (`runs/tests_132.log`) |
-| Last gate | Stage 2 G1: G1, G2-id, G5 and the lag check pass; **G3 fails (29.9 h > 14 h)** |
-| Next step | Stage 3 pilot gates, then C2; then Stage 3 main and the Stage 2 replay in blocks (D2) |
+| Stage | 3 main run (A1, A3), then the Stage 2 replay by set (D2) |
+| Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 3 `runs/agent_shoppers/run.log`, Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); full test suite at 1.3.2 (`runs/tests_132.log`) |
+| Last gate | Stage 3 pilot (C2): all pass |
+| Next step | C3 summaries when Stage 3 ends (about 18:45); ping after the 40 pilot states of Stage 2 |
 
 ## Checkpoints
 
 | Checkpoint | What | Result |
 |---|---|---|
 | C1 | Bank v2.1 complete, with the baselines | |
-| C2 | Stage 3 pilot passed; launch | |
+| C2 | Stage 3 pilot passed; launch | 2026-11-30 15:27: G1, G2-D, G2-s0, G2-th, G5 pass; G3 3.18 h (A1 16.9, A3 5.3 CPU-h); main run launched (72721c2) |
 | C3 | `runs/agent_share_summary.md`, `runs/too_good_summary.md` | |
 | C4 | Harness tests, paraphrase set frozen, dry-run cost; wait for Randall's four items | |
 | C5 | `runs/llm_pilot_summary.md` and the allocation | |
@@ -70,3 +70,4 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - Homebrew warned that the Command Line Tools (16.4) are outdated. The warning only blocked a pkgconf reinstall, which isn't needed.
   - Check: lme4 reproduces the sleepstudy fit (fixed effects 251.405, 10.467).
   - Logs: `runs/r_install.log`, `runs/r_install_2.log`. statsmodels is not used.
+- 2026-11-30 15:27, **C2.** The Stage 3 pilot (seeds 900–902, 138 jobs, 59 min) passes every gate: G1; G2-D (continued bust-out chains equal full chains in every benchmark cell); G2-s0 (agent share 0 equals the reference market); G2-th (heuristic off equals no key); G3 3.18 h at 20 seeds; G5 guards and parked 0. The main run (880 jobs) is queued with the Stage 2 replay after it (`analysis/week2_cpu_queue.sh`).
