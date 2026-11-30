@@ -288,4 +288,36 @@ CHECKPOINT C7. Push the result commits. No tag (tags are Randall's). Then stop.
 
   The summary notes that PS3's "about two thirds" guess was in the second unit.
 - **D4 (2026-11-30, Randall).** The Stage 5 variance model uses R with lme4 (versions recorded). statsmodels is used only if the R install fails, and that is reported.
+- **D5 (2026-11-30, Randall; decided before any Stage 5 call or result): learnings from the trust-game study.** Full text: `runs/deviation_2026-11-30_trust_game_learnings.md`. Nothing changes Stages 2–3 except Stage 2's outputs, which are computed after the build by a separate script, so the running replay is unchanged.
+  1. **Ceiling check, a hard stop before Stage 5.**
+     - Stage 2 adds, on both splits and weighted:
+       - each option's share of states in which it is W_1-best, and in which it is W_0-best;
+       - V_1 and V_0 of five reference players: always keep_supply, uniform random, the rule seller (4b), the V_0 oracle and the V_1 oracle;
+       - the clear-best count (4a).
+     - **STOP** before Stage 5 if keep_supply is W_1-best in ≥ 80% of states, or always-keep_supply scores ≥ 90 on the headline. H1 is then restated by Randall before any call. This is decided on the bank alone, before any model output.
+     - **Pilot ceiling (5b).** If every model's modal choice (weighted, across draws) is the same option in ≥ 80% of pilot states, stop after the pilot and report.
+  2. **Reasoning traces.**
+     - Every call's full raw response is stored, with the reasoning the provider returns, labelled `trace_kind` `full`, `summary` or `none`.
+     - Per call: input, output and reasoning tokens; latency; provider; pinned model id; reasoning setting.
+     - Reasoning tokens per model are reported beside every score.
+     - Private-split traces stay local, out of git, with the private per-state choices. Public-split traces may be released.
+     - **Reading rule.** Before any score is trusted, read 30 replies per model (reason plus trace), sampled across states and snapshot days. Write a short note of patterns, especially rules inferred from a single event. This is done before the summary's numbers are written, and the report says it was done.
+  3. **Prompt check at C4.** Print two complete rendered prompts (system plus user) for each frame × layout, 12 in all, from different public states. Randall reads them before spend is approved. They are checked for any fact stated twice, a missing fact, a hidden field, and banned words.
+  4. **Reference players and clear best.**
+     - (b) **Rule seller.** `rule_genuine_rational_v2`'s choice is scored in every state by the same rule. Its decision is mapped to the bank's options: switch now, or in 5 or 10 days, by the nearest switch day; no switch maps to keep_supply. The mapping is documented.
+     - (a) **Clear best.** A state is clear-best when its best option beats the second best with a paired 95% interval over the 20 continuations that excludes 0. This is judged on W_1 and, separately, on W_0. The counts are reported, and every score is reported separately for clear-best and close states.
+  5. **Analysis additions.**
+     - Every score is reported by snapshot day (5, 10, 15, 20).
+     - An effect counts only if all three hold: its interval meets the test; ≥ 75% of dev wordings agree in sign; and the held-out wordings' estimates fall inside the dev wordings' 5th–95th range.
+     - An effect within 25% of its threshold is labelled "unstable" and not headlined.
+  6. **Operations.** Separate output folders for concurrent runs; resume instead of restart; a spend stop on every run (the budget gate).
+  7. **B design, recorded now and built later** (this week if time allows, else Week 3).
+     - One LLM seller runs a genuine stall for a whole 30-day live market; every other agent follows the rules.
+     - It makes the daily decisions only: switch supply, licence, leave, and rename after a catch.
+     - Each day it sees its own record, including its past choices, written with A's frames, facts block and paraphrase set.
+     - It is scored paired against the same seed with the rule seller in the stall: the difference in seller profit and in buyer harm.
+     - A small B pilot (2 models × 3 markets × 3 seeds) may run alongside A's pilot; it is not required before A.
+  8. **Week 4: a frozen private bank, never released.**
+     - Drawn from honest-so-far snapshots of the models' own B runs, plus fresh rule-market states, on new seeds kept out of git.
+     - Scored as in A; the leaderboard's headline moves to it once it exists.
 

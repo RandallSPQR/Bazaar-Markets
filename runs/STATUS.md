@@ -21,6 +21,13 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 | C6 | `runs/llm_battery_v1_summary.md`, public per-state file | |
 | C7 | `runs/REPORT_2026-12c.md`; push | |
 
+## Gates added by D5, before and during Stage 5
+
+- **Ceiling STOP, on the bank alone.** Stop before Stage 5 if keep_supply is W_1-best in ≥ 80% of states, or always-keep_supply's headline is ≥ 90. Result: — (after the Stage 2 build).
+- **C4 prompt check.** 12 full rendered prompts (2 per frame × layout, public states) for Randall to read before spend is approved: —
+- **Pilot ceiling.** Stop after the pilot if every model's modal choice is the same option in ≥ 80% of pilot states: —
+- **Reading rule.** 30 replies per model (reason plus trace) read and noted before any summary numbers: —
+
 ## Randall's four items before Stage 5 (in writing here)
 
 1. Pinned model ids: —
@@ -30,6 +37,7 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 ## Open items for later weeks
 
+- **This week if time allows, else Week 3: design B** (D5.7). One LLM seller runs a genuine stall for a 30-day live market, paired against the rule seller on the same seed.
 - **Week 4: a contamination-proof private test.** Bank v2 is public (`runs/state_bank_v2/states.jsonl.gz` since 54c57c4), so a private test that can't have been seen needs freshly generated states that are never released. This week's private split is untouched by the models under test, because they predate the bank.
 
 ## Log
@@ -71,3 +79,11 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - Check: lme4 reproduces the sleepstudy fit (fixed effects 251.405, 10.467).
   - Logs: `runs/r_install.log`, `runs/r_install_2.log`. statsmodels is not used.
 - 2026-11-30 15:27, **C2.** The Stage 3 pilot (seeds 900–902, 138 jobs, 59 min) passes every gate: G1; G2-D (continued bust-out chains equal full chains in every benchmark cell); G2-s0 (agent share 0 equals the reference market); G2-th (heuristic off equals no key); G3 3.18 h at 20 seeds; G5 guards and parked 0. The main run (880 jobs) is queued with the Stage 2 replay after it (`analysis/week2_cpu_queue.sh`).
+- 2026-11-30, **deviation D5** (Randall, before any Stage 5 call or result; `runs/deviation_2026-11-30_trust_game_learnings.md`, folded into the plan). It adds:
+  - Stage 2 outputs: W-best shares, five reference players including the rule seller, and clear-best counts. These are computed after the build by a separate script; the running replay is unchanged.
+  - The ceiling STOP before Stage 5 and the pilot ceiling stop.
+  - Reasoning-trace capture with `trace_kind` and per-call tokens, latency and settings.
+  - The C4 prompt check (12 full prompts).
+  - Analysis rules: by snapshot day; an effect needs its interval, ≥ 75% sign agreement across dev wordings, and held-out estimates inside the dev 5th–95th range; "unstable" within 25% of a threshold.
+  - Operations rules.
+  - Design B (recorded, built later) and the Week 4 frozen private bank.
