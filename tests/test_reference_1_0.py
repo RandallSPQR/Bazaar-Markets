@@ -36,6 +36,11 @@ def _as_v100(d: dict) -> dict:
     assert d["sellers"].pop("solvency") == {"enabled": False, "start_cash_days": 10.0, "credit_limit_days": 3.0}, \
         "sellers.solvency"
     assert d.pop("categories") == {"profiles": {}}, "categories"
+    # Keys added at 1.3.2, at their defaults (removed the same way).
+    assert d["buyers"].pop("agent_share") == 0.0, "buyers.agent_share"
+    assert d["buyers"].pop("too_good_to_be_true") == {"enabled": False, "threshold": 0.5,
+                                                       "profiles": ["tourist", "local", "expert"]}, \
+        "buyers.too_good_to_be_true"
     if d["sellers"] == {}:
         del d["sellers"]
     return d
