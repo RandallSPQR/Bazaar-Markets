@@ -4,10 +4,10 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 | | |
 |---|---|
-| Stage | 2 (bank v2.1): G1 running; Stage 4 harness built; engine 1.3.2 and the Stage 3 script committed |
-| Running | `analysis/state_bank_v21.py --phase g1` (log `runs/state_bank_v21/state_bank_v21_run.log`); full test suite at 1.3.2 (`runs/tests_132.log`) |
-| Last gate | none yet |
-| Next step | G1, G2-id, G3, G5 on 5 states; then the Stage 3 pilot (A1 first) |
+| Stage | **2 STOPPED at G3** (decision needed); Stage 3 pilot running |
+| Running | `analysis/agent_shoppers.py --phase pilot` (log `runs/pilot_agent_shoppers/run.log`); full test suite at 1.3.2 (`runs/tests_132.log`) |
+| Last gate | Stage 2 G1: G1, G2-id, G5 and the lag check pass; **G3 fails (29.9 h > 14 h)** |
+| Next step | Randall: an option for Stage 2 (below); Stage 3 pilot gates, then C2 |
 
 ## Checkpoints
 
@@ -43,3 +43,16 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 - 2026-11-30: Stage 4 harness committed (39630f6): `agents/bank_seller.py`, `agents/llm_providers.py`, `analysis/llm_battery.py`, `tests/test_battery_v1.py` (23 passed, mock transports), author brief `prompts/battery_v1/author_brief.md`, PLACEHOLDER `models.json` and `budget.json`. No LLM call made. Batch custom ids are hashes: bank state ids name hidden market factors.
 - 2026-11-30: engine 1.3.2 committed (fb6245d): `buyers.agent_share` (A1) and `buyers.too_good_to_be_true` (A3), plus the budget batch gate. Defaults reproduce 1.3.1 on four configs (digests made at 39630f6); `tests/test_v132.py` 12 passed; full suite running.
 - 2026-11-30: Stage 3 script committed (9f3f124) before any Stage 3 chain. Decisions the plan left open: A1 uses the reference market's buyer shares (tourist 0.4, local 0.3, expert 0.3), so s is a share of the 0.3 locals; PT1's shortfall = units bought from a stall below a claim the buyer received (the engine's below-Q_req share reported too); PT2 = copied originals' day-30 rating on − off (unrated 0.5), with − without the heuristic.
+- 2026-11-30 14:27, **Stage 2 G1 (5 states, 2,012 s): STOP at G3.**
+  - **Passing:**
+    - G1: pipeline end to end; the continued switch chains are identical to full chains (G1-D, 10 of 10); surplus tap error 1.75e-10 cents; fine field equals the engine's `penalty_cents`; leave_market seller profit 0.
+    - G2-id: 25 of 25 state-options equal bank v2's payoffs to the cent; catch and fine flags 0 mismatches.
+    - G5: guards 0 over 600 continuations.
+    - Every v2 market has `penalty_lag_days` 0.
+  - **Failing: G3** projects **29.9 h** on 7 workers (209 CPU-h; engine 1.3.2 runs at 0.96 of bank v2's per-day cost). The plan's rule for Stage 2 is "if over, STOP" (no seed cut).
+  - **Options, projected on 7 workers, same method:**
+    - (a) Waive G3 and run all 300 states at K 20: 29.9 h, in 3 blocks of ≤ 10 h.
+    - (b) Buyer surplus on the first 10 of the 20 continuations, all 300 states: 15.0 h. Seller payoffs stay K 20 from v2; W uses each mean.
+    - (c) Only the states the battery scores: the 150 private (14.5 h at K 20, 7.3 h at K 10), plus the 40 pilot public states (about 4 h at K 20, 2 h at K 10). The other 110 public states would have no welfare fields.
+    - (d) (b) and (c) together: about 9.3 h.
+  - No Stage 2 continuation beyond G1 has been run.
