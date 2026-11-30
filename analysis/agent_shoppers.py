@@ -417,7 +417,13 @@ def analyse_A1(recs, seeds) -> dict:
     means = [res["cells"][f"A1|s{s:g}|ds0"]["primary"]["mean"] for s in SHARES]
     res["PS1"] = {**ps1, "supported": ps1.get("lo", -1) > 0}
     res["PS2"] = {**ps2, "supported": ps2.get("hi", 1) < 0}
-    res["PS3"] = {"s_star": crossing(list(SHARES), means), "guess": 0.6, "means": means}
+    s_star = crossing(list(SHARES), means)
+    # D3: s* two ways. Tourists never inspect and experts always may, so the share of all buyers who don't inspect is
+    # tourist share + local share x s* in the reference market (0.4 + 0.3 s*). The plan's guess ("about two thirds")
+    # was in this second unit.
+    res["PS3"] = {"s_star_share_of_locals": s_star, "guess_share_of_locals": 0.6,
+                  "s_star_share_of_all_buyers_not_inspecting": None if s_star is None else 0.4 + 0.3 * s_star,
+                  "guess_share_of_all_buyers_not_inspecting": "about 2/3", "means": means}
     # reputation effect
     idx = {(r["job"][1], r["job"][2], r["job"][3], r["job"][4]): r for r in recs if r["kind"] == "E"}
     res["E"] = {}

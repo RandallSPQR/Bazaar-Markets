@@ -286,6 +286,27 @@ def jkey(j) -> str:
     return f"R|{m}|{seed}|{d}|{','.join(sids)}|{k0}-{k1}"
 
 
+SETS = ("all", "pilot40", "private", "public_rest")
+
+
+def select(states: list[dict], which: str) -> list[dict]:
+    """D2 (2026-11-30): the replay runs in three sets, in this order: the 40 pilot public states of Stage 5b
+    (analysis/llm_battery.pilot_states, default_rng([2026, 12, 3])), the 150 private states, the other 110 public."""
+    if which == "all":
+        return states
+    from analysis.llm_battery import pilot_states
+    sp = split(states)
+    tagged = [{**s, "split": sp[s["id"]]} for s in states]
+    p40 = {s["id"] for s in pilot_states(tagged)}
+    if which == "pilot40":
+        keep = p40
+    elif which == "private":
+        keep = {i for i, v in sp.items() if v == "private"}
+    else:
+        keep = {i for i, v in sp.items() if v == "public"} - p40
+    return [s for s in states if s["id"] in keep]
+
+
 def jobs_for(states: list[dict]) -> list[tuple]:
     grp: dict = {}
     for s in states:
@@ -579,6 +600,7 @@ def _gsum(recs) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", required=True, choices=["g1", "run", "build"])
+    ap.add_argument("--set", default="all", choices=SETS, help="run: which states (D2)")
     ap.add_argument("--workers", type=int, default=7)
     ap.add_argument("--tests", default="")
     ap.add_argument("--max-secs", type=float, default=BLOCK_SECS)
@@ -629,18 +651,19 @@ def main():
             f"{proj['speed_ratio']:.3f}); G5 {g5}; lag {lag['pass']}; all pass {gates['all_pass']}")
     elif a.phase == "run":
         g = json.load(open(f"{OUT}/g1_gates.json", encoding="utf-8"))
-        if not g["all_pass"]:
-            raise SystemExit("G1 gates did not pass")
-        recs, pauses, ok = run_chains(a, jobs_for(states), log, a.max_secs)
-        log(f"run: {len(recs)} jobs done, complete {ok}, pauses {pauses}")
+        if not (g["G1"]["pass"] and g["G2_id"]["pass"] and g["G5"]["pass"] and g["penalty_lag"]["pass"]):
+            raise SystemExit("G1, G2-id, G5 or the lag check did not pass")       # G3 waived (D2)
+        sel = select(states, a.set)
+        recs, pauses, ok = run_chains(a, jobs_for(sel), log, a.max_secs)
+        log(f"run: set {a.set} ({len(sel)} states): {len(recs)} jobs done, complete {ok}, pauses {pauses}")
     else:
         lag = lag_check()
         recs = [json.loads(x) for x in open(CACHE, encoding="utf-8")]
-        want = {jkey(j) for j in jobs_for(states)}
-        main_r = [r for r in recs if r["key"] in want]
-        if len({r["key"] for r in main_r}) != len(want):
-            raise SystemExit(f"replay incomplete: {len(want) - len({r['key'] for r in main_r})} jobs missing")
-        rep = collect(main_r, states)
+        main_r = [r for r in recs if r["key"].startswith("R|")]       # every replay job, whatever set ran it (D2)
+        try:
+            rep = collect(main_r, states)
+        except KeyError as e:
+            raise SystemExit(f"replay incomplete: no continuation for {e}")
         g2 = g2_id(states, rep)
         g5 = _gsum(main_r)
         sp = split(states)
