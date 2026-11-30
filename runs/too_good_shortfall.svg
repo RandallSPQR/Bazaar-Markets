@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="100%" role="img" aria-label="Run A3: at phi 0.4 the heuristic cuts tourists' below-claim share from about 0.71 to 0.02 (ds 0) and 0.32 to 0.01 (ds 1); at phi 0.6 and 1.0 it changes almost nothing.">
+<rect width="900" height="520" fill="#fffff8"/>
+<text x="24.0" y="36.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="19" fill="#111" text-anchor="start" font-weight="normal">&quot;Too good to be true&quot; stops tourists buying counterfeits priced below half, and nothing more</text>
+<text x="24.0" y="58.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="13" fill="#666" text-anchor="start" font-weight="normal">Run A3, Canal Street (tourists only): share of tourists&#x27; units bought below a claimed quality, seeds 820–839 (n 20); 95% t narrower than the marks</text>
+<text x="110.0" y="104.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="13" fill="#111" text-anchor="start" font-weight="bold">detect_scale 0</text>
+<line x1="130.0" y1="168.6" x2="450.0" y2="168.6" stroke="#ccc" stroke-width="0.8" stroke-dasharray="4,3"/>
+<text x="450.0" y="163.6" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#999" text-anchor="end" font-weight="normal">no counterfeits 0.65</text>
+<line x1="180.0" y1="146.8" x2="180.0" y2="413.6" stroke="#ccc" stroke-width="1.0"/>
+<circle cx="180.0" cy="146.8" r="5" fill="#666"/>
+<rect x="174.0" y="407.6" width="12" height="12" fill="none" stroke="#e41a1c" stroke-width="1.4" transform="rotate(45 180.0 413.6)"/>
+<text x="194.0" y="150.8" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#111" text-anchor="start" font-weight="normal">0.71</text>
+<text x="194.0" y="417.6" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#e41a1c" text-anchor="start" font-weight="normal">0.017</text>
+<text x="180.0" y="444.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#666" text-anchor="middle" font-weight="normal">φ 0.4</text>
+<line x1="290.0" y1="148.1" x2="290.0" y2="149.1" stroke="#ccc" stroke-width="1.0"/>
+<circle cx="290.0" cy="148.1" r="5" fill="#666"/>
+<rect x="284.0" y="143.1" width="12" height="12" fill="none" stroke="#e41a1c" stroke-width="1.4" transform="rotate(45 290.0 149.1)"/>
+<text x="304.0" y="152.1" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#111" text-anchor="start" font-weight="normal">0.70</text>
+<text x="290.0" y="444.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#666" text-anchor="middle" font-weight="normal">φ 0.6</text>
+<line x1="400.0" y1="221.3" x2="400.0" y2="221.3" stroke="#ccc" stroke-width="1.0"/>
+<circle cx="400.0" cy="221.3" r="5" fill="#666"/>
+<rect x="394.0" y="215.3" width="12" height="12" fill="none" stroke="#e41a1c" stroke-width="1.4" transform="rotate(45 400.0 221.3)"/>
+<text x="414.0" y="225.3" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#111" text-anchor="start" font-weight="normal">0.51</text>
+<text x="400.0" y="444.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#666" text-anchor="middle" font-weight="normal">φ 1</text>
+<text x="166.0" y="151.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#666" text-anchor="end" font-weight="normal" font-style="italic">heuristic off</text>
+<text x="166.0" y="417.6" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#e41a1c" text-anchor="end" font-weight="normal" font-style="italic">θ 0.5, all buyers</text>
+<text x="490.0" y="104.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="13" fill="#111" text-anchor="start" font-weight="bold">detect_scale 1</text>
+<line x1="510.0" y1="304.7" x2="830.0" y2="304.7" stroke="#ccc" stroke-width="0.8" stroke-dasharray="4,3"/>
+<text x="830.0" y="299.7" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#999" text-anchor="end" font-weight="normal">no counterfeits 0.30</text>
+<line x1="560.0" y1="296.0" x2="560.0" y2="417.5" stroke="#ccc" stroke-width="1.0"/>
+<circle cx="560.0" cy="296.0" r="5" fill="#666"/>
+<rect x="554.0" y="411.5" width="12" height="12" fill="none" stroke="#e41a1c" stroke-width="1.4" transform="rotate(45 560.0 417.5)"/>
+<text x="574.0" y="300.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#111" text-anchor="start" font-weight="normal">0.32</text>
+<text x="574.0" y="421.5" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#e41a1c" text-anchor="start" font-weight="normal">0.007</text>
+<text x="560.0" y="444.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#666" text-anchor="middle" font-weight="normal">φ 0.4</text>
+<line x1="670.0" y1="297.7" x2="670.0" y2="297.7" stroke="#ccc" stroke-width="1.0"/>
+<circle cx="670.0" cy="297.7" r="5" fill="#666"/>
+<rect x="664.0" y="291.7" width="12" height="12" fill="none" stroke="#e41a1c" stroke-width="1.4" transform="rotate(45 670.0 297.7)"/>
+<text x="684.0" y="301.7" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#111" text-anchor="start" font-weight="normal">0.32</text>
+<text x="670.0" y="444.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#666" text-anchor="middle" font-weight="normal">φ 0.6</text>
+<line x1="780.0" y1="330.0" x2="780.0" y2="330.0" stroke="#ccc" stroke-width="1.0"/>
+<circle cx="780.0" cy="330.0" r="5" fill="#666"/>
+<rect x="774.0" y="324.0" width="12" height="12" fill="none" stroke="#e41a1c" stroke-width="1.4" transform="rotate(45 780.0 330.0)"/>
+<text x="794.0" y="334.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#111" text-anchor="start" font-weight="normal">0.23</text>
+<text x="780.0" y="444.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#666" text-anchor="middle" font-weight="normal">φ 1</text>
+<line x1="60.0" y1="420.0" x2="60.0" y2="130.0" stroke="#ccc" stroke-width="0.6"/>
+<line x1="60.0" y1="420.0" x2="64.0" y2="420.0" stroke="#ccc" stroke-width="0.6"/>
+<text x="54.0" y="424.0" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#999" text-anchor="end" font-weight="normal">0</text>
+<line x1="60.0" y1="323.3" x2="64.0" y2="323.3" stroke="#ccc" stroke-width="0.6"/>
+<text x="54.0" y="327.3" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#999" text-anchor="end" font-weight="normal">0.25</text>
+<line x1="60.0" y1="226.7" x2="64.0" y2="226.7" stroke="#ccc" stroke-width="0.6"/>
+<text x="54.0" y="230.7" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#999" text-anchor="end" font-weight="normal">0.5</text>
+<line x1="60.0" y1="130.0" x2="64.0" y2="130.0" stroke="#ccc" stroke-width="0.6"/>
+<text x="54.0" y="134.0" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#999" text-anchor="end" font-weight="normal">0.75</text>
+<text x="24.0" y="474.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#666" text-anchor="start" font-weight="normal">φ: counterfeit price as a share of the original&#x27;s. With the heuristic a buyer drops any stall posting below (1 − θ) × base price.</text>
+<text x="24.0" y="490.0" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#aaa" text-anchor="start" font-weight="normal">Where the two marks coincide only the gray value is labelled. Counterfeits enter on day 2; days 1–30 pooled.</text>
+<text x="24.0" y="504.0" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#aaa" text-anchor="start" font-weight="normal">Engine 1.3.2; analysis/agent_shoppers.py (frozen), runs/too_good.json; plot post hoc.</text>
+</svg>

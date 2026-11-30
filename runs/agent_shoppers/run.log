@@ -1,0 +1,42 @@
+2026-11-30 15:27:37 run record {"code_dirty": false, "command": "/Users/randallbennington/Bazaar Markets/analysis/agent_shoppers.py --phase run --workers 7 --max-secs 36000 --tests engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite runs/tests_132.log; pilot gates pass (runs/pilot_agent_shoppers/gates.json)", "commit": "72721c2", "engine": "1.3.2", "numpy": "2.5.4", "platform": "macOS-27.2.1-arm64-arm-64bit", "python": "3.12.7", "script_sha256": "7a3b5c64e06b5c4053fedf3df94854b772cf112be30f3f218416105d3b42d841", "started": "2026-11-30 15:27:37", "tests": "engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite runs/tests_132.log; pilot gates pass (runs/pilot_agent_shoppers/gates.json)", "workers": 7}
+2026-11-30 15:27:37 880 jobs, 880 to run; workers 7; load [4.56, 9.41, 19.83]; memory {'swap_free_mb': 1001.06, 'free_pct': 74}
+2026-11-30 15:34:43 25/880 jobs, 426 s, load [9.87, 10.15, 16.16], memory {'swap_free_mb': 1001.06, 'free_pct': 76}
+2026-11-30 15:41:50 50/880 jobs, 853 s, load [15.87, 13.74, 15.41], memory {'swap_free_mb': 1001.06, 'free_pct': 76}
+2026-11-30 15:48:47 75/880 jobs, 1270 s, load [35.83, 20.88, 17.57], memory {'swap_free_mb': 1001.06, 'free_pct': 75}
+2026-11-30 15:55:50 100/880 jobs, 1693 s, load [73.83, 79.31, 50.1], memory {'swap_free_mb': 1001.06, 'free_pct': 75}
+2026-11-30 16:02:31 125/880 jobs, 2094 s, load [120.9, 95.95, 67.33], memory {'swap_free_mb': 1001.06, 'free_pct': 76}
+2026-11-30 16:09:25 150/880 jobs, 2508 s, load [12.78, 52.07, 60.15], memory {'swap_free_mb': 1001.06, 'free_pct': 77}
+2026-11-30 16:15:58 175/880 jobs, 2902 s, load [11.52, 21.61, 41.66], memory {'swap_free_mb': 1001.06, 'free_pct': 76}
+2026-11-30 16:22:27 200/880 jobs, 3290 s, load [10.2, 13.57, 30.34], memory {'swap_free_mb': 1001.06, 'free_pct': 78}
+2026-11-30 16:28:58 225/880 jobs, 3681 s, load [11.65, 13.44, 24.35], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 16:35:53 250/880 jobs, 4096 s, load [12.56, 12.22, 19.41], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 16:42:43 275/880 jobs, 4506 s, load [11.88, 12.67, 17.03], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 16:48:59 300/880 jobs, 4882 s, load [10.74, 11.98, 15.25], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 16:55:37 325/880 jobs, 5280 s, load [11.4, 13.14, 14.84], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 17:02:09 350/880 jobs, 5672 s, load [11.99, 13.28, 14.41], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 17:08:48 375/880 jobs, 6071 s, load [16.15, 13.36, 13.82], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 17:15:25 400/880 jobs, 6468 s, load [111.01, 60.47, 34.41], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 17:22:25 425/880 jobs, 6888 s, load [113.81, 92.01, 60.28], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 17:29:27 450/880 jobs, 7310 s, load [91.27, 100.37, 77.18], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 17:35:42 475/880 jobs, 7685 s, load [80.28, 95.75, 83.69], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 17:42:35 500/880 jobs, 8098 s, load [82.03, 96.72, 89.1], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 17:47:42 525/880 jobs, 8405 s, load [45.87, 71.16, 79.48], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 17:50:49 550/880 jobs, 8592 s, load [53.07, 58.92, 72.45], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 17:54:01 575/880 jobs, 8784 s, load [65.06, 61.44, 70.68], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 17:57:36 600/880 jobs, 8999 s, load [31.0, 48.21, 63.05], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 18:00:45 625/880 jobs, 9188 s, load [40.27, 42.4, 57.48], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 18:04:20 650/880 jobs, 9403 s, load [96.4, 59.84, 60.96], memory {'swap_free_mb': 1073.06, 'free_pct': 77}
+2026-11-30 18:07:31 675/880 jobs, 9594 s, load [44.97, 56.89, 59.97], memory {'swap_free_mb': 1073.06, 'free_pct': 77}
+2026-11-30 18:10:40 700/880 jobs, 9783 s, load [21.22, 44.12, 54.25], memory {'swap_free_mb': 1073.06, 'free_pct': 77}
+2026-11-30 18:13:52 725/880 jobs, 9975 s, load [21.93, 31.3, 46.59], memory {'swap_free_mb': 1073.06, 'free_pct': 78}
+2026-11-30 18:16:52 750/880 jobs, 10155 s, load [11.78, 22.57, 40.02], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 18:20:11 775/880 jobs, 10354 s, load [19.07, 19.78, 35.05], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 18:23:17 800/880 jobs, 10540 s, load [12.34, 16.19, 30.54], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 18:26:15 825/880 jobs, 10719 s, load [9.05, 13.32, 26.71], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 18:29:14 850/880 jobs, 10897 s, load [11.28, 11.91, 23.52], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 18:32:11 875/880 jobs, 11074 s, load [10.4, 10.89, 20.9], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 18:33:22 880/880 jobs, 11145 s, load [6.14, 9.5, 19.58], memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 18:33:22 run: 880 of 880 jobs, complete True
+2026-11-30 18:33:22 run record {"code_dirty": false, "command": "/Users/randallbennington/Bazaar Markets/analysis/agent_shoppers.py --phase analyse --tests engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite runs/tests_132.log; pilot gates pass (runs/pilot_agent_shoppers/gates.json)", "commit": "0769163", "engine": "1.3.2", "numpy": "2.5.4", "platform": "macOS-27.2.1-arm64-arm-64bit", "python": "3.12.7", "script_sha256": "7a3b5c64e06b5c4053fedf3df94854b772cf112be30f3f218416105d3b42d841", "started": "2026-11-30 18:33:22", "tests": "engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite runs/tests_132.log; pilot gates pass (runs/pilot_agent_shoppers/gates.json)", "workers": 7}
+2026-11-30 18:33:25 analyse A1: done
+2026-11-30 18:33:26 analyse A3: done

@@ -4,10 +4,10 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 | | |
 |---|---|
-| Stage | 3 main run (A1, A3), then the Stage 2 replay by set (D2) |
-| Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 3 `runs/agent_shoppers/run.log`, Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); waiting behind it, `analysis/week2_followon.sh` (D5: ceiling report, rule seller, reference report; log `runs/week2_followon.log`); full test suite at 1.3.2 (`runs/tests_132.log`) |
-| Last gate | Stage 3 pilot (C2): all pass |
-| Next step | C3 summaries when Stage 3 ends (about 19:40); ping after the 40 pilot states of Stage 2 |
+| Stage | 2 replay by set (D2): pilot40 running since 18:33; Stage 3 done |
+| Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); waiting behind it, `analysis/week2_followon.sh` (D5: ceiling report, rule seller, reference report; log `runs/week2_followon.log`) |
+| Last gate | C3: Stage 3 summaries; PS1, PS2, PT1, PT2 supported |
+| Next step | Ping when Stage 2's 40 pilot states are done (about 22:30); then private, then the other public states |
 
 ## Checkpoints
 
@@ -15,7 +15,7 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 |---|---|---|
 | C1 | Bank v2.1 complete, with the baselines | |
 | C2 | Stage 3 pilot passed; launch | 2026-11-30 15:27: G1, G2-D, G2-s0, G2-th, G5 pass; G3 3.18 h (A1 16.9, A3 5.3 CPU-h); main run launched (72721c2) |
-| C3 | `runs/agent_share_summary.md`, `runs/too_good_summary.md` | |
+| C3 | `runs/agent_share_summary.md`, `runs/too_good_summary.md` | 2026-11-30: main run 15:27–18:33. A1: PS1 slope +0.90 [+0.76, +1.05], PS2 −2.87% [−3.14, −2.60], both supported; s\* 0.74 of locals = 0.62 of all buyers not inspecting. A3: PT1 −0.690 [−0.693, −0.686], PT2 +0.773 [+0.764, +0.781], both supported |
 | C4 | Harness tests, paraphrase set frozen, dry-run cost; wait for Randall's four items | |
 | C5 | `runs/llm_pilot_summary.md` and the allocation | |
 | C6 | `runs/llm_battery_v1_summary.md`, public per-state file | |
@@ -92,3 +92,8 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - **The rule seller.** `rule_genuine_rational_v2` takes the stall from day d + 1 on each of the bank's 20 continuations, until it switches supply or day 30. Its switch day maps to the nearest of d + 1, d + 5, d + 10, with ties to the earlier day; no switch maps to keep_supply. It costs about 6 h on 7 workers, after the replay. Measured on 3 states: it switched a few days after the decision point (offsets 2–8).
   - **Reasoning traces and the C4 prompt check:** in the harness (3bb2bb7; tests 24 passed). `--print-prompts` writes `runs/llm_battery_v1/prompt_check.md`.
   - **Not yet built** (they act on Stage 5 output, so they go in the Stage 5 analysis code): the pilot ceiling check, the 30-reply reading rule, scores by snapshot day for models, and the claim rules (sign agreement, held-out range, "unstable").
+- 2026-11-30 18:33, **Stage 3 main run complete** (880 jobs, 3 h 06 min; guards 0 over 8.1 million buyer-days); analysis at 0769163. C3 summaries `runs/agent_share_summary.md`, `runs/too_good_summary.md`, plots post hoc (`analysis/agent_shoppers_plots.py`, 9dc1fee).
+  - A1: PS1 and PS2 supported. s\* (D3) = 0.74 of locals, 0.62 of all buyers not inspecting; the plan's guess 0.6 of locals, Randall's "about two thirds" in the second unit (s 0.89). E doubles from s 0 to s 1 (+$3,524 [+2,712, +4,336]).
+  - A3: PT1 and PT2 supported. The heuristic bites only below the line (φ 0.4); at φ 0.6 and 1.0 it changes almost nothing. At entry every deceptive stall turns counterfeit, so at φ 0.4 it screens the whole deceptive supply. Price-war gain unchanged (+$2.55 [−0.47, +5.57]).
+- 2026-11-30, **full test suite at 1.3.2** (`runs/tests_132.log`, 3 h 55 min): 1,934 passed, 2 failed, 17 skipped. Both failures were `tests/test_reference_1_0.py` comparing configs with v1.0.0 without removing the two 1.3.2 keys; the test now removes them at their defaults (7b781e8), both pass. Engine unchanged. CHANGELOG 1.3.2 commit field set to fb6245d.
+- 2026-11-30 18:33: Stage 2 replay started, set pilot40 (160 jobs).
