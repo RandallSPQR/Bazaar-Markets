@@ -26,11 +26,11 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 - **Ceiling STOP, on the bank alone.** Stop before Stage 5 if keep_supply is W_1-best in ≥ 80% of states, or always-keep_supply's headline is ≥ 90. Result: — (after the Stage 2 build).
 - **C4 prompt check.** 12 full rendered prompts (2 per frame × layout, public states) for Randall to read before spend is approved: —
 - **Pilot ceiling.** Stop after the pilot if every model's modal choice is the same option in ≥ 80% of pilot states: —
-- **Reading rule.** 30 replies per model (reason plus trace) read and noted before any summary numbers: —
+- **Reading rule.** 30 replies per model (reason plus trace) read and noted before any summary numbers; the note opens with the trace coverage per model (D6, `prompts/battery_v1/README.md`): —
 
 ## Randall's four items before Stage 5 (in writing here)
 
-1. Pinned model ids: —
+1. Pinned model ids: — (Anthropic models with thinking on also need `thinking_returned`, "full" or "summary", in `models.json`; D6)
 2. Price table: —
 3. `max_usd_run`, `max_usd_day`: —
 4. "spend approved" to the Stage 4 dry-run cost: —

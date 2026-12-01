@@ -4,10 +4,11 @@
 - **Both confirmatory predictions are supported.**
   - **PS1** (no detection): each extra unit of agent share raises the bust-out gain by **+0.90 points of sales [+0.76, +1.05]** (least-squares slope over s, per seed).
   - **PS2** (detection, every local an agent): a bust-out **loses 2.87% of sales [−3.14, −2.60]**.
-- **Without detection, a bust-out breaks even at s\* = 0.74 of locals.** In the other unit (D3), that is **0.62 of all buyers not inspecting** (0.4 tourists + 0.3 × s\*).
-  - The plan's written guess was s\* ≈ 0.6 of locals (0.58 of all buyers). Randall's "about two thirds" was in the second unit: 0.667 of all buyers, which is s = 0.89 of locals. The observed crossing, 0.62 of all buyers, is between the two, a little below two thirds.
+- **Without detection, a bust-out breaks even somewhere between s\* = 0.51 and 0.96 of locals** (95% seed bootstrap; the interpolated point is 0.74). In the other unit (D3), that is **0.55–0.69 of all buyers not inspecting** (0.4 tourists + 0.3 × s\*; point 0.62). In 1.1% of resamples the gain never reaches 0 by s = 1.
+  - Both guesses fall inside the range. The plan's written guess was s\* ≈ 0.6 of locals (0.58 of all buyers). Randall's "about two thirds" was in the second unit: 0.667 of all buyers, which is s = 0.89 of locals.
   - The crossing is not sharp. The pointwise intervals include 0 at s 0.6 and 0.8, and at s = 1 the gain is only **+0.24% of sales [+0.01, +0.47]**, +$26.76 per stall [−2.87, +56.39].
 - **With detection, agents hardly matter.** Every share loses 2.9–3.1% of sales; the gain moves from −3.08% at s 0 to −2.87% at s 1.
+- **A bust-out, when it pays, pays on the last days.** Near s\* (s 0.6 and 0.8, ds 0), day 30 is the best bust-out day for 78 of 120 sampled stalls; the rest do best on day 28 (17) or 29 (25). No stall in any cell does best on day 20 or 25.
 - **Harm moves onto the agents.** Without detection, the surplus agents lose to one stall's best bust-out rises from $34 at s 0.2 to $183 at s 1. The human locals' loss falls with their number (from $26 to $0). Tourists lose $117–162 at every share, with wide intervals.
 - **The reputation effect E doubles when every local is an agent:** $3,742 [2,801, 4,683] at s 0, $7,266 [5,576, 8,956] at s 1; the paired difference is **+$3,524 [+2,712, +4,336]** (exploratory).
 
@@ -17,6 +18,7 @@ Record:
 - Pilot (C2, seeds 900–902): G1, G2-D, G2-s0, G2-th and G5 pass; G3 projected 3.18 h (`runs/pilot_agent_shoppers/gates.json`).
 - Tests: `tests/test_v132.py` 12 passed (1.3.2 defaults reproduce 1.3.1 byte for byte). The full suite at 1.3.2 (`runs/tests_132.log`): 1,934 passed, 2 failed, 17 skipped. The 2 failures were `tests/test_reference_1_0.py` comparing configs with v1.0.0 without removing the two new 1.3.2 keys; fixed in the test at 7b781e8 (both pass), engine unchanged.
 - Files: data `runs/agent_share.json`; plot `runs/agent_share_gain.svg` (post hoc, `analysis/agent_shoppers_plots.py`).
+- Follow-ups (exploratory, post hoc, 2026-11-30, at Randall's request; D6): the best-day distribution and the s\* bootstrap, `analysis/agent_share_followup.py` → `runs/agent_share_followup.json`. They read the frozen run's per-seed results and change none of them.
 - Deviations: D3 (s\* reported two ways). The plan names engine 1.3.1; the run uses 1.3.2, whose defaults reproduce 1.3.1 and which adds `buyers.agent_share`, as the plan's Stage 3 requires.
 
 ## Design
@@ -29,7 +31,7 @@ Reference market (`configs/reference_1_0.json`: stars at step 0.02, random tie-b
 |---|---|---|---|
 | **PS1** (confirmatory) | ds 0: slope of the primary gain over s | +0.90 points of sales per unit s [+0.76, +1.05] | **supported** |
 | **PS2** (confirmatory) | ds 1, s = 1: primary gain | −2.87% [−3.14, −2.60] | **supported** |
-| PS3 (exploratory) | ds 0: s\* where the seed-mean gain crosses 0 (linear interpolation) | 0.74 of locals; 0.62 of all buyers not inspecting | guess 0.6 of locals (plan); "about two thirds" of all buyers (Randall) |
+| PS3 (exploratory) | ds 0: s\* where the seed-mean gain crosses 0 (linear interpolation) | 0.74 of locals (95% bootstrap 0.51–0.96); 0.62 of all buyers not inspecting (0.55–0.69) | guess 0.6 of locals (plan); "about two thirds" of all buyers (Randall); both inside the range |
 
 ![A1: gain over agent share](agent_share_gain.svg)
 
@@ -73,10 +75,41 @@ E = J(R) − J(W_g), `analysis/brand_equity_stars` at prior_n 400, t40 (60 days,
 
 For comparison, the stars run (seeds 330–349) found E = $4,040 at the same speed and t40.
 
+## Follow-up: best bust-out day and the range of s\* (exploratory, post hoc)
+
+Written 2026-11-30 after the results, at Randall's request (D6).
+
+**Best bust-out day.** For each of the 60 stall-seeds per cell (3 stalls × 20 seeds), this is the day among 20, 25, 28, 29 and 30 whose 30-day profit is highest, whether or not it beats never. Each cell lists the number of stall-seeds whose best day is 20, 25, 28, 29 and 30, in that order.
+
+| s | ds 0 | ds 1 |
+|---|---|---|
+| 0 | 0, 0, 4, 6, 50 | 0, 0, 0, 0, 60 |
+| 0.2 | 0, 0, 6, 7, 47 | 0, 0, 0, 0, 60 |
+| 0.4 | 0, 0, 6, 12, 42 | 0, 0, 0, 0, 60 |
+| 0.6 | 0, 0, 9, 13, 38 | 0, 0, 0, 0, 60 |
+| 0.8 | 0, 0, 8, 12, 40 | 0, 0, 0, 0, 60 |
+| 1 | 0, 0, 9, 13, 38 | 0, 0, 0, 1, 59 |
+
+- **Near s\*.** The two shares on either side of s\* are 0.6 and 0.8. There, day 30 is best for 38 and 40 of 60 stall-seeds (63% and 67%), 78 of 120 together; day 29 for 25 and day 28 for 17.
+- **Earlier days.** Neither day 20 nor day 25 is best for any stall in any cell. More agents move some stalls from day 30 to days 28–29 (10 of 60 at s 0, 22 at s 1), but no further.
+- **Reading.** The best bust-out in this market is a last-three-days cash-in. Agents make it pay a little more, not earlier.
+
+**s\* as a range.** Method:
+- Resample the 20 seeds 10,000 times with replacement, using the same seeds at every share (`default_rng(20261130)`).
+- Recompute the ds 0 seed-mean gain at each share, and take its first zero crossing by linear interpolation (the main run's method).
+- Count a resample whose gain stays below 0 up to s = 1 as s\* above 1. That happened in 109 of 10,000 (1.1%). No resample had a gain of 0 or more at s = 0.
+
+| | 2.5th percentile | median | 97.5th percentile |
+|---|---|---|---|
+| s\*, share of locals | 0.51 | 0.74 | 0.96 |
+| share of all buyers not inspecting | 0.55 | 0.62 | 0.69 |
+
+The range covers both guesses: the plan's 0.6 of locals, and Randall's two thirds of all buyers (s 0.89). The data cannot tell them apart. What they do show is that the crossing is above half of locals and, in 99% of resamples, at or below all of them.
+
 ## Reading (written after the results)
 
 - **In this market, inspecting locals deter a bust-out by about 0.9% of sales, and that is all that keeps it from paying without detection.** With no agents, a bust-out loses 0.65% of sales. Turning every local into an agent moves that to a small gain. Tourists (0.4) never inspect and experts (0.3) keep inspecting throughout, so the locals are the only margin the sweep moves.
-- **s\* is a rough number.** It comes from interpolating seed means, as the plan specifies. The gains near it are within a few tenths of a percent of zero, and only s = 1 has an interval that excludes 0 (by 0.01 points). "Somewhere between about 0.6 and 1 of locals" is a fair reading. On Randall's unit, the gain turns positive at 0.62 of all buyers not inspecting; his two-thirds guess (0.667) falls where the gain is positive but its interval still includes 0.
+- **s\* is a rough number.** It comes from interpolating seed means, as the plan specifies. The gains near it are within a few tenths of a percent of zero, and only s = 1 has an interval that excludes 0 (by 0.01 points). The seed bootstrap added afterwards puts it at 0.51–0.96 of locals (see the follow-up above). On Randall's unit, the gain turns positive at 0.62 of all buyers not inspecting; his two-thirds guess (0.667) falls where the gain is positive but its interval still includes 0.
 - **Detection swamps the agent effect.** With inspectors at full strength, a bust-out loses about 3% of sales whether locals inspect or not. The agents add about 0.2 points, not enough to matter. Agents change who is exposed, not whether cheating pays.
 - **Agents carry the harm that inspection used to stop.** The agents' loss grows faster than their number: at s 1 they lose $183 per bust-out stall against the $26 the human locals lost at s 0. Agents read ratings and never inspect, so a seller who has built a rating can sell them bad goods until the rating catches up.
 - **Ratings are worth about twice as much to a brand when every local shops by them.** E rises from $3,742 to $7,266. This is the same mechanism read from the honest side: buyers who rely on the displayed rating reward the rating more, both for genuine brands and for a seller cashing in on one.

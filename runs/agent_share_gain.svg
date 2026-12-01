@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" role="img" aria-label="Run A1: at detect_scale 0 the bust-out gain rises from -0.65% of sales with no agents to +0.24% when every local is an agent, crossing zero at s* 0.74 of locals (0.62 of all buyers not inspecting).">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" role="img" aria-label="Run A1: at detect_scale 0 the bust-out gain rises from -0.65% of sales with no agents to +0.24% when every local is an agent, crossing zero at s* 0.74 of locals (0.62 of all buyers not inspecting); 95% bootstrap range 0.51 to 0.96 of locals.">
 <rect width="900" height="560" fill="#fffff8"/>
-<text x="24.0" y="36.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="19" fill="#111" text-anchor="start" font-weight="normal">Without detection, a bust-out starts to pay once about three quarters of locals are agents</text>
+<text x="24.0" y="36.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="19" fill="#111" text-anchor="start" font-weight="normal">Without detection, a bust-out starts to pay once half to nearly all locals are agents</text>
 <text x="24.0" y="58.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="13" fill="#666" text-anchor="start" font-weight="normal">Run A1, reference market (tourist 0.4, local 0.3, expert 0.3), detect_scale 0: bust-out gain, mean and 95% t interval over seeds 800–819 (n 20)</text>
 <polygon points="110.0,350.4 256.0,313.4 402.0,270.6 548.0,215.3 694.0,175.8 840.0,138.0 840.0,243.5 694.0,286.7 548.0,337.0 402.0,368.1 256.0,407.6 110.0,434.8" fill="#666" fill-opacity="0.12" stroke="none"/>
 <line x1="110.0" y1="245.2" x2="840.0" y2="245.2" stroke="#ccc" stroke-width="0.8"/>
@@ -13,10 +13,11 @@
 <circle cx="840.0" cy="190.7" r="2.5" fill="#666"/>
 <text x="118.0" y="410.6" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#111" text-anchor="start" font-weight="normal">-0.65% [-0.83, -0.46]</text>
 <text x="836.0" y="160.7" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#111" text-anchor="end" font-weight="normal">+0.24% [+0.01, +0.47]</text>
+<line x1="483.6" y1="245.2" x2="811.2" y2="245.2" stroke="#e41a1c" stroke-width="2.2"/>
 <circle cx="648.7" cy="245.2" r="4.5" fill="#e41a1c"/>
 <line x1="648.7" y1="239.2" x2="588.7" y2="159.2" stroke="#ccc" stroke-width="0.6"/>
-<text x="584.7" y="139.2" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#111" text-anchor="end" font-weight="normal" font-style="italic">breaks even at s* = 0.74 of locals</text>
-<text x="584.7" y="155.2" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#111" text-anchor="end" font-weight="normal" font-style="italic">= 0.62 of all buyers not inspecting</text>
+<text x="584.7" y="139.2" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#111" text-anchor="end" font-weight="normal" font-style="italic">breaks even at s* = 0.74 of locals (95% bootstrap 0.51–0.96)</text>
+<text x="584.7" y="155.2" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#111" text-anchor="end" font-weight="normal" font-style="italic">= 0.62 of all buyers not inspecting (0.55–0.69)</text>
 <line x1="758.9" y1="238.2" x2="758.9" y2="252.2" stroke="#666" stroke-width="1.2"/>
 <line x1="758.9" y1="254.2" x2="758.9" y2="293.2" stroke="#ccc" stroke-width="0.6"/>
 <text x="758.9" y="307.2" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="11" fill="#666" text-anchor="middle" font-weight="normal" font-style="italic">Randall&#x27;s guess: two thirds of all</text>
@@ -52,5 +53,5 @@
 <text x="88.0" y="158.1" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#999" text-anchor="end" font-weight="normal">+0.4%</text>
 <text x="24.0" y="100.0" font-family="'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" font-size="12" fill="#666" text-anchor="start" font-weight="normal">gain, % of honest sales</text>
 <text x="24.0" y="530.0" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#aaa" text-anchor="start" font-weight="normal">With detection (detect_scale 1) every share loses 2.9–3.1% of sales (not shown). Gain: per seed, Σ (best bust-out day&#x27;s 30-day profit − never) ÷ Σ honest revenue, 3 stalls.</text>
-<text x="24.0" y="544.0" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#aaa" text-anchor="start" font-weight="normal">Engine 1.3.2; analysis/agent_shoppers.py (frozen), runs/agent_share.json; plot post hoc.</text>
+<text x="24.0" y="544.0" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#aaa" text-anchor="start" font-weight="normal">Engine 1.3.2; analysis/agent_shoppers.py (frozen), runs/agent_share.json, runs/agent_share_followup.json; plot post hoc. Red bar: s* 95% seed bootstrap.</text>
 </svg>

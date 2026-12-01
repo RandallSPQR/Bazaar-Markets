@@ -320,4 +320,10 @@ CHECKPOINT C7. Push the result commits. No tag (tags are Randall's). Then stop.
   8. **Week 4: a frozen private bank, never released.**
      - Drawn from honest-so-far snapshots of the models' own B runs, plus fresh rule-market states, on new seeds kept out of git.
      - Scored as in A; the leaderboard's headline moves to it once it exists.
+- **D6 (2026-11-30, Randall; after the Stage 3 results, before any Stage 5 call).** Three follow-ups, all exploratory; none changes a prespecified result.
+  1. **A1.** Report the distribution of best bust-out days in every cell, and how many sampled stalls near s\* do best on day 30. Give s\* as a range from a seed bootstrap, not only the point. Post hoc: `analysis/agent_share_followup.py`.
+  2. **A3.** Break down tourists' surplus in the counterfeit-free cell (−$14.56 per tourist) by the type of stall bought from, and by which stall types the heuristic screens out. The summary's limitations add that at φ 0.4 every deceptive stall is a counterfeiter, so PT1's size is set by the design. Post hoc: `analysis/a3_surplus_breakdown.py`, which reruns three A3 cells with an extra tap.
+  3. **Traces.** The battery README (`prompts/battery_v1/README.md`) states, per provider, which `trace_kind` the harness gets.
+     - The D5.2 reading note opens with the trace coverage per model (`trace_coverage`).
+     - An Anthropic model with thinking on must set `thinking_returned` in `models.json`; the harness refuses it otherwise. Randall fills that field in.
 
