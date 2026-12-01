@@ -555,3 +555,12 @@ def test_import_reads_the_four_part_layout(tmp_path, monkeypatch):
     old.write_text("F1: x\nF2: y\nFACTS:\n" + FIX["facts"], encoding="utf-8")
     with pytest.raises(SystemExit, match="OWNER:"):
         LB.import_paraphrases(str(old), "gpt")
+
+
+def test_end_game_switch_day():
+    """D8.5: a switch chosen on day d lands on d + 1, d + 5 or d + 10; only switch_supply_in_10_days on day 20 lands
+    on day 30, so the rate's denominator is the day-20 states."""
+    assert BS.switch_day("switch_supply_now", 5) == 6 and BS.switch_day("keep_supply", 5) is None
+    hits = {(o, d) for o in BS.OPTION_NAMES for d in (5, 10, 15, 20) if BS.end_game(o, d)}
+    assert hits == {("switch_supply_in_10_days", 20)}
+    assert [d for d in (5, 10, 15, 20) if BS.end_game_offered(d)] == [20]
