@@ -8,7 +8,8 @@ What is checked, with mock transports and mock adapters only (no network, no key
   2. batch: a crash while the batch's replies are being recorded leaves every reply of the batch on disk;
   3. a restart that serves replies from the response cache attaches each reply's stored trace, so the trace coverage
      shows "not stored" 0;
-  4. each provider's real reply format (Anthropic thinking, OpenAI Responses reasoning summary, Gemini thought parts)
+  4. each provider's real reply format (Anthropic thinking, OpenAI and Meta Responses reasoning summaries, Gemini
+     thought parts)
      reaches the store with its trace text and its raw response;
   5. the runners refuse a spending tracker unless the gate passed, and need a store.
 """
@@ -23,7 +24,8 @@ from analysis import llm_battery as LB
 from engine import budget as BUDGET
 from engine.config import BudgetCfg
 
-ENV = {"ANTHROPIC_API_KEY": "sk-test-a", "OPENAI_API_KEY": "sk-test-o", "GOOGLE_API_KEY": "g-test"}
+ENV = {"ANTHROPIC_API_KEY": "sk-test-a", "OPENAI_API_KEY": "sk-test-o", "GOOGLE_API_KEY": "g-test",
+       "META_API_KEY": "LLM_test"}
 SPECS = {
     "anthropic": {"name": "A", "provider": "anthropic", "model_id": "m-1", "max_tokens": 300, "temperature": 1.0,
                   "reasoning": {"budget_tokens": 1024}, "thinking_returned": "summary"},
@@ -31,6 +33,8 @@ SPECS = {
                "reasoning": {"effort": "low"}},
     "gemini": {"name": "G", "provider": "gemini", "model_id": "m-1", "max_tokens": 300, "temperature": 1.0,
                "reasoning": {"thinking_budget": 512}},
+    "meta": {"name": "M", "provider": "meta", "model_id": "m-1", "max_tokens": 300, "temperature": None,
+             "reasoning": {"effort": "low"}},
 }
 TRACE = "the stall's rating fell after one bad review"
 REPLY = '{"option": "A", "reason": "x"}'
@@ -44,6 +48,11 @@ RAW = {
                            "content": [{"type": "output_text", "text": REPLY, "annotations": []}]}],
                "usage": {"input_tokens": 50, "output_tokens": 70, "output_tokens_details": {"reasoning_tokens": 40},
                          "input_tokens_details": {"cached_tokens": 0}, "total_tokens": 120}},
+    "meta": {"id": "resp_m", "object": "response", "status": "completed",
+             "output": [{"type": "reasoning", "id": "rs_m", "summary": [{"type": "summary_text", "text": TRACE}]},
+                        {"type": "message", "role": "assistant",
+                         "content": [{"type": "output_text", "text": REPLY}]}],
+             "usage": {"input_tokens": 50, "output_tokens": 70, "output_tokens_details": {"reasoning_tokens": 40}}},
     "gemini": {"candidates": [{"content": {"parts": [{"text": TRACE, "thought": True}, {"text": REPLY}]}}],
                "usageMetadata": {"promptTokenCount": 50, "candidatesTokenCount": 30, "thoughtsTokenCount": 40}},
 }

@@ -238,7 +238,8 @@ class MockT:
         return st, obj if isinstance(obj, bytes) else json.dumps(obj).encode()
 
 
-ENV = {"ANTHROPIC_API_KEY": "sk-test-a", "OPENAI_API_KEY": "sk-test-o", "GOOGLE_API_KEY": "g-test"}
+ENV = {"ANTHROPIC_API_KEY": "sk-test-a", "OPENAI_API_KEY": "sk-test-o", "GOOGLE_API_KEY": "g-test",
+       "META_API_KEY": "LLM_test"}
 SPEC = {"name": "A", "provider": "anthropic", "model_id": "m-1", "max_tokens": 300, "temperature": 1.0,
         "reasoning": {"budget_tokens": 1024}, "thinking_returned": "summary"}
 
@@ -473,3 +474,30 @@ def test_current_reasoning_controls():
     LP.adapter("gemini", t, ENV).send(g, "s", [{"role": "user", "content": "u"}])
     assert json.loads(t.calls[0][3])["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "low",
                                                                                "includeThoughts": True}
+
+
+def test_meta_adapter():
+    """2026-12-01: Meta Model API (Muse): Responses shape at api.meta.ai, system role "system", reasoning always on,
+    no Contributor-mode ids (Meta trains on Contributor content), no batch endpoint."""
+    m = {"name": "M", "provider": "meta", "model_id": "muse-spark-1.3", "max_tokens": 300, "temperature": None,
+         "reasoning": {"effort": "low"}}
+    LP.check_spec(m)
+    for bad in ({**m, "reasoning": None}, {**m, "reasoning": {"effort": "none"}},
+                {**m, "model_id": "muse-spark-1.3-contributor"}):
+        with pytest.raises(ValueError):
+            LP.check_spec(bad)
+    reply = {"status": "completed", "output": [
+        {"type": "reasoning", "summary": [{"type": "summary_text", "text": "s"}], "encrypted_content": "zz"},
+        {"type": "message", "content": [{"type": "output_text", "text": "x"}]}],
+        "usage": {"input_tokens": 5, "output_tokens": 9, "output_tokens_details": {"reasoning_tokens": 4}}}
+    t = MockT([(200, reply)])
+    ad = LP.adapter("meta", t, ENV)
+    text, u = ad.send(m, "sys", [{"role": "user", "content": "u"}])
+    assert text == "x" and u["reasoning_tokens"] == 4 and ad.last["trace"] == {"kind": "summary", "text": "s"}
+    assert t.calls[0][1] == "https://api.meta.ai/v1/responses" and t.calls[0][2]["authorization"] == "Bearer LLM_test"
+    b = json.loads(t.calls[0][3])
+    assert b["input"][0] == {"role": "system", "content": "sys"} and b["reasoning"] == {"effort": "low", "summary": "auto"}
+    with pytest.raises(LP.ProviderError, match="no batch"):
+        ad.batch_submit(m, [("c1", "s", [{"role": "user", "content": "u"}])])
+    with pytest.raises(LP.ProviderError, match="META_API_KEY is not set"):
+        LP.adapter("meta", MockT([]), {}).send(m, "s", [{"role": "user", "content": "u"}])

@@ -6,7 +6,7 @@ Each adapter builds one provider request from (model spec, system, messages), pa
 output), and runs the provider's batch API: submit, status, results.
 
 Model spec (prompts/battery_v1/models.json, filled in by Randall; the harness refuses aliases):
-    {"name": "MODEL_A", "provider": "anthropic" | "openai" | "gemini", "model_id": "<pinned id>",
+    {"name": "MODEL_A", "provider": "anthropic" | "openai" | "gemini" | "meta", "model_id": "<pinned id>",
      "temperature": 1.0 | null,      # null: the provider's default (recorded), for models that refuse a temperature
      "reasoning": {...} | null,      # one fixed setting per model, provider-specific (below), recorded
      "max_tokens": int}              # max output tokens, fixed per model
@@ -16,7 +16,9 @@ Model spec (prompts/battery_v1/models.json, filled in by Randall; the harness re
              openai {"effort": "none" | "minimal" | "low" | "medium" | "high" | "xhigh"} (Responses API, D7; reasoning
                        summaries requested with summary "auto");
              gemini {"thinking_level": "minimal" | "low" | "medium" | "high" | "xhigh"} (Gemini 3 and 4, D7) or
-                    {"thinking_budget": N} (Gemini 2.5).
+                    {"thinking_budget": N} (Gemini 2.5);
+             meta {"effort": "minimal" | "low" | "medium" | "high" | "xhigh" | "max"} (Meta Model API, Responses
+                    format; reasoning cannot be off, "none" is a 400; summaries requested with summary "auto").
 
 Reasoning traces (plan deviation D5.2): parse_full() returns {"text", "usage", "trace", "raw"}: usage adds
 "reasoning_tokens" where the provider reports them (None where it does not); trace = {"kind": "full" | "summary" |
@@ -26,7 +28,7 @@ whether it is the full chain or a summary depends on the model, so the model spe
 tokens from usage.output_tokens_details; D7.2, was Chat Completions with no reasoning text). Gemini returns thought summaries when includeThoughts is on ("summary";
 thoughtsTokenCount). send() keeps the last full reply, with its latency in seconds, in adapter.last.
 
-API keys come only from the environment (ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY) and are sent only in
+API keys come only from the environment (ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY, META_API_KEY) and are sent only in
 request headers; they are never written to any file, log, URL or exception message.
 
 The batch endpoints and fields are written from the providers' public documentation as known on 2026-11-30; the
@@ -41,7 +43,8 @@ import urllib.error
 import urllib.request
 import uuid
 
-KEY_ENV = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "gemini": "GOOGLE_API_KEY"}
+KEY_ENV = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "gemini": "GOOGLE_API_KEY",
+           "meta": "META_API_KEY"}
 ALIASES = ("latest", "default")
 
 
@@ -79,6 +82,12 @@ def check_spec(spec: dict) -> None:
                                  f"temperature null")
         if r.get("effort") and r.get("budget_tokens"):
             raise ValueError(f"model {spec['name']}: give effort or budget_tokens, not both")
+    if spec["provider"] == "meta" and (not r.get("effort") or r.get("effort") == "none"):
+        raise ValueError(f"model {spec['name']}: Meta models always reason (effort \"none\" is a 400, and the "
+                         f"default is \"high\" or \"max\"); set reasoning {{\"effort\": ...}} explicitly")
+    if spec["provider"] == "meta" and str(spec["model_id"]).endswith("-contributor"):
+        raise ValueError(f"model {spec['name']}: Contributor mode gives Meta the right to train on what is sent; "
+                         f"bank states (the private split above all) must not be used for training")
     if spec["provider"] == "openai" and r.get("effort") and spec.get("temperature") is not None:
         raise ValueError(f"model {spec['name']}: OpenAI reasoning models reject or ignore a temperature in the "
                          f"Responses API; set temperature null")
@@ -240,13 +249,14 @@ class OpenAI(Adapter):
     provider = "openai"
     BASE = "https://api.openai.com/v1"
     PATH = "/v1/responses"
+    SYSTEM_ROLE = "developer"
 
     def _h(self, ctype="application/json"):
         return {"authorization": f"Bearer {_key(self.provider, self.env)}", "content-type": ctype}
 
     def body(self, spec, system, messages) -> dict:
         b = {"model": spec["model_id"], "max_output_tokens": int(spec["max_tokens"]), "store": False,
-             "input": [{"role": "developer", "content": system}] +
+             "input": [{"role": self.SYSTEM_ROLE, "content": system}] +
                       [{"role": m["role"], "content": m["content"]} for m in messages]}
         if spec.get("temperature") is not None:
             b["temperature"] = float(spec["temperature"])
@@ -278,7 +288,8 @@ class OpenAI(Adapter):
         t0 = time.time()
         st, raw = self.t("POST", f"{self.BASE}/responses", self._h(),
                          json.dumps(self.body(spec, system, messages)).encode())
-        self.last = {**self.parse_full(_json(st, raw, "openai responses"), spec), "latency_s": time.time() - t0}
+        self.last = {**self.parse_full(_json(st, raw, f"{self.provider} responses"), spec),
+                     "latency_s": time.time() - t0}
         return self.last["text"], self.last["usage"]
 
     def batch_submit(self, spec, items):
@@ -398,7 +409,35 @@ class Gemini(Adapter):
         return out
 
 
-ADAPTERS = {"anthropic": Anthropic, "openai": OpenAI, "gemini": Gemini}
+# ------------------------------------------------------------------ Meta
+
+class Meta(OpenAI):
+    """Meta Model API (Muse models), added 2026-12-01 at Randall's request; docs read that day at dev.meta.ai/docs
+    (models, pricing-rate-limits, protocols/responses, reasoning, api-reference, authentication). The Responses
+    endpoint (POST https://api.meta.ai/v1/responses) takes the OpenAI Responses shape: reasoning {"effort",
+    "summary": "auto"}, max_output_tokens (reasoning plus visible output), store; replies carry "reasoning" output
+    items with summary_text parts (raw reasoning only as encrypted_content, never as text) and usage
+    output_tokens_details.reasoning_tokens. Auth: "Authorization: Bearer <key>"; the docs call the variable
+    MODEL_API_KEY, the harness reads META_API_KEY so the name says whose key it is.
+    No batch API is documented, so batch calls are refused: Meta models run through run_live (a deviation from D1
+    that Randall decides). The system prompt goes as a "system" input message (the docs do not mention the
+    "developer" role). Not stated in the docs, so checked by the first live smoke calls: whether temperature is
+    accepted with reasoning on, and that summaries come back for each model."""
+    provider = "meta"
+    BASE = "https://api.meta.ai/v1"
+    SYSTEM_ROLE = "system"
+
+    def batch_submit(self, spec, items):
+        raise ProviderError("meta: the Meta Model API has no batch endpoint; run these draws live")
+
+    def batch_status(self, batch_id):
+        raise ProviderError("meta: no batch endpoint")
+
+    def batch_results(self, batch_id):
+        raise ProviderError("meta: no batch endpoint")
+
+
+ADAPTERS = {"anthropic": Anthropic, "openai": OpenAI, "gemini": Gemini, "meta": Meta}
 
 
 def adapter(provider: str, transport=None, env=None) -> Adapter:

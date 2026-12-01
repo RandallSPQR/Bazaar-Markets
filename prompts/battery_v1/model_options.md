@@ -3,7 +3,8 @@
 Prepared for Randall, who picks the pinned ids, the reasoning settings and the spend limits (plan items 1–3 before Stage 5). Nothing here is a choice. Prices were read from the providers' pricing pages on 2026-12-01:
 - OpenAI: developers.openai.com/api/docs/pricing;
 - Anthropic: platform.claude.com/docs/en/about-claude/pricing;
-- Google: aistudio.google.com/docs/pricing.
+- Google: aistudio.google.com/docs/pricing;
+- Meta (Muse models, added at Randall's request): dev.meta.ai/docs/pricing-rate-limits.
 
 Prices are in USD per million tokens, standard rate then batch rate.
 
@@ -13,6 +14,9 @@ Prices are in USD per million tokens, standard rate then batch rate.
   - `claude-sonnet-5-5` (about $42–104);
   - `gpt-6.1-sol` (about $38–100);
   - `gemini-3.8-flash` (about $14–38 if the main run finishes in 2026).
+- **Meta's Muse models (added 2026-12-01):** `muse-spark-1.3` costs about $35–86, live.
+  - Meta has no batch API, so Muse models would run the pilot and main run live. That departs from D1, which is your call.
+  - Their reasoning cannot be turned off, and the default level is high or max, so the effort level must be set.
 - **The reasoning length is the big unknown.** It is not measured until the quiz. The spend limits must also cover the harness's worst case per batch, which charges every call at `max_tokens` (see the limits section).
 - **Points that bear on the choice:**
   - OpenAI's GPT-6.x and GPT-5.6 have no dated snapshots. Only GPT-5.5, 5.4 and 5.2 can be pinned to a date.
@@ -52,12 +56,17 @@ The numbers come from the harness's design (the counts in `tests/test_battery_v1
 | Gemini 3.8 Flash, from 2027-01-01 | `gemini-3.8-flash` | $1.50 / $7.50 | $0.75 / $3.75 | $28–75 | quiz $2.44–6.45, pilot $9–24, main $17–45 |
 | Gemini 4 Hydrogen | `gemini-4-hydrogen` (no status label) | $1.50 / $7.50 | $0.75 / $3.75 | $28–75 | quiz $2.44–6.45, pilot $9–24, main $17–45 |
 | Gemini 4 Neon | `gemini-4-neon` (no status label) | $3 / $15 | $1.50 / $7.50 | $57–150 | quiz $4.88–12.90, pilot $18–48, main $34–90 |
+| Meta Muse Spark 1.3 | `muse-spark-1.3` (no dated snapshot; "recommended for new work") | $1.25 / $4.25 (cached input $0.15) | none: no batch API, all phases live | $35–86 | quiz $1.57–3.84, pilot $12–28, main $22–53 |
+| Meta Muse Ember 1.0 | `muse-ember-1.0` (no dated snapshot) | $0.10 / $0.50 (prompts up to 200K tokens) | none | $4–10 | quiz $0.16–0.43, pilot $1–3, main $2–6 |
+| Meta Muse Wonder 1.0 | `muse-wonder-1.0` (preview) | $4 / $20 | none | $145–383 | quiz $6.50–17.20, pilot $48–127, main $90–239 |
 
 **Not offered:**
 - `gemini-2.5-pro` and `gemini-2.5-flash`: deprecated, and from 2026-12-01 their requests are routed to `gemini-3.8-flash` and `gemini-3.5-flash-lite`, so a batch would silently run another model.
 - `gemini-3.1-pro-preview`: preview.
 - `gpt-5`, `gpt-5-mini`, `o3`: deprecated. `o4-mini`: shut down.
 - Claude Fable 5.2 ($8 / $40) and GPT-6.2 Astra ($8 / $40): about twice Opus 5.5.
+- `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` ($0.10 / $0.20): Contributor mode gives Meta permission to train future models on what is sent. That would put the bank's states, private split included, into training data, so `check_spec` refuses them.
+- `muse-spark-1.2` and `muse-spark-1.1`: same price as 1.3, older versions.
 
 ## Reasoning setting per model (one fixed value, recorded)
 
@@ -65,9 +74,10 @@ The numbers come from the harness's design (the counts in `tests/test_battery_v1
 |---|---|---|---|
 | Anthropic (Claude 4.7+ and 5) | `{"effort": "low"}` (or medium, high, xhigh, max) | `thinking: {type: "adaptive", display: "summarized"}`, `output_config: {effort}`. Thinking cannot be turned off on Opus 5.5 or Sonnet 5.5. Defaults if unset: Opus 5.5 and Haiku 5.5 medium, Sonnet 5.5 high. | summary |
 | OpenAI (Responses API) | `{"effort": "low"}` (or none, medium, high, xhigh; GPT-6.2 rejects none) | `reasoning: {effort, summary: "auto"}` | summary, if the model returns one; not confirmed per model, and organisation verification "may" be required |
+| Meta (Muse) | `{"effort": "low"}` (or minimal, medium, high, xhigh, max; "none" is a 400, and `check_spec` requires an explicit effort because the default is high on Muse Spark and max on Ember and Wonder) | Responses API at `api.meta.ai/v1`: `reasoning: {effort, summary: "auto"}`, the system prompt as a `system` input message | summary (the raw chain is never returned as text) |
 | Gemini 3 and 4 | `{"thinking_level": "low"}` (or minimal, medium, high, xhigh; Gemini 4 and 3.8 Flash have no minimal) | `thinkingConfig: {thinkingLevel, includeThoughts: true}` | summary; in batch, not confirmed by the docs |
 
-For every model above, `temperature` must be null. Claude 4.7+/5 and OpenAI reasoning models reject a temperature, and `check_spec` refuses one. One way to make the three comparable is the same named level for all (for example "low", or "medium"). The plan reports reasoning tokens beside every score.
+For every model above, `temperature` must be null. Meta's docs accept a temperature, but don't say whether it can be set with reasoning on, so null is the safe choice there too. Claude 4.7+/5 and OpenAI reasoning models reject a temperature, and `check_spec` refuses one. One way to make the three comparable is the same named level for all (for example "low", or "medium"). The plan reports reasoning tokens beside every score.
 
 ## Spend limits (`budget.json`)
 
@@ -88,14 +98,18 @@ For every model above, `temperature` must be null. Claude 4.7+/5 and OpenAI reas
 - **Lowering `max_tokens`** lowers the worst case, but a reply cut off before its answer is invalid, and scores V = 0.
 - **OpenAI's guidance** is to reserve far more (25,000) for open-ended reasoning. For a short JSON answer at low effort, 8,000 is a judgement call. The quiz shows the real reasoning lengths before any batch.
 
+**Meta models run live,** so the harness checks each call's worst case one at a time, not a whole batch. At `max_tokens` 8,000 that is $0.036 a call on Muse Spark 1.3. Expected spend for Muse Spark 1.3 is about $35–86 over all phases. Live calls are slower, though: about 7,900 calls per model, and Meta's rate limits are per team.
+
 The ledger (`runs/llm_ledger.jsonl`) records actual cost per call, and the plan reports cost per model.
 
 ## Before the first paid call
 
 1. Randall: model ids, reasoning settings, `max_tokens` and `temperature` (null) in `models.json`; prices and limits in `budget.json`; "spend approved" in STATUS.
 2. OpenAI: check the organisation's verification status (needed for summaries on some models).
-3. `python -m analysis.llm_battery --store-gate` passes (D7.3). The phase runner runs it anyway.
-4. One 2-request smoke batch per provider. It checks:
+3. Keys: the harness reads `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY` and `META_API_KEY` (Meta's docs call it `MODEL_API_KEY`; Meta keys start with `LLM_`). The repo has no `.envrc` yet, so set the keys for the models you pick with `newkey`. Only the providers you pick need one.
+4. Meta: decide whether its pilot and main run go live (no batch API). If yes, record that as a deviation from D1 before any call.
+5. `python -m analysis.llm_battery --store-gate` passes (D7.3). The phase runner runs it anyway.
+6. One 2-request smoke batch per provider (for Meta, 2 live calls). It checks:
    - that summaries come back in batch output (OpenAI, Gemini);
    - that `store: false` is accepted in an OpenAI batch;
    - the request shapes against the live APIs.
