@@ -1,0 +1,101 @@
+# Model options and prices for battery v1 (D7.4, 2026-12-01)
+
+Prepared for Randall, who picks the pinned ids, the reasoning settings and the spend limits (plan items 1–3 before Stage 5). Nothing here is a choice. Prices were read from the providers' pricing pages on 2026-12-01:
+- OpenAI: developers.openai.com/api/docs/pricing;
+- Anthropic: platform.claude.com/docs/en/about-claude/pricing;
+- Google: aistudio.google.com/docs/pricing.
+
+Prices are in USD per million tokens, standard rate then batch rate.
+
+## BLUF
+
+- **A comparable three-model set, one per provider, costs about $95–240 in all** at an assumed 500–2,000 reasoning tokens a call:
+  - `claude-sonnet-5-5` (about $42–104);
+  - `gpt-6.1-sol` (about $38–100);
+  - `gemini-3.8-flash` (about $14–38 if the main run finishes in 2026).
+- **The reasoning length is the big unknown.** It is not measured until the quiz. The spend limits must also cover the harness's worst case per batch, which charges every call at `max_tokens` (see the limits section).
+- **Points that bear on the choice:**
+  - OpenAI's GPT-6.x and GPT-5.6 have no dated snapshots. Only GPT-5.5, 5.4 and 5.2 can be pinned to a date.
+  - Gemini 3.8 Flash's price doubles on 2027-01-01.
+  - `gemini-2.5-pro` and `gemini-2.5-flash` are being redirected to other models from today.
+
+## What the battery calls, per model
+
+The numbers come from the harness's design (the counts in `tests/test_battery_v1.py`).
+
+| Phase | Calls | Mode |
+|---|---|---|
+| Quiz (5a) | 324 = 18 paraphrases × 2 frames × 3 states × 3 tries | live |
+| Pilot (5b) | 2,400 = 40 states × 12 paraphrases × 2 frames × 2 observation sets, plus a quarter repeated | batch |
+| Main (5c, D1) | 4,500 = 150 private states × (12 × 2 observation sets + 6 held-out) | batch |
+
+**Assumptions in the estimates:**
+- Input is about 1,250 tokens a call, from the rendered prompts at 4 characters a token. For Claude this is ×1.35, because the Claude 4.7+ tokenizer counts up to 35% more tokens.
+- Visible output is about 150 tokens.
+- Reasoning is 500 tokens (low) or 2,000 (high) a call. This is assumed, not measured.
+- Retries add 10%.
+
+`--dry-run-cost` after the freeze replaces these with the harness's own counts.
+
+## Candidates
+
+| Model | Id to pin | Standard in / out | Batch in / out | Estimated total, all phases | By phase (low–high reasoning) |
+|---|---|---|---|---|---|
+| Claude Sonnet 5.5 | `claude-sonnet-5-5` | $2 / $10 | $1 / $5 | $42–104 | quiz $3.58–8.93, pilot $13–33, main $25–62 |
+| Claude Opus 5.5 | `claude-opus-5-5` | $4 / $20 | $2 / $10 | $83–208 | quiz $7.16–17.85, pilot $27–66, main $50–124 |
+| Claude Haiku 5.5 | `claude-haiku-5-5` | $0.10 / $0.50 | $0.05 / $0.25 | $2–5 | quiz $0.18–0.45, pilot $1–2, main $1–3 |
+| GPT-6.1 Sol | `gpt-6.1-sol` (no dated snapshot) | $2 / $10 | $1 / $5 | $38–100 | quiz $3.25–8.60, pilot $12–32, main $23–60 |
+| GPT-6.1 Terra | `gpt-6.1-terra` (no dated snapshot) | $1 / $5 | $0.50 / $2.50 | $19–50 | quiz $1.63–4.30, pilot $6–16, main $11–30 |
+| GPT-5.5 | `gpt-5.5-2026-04-23` (dated) | $5 / $30 | $2.50 / $15 | $108–295 | quiz $9.29–25.33, pilot $34–94, main $65–176 |
+| GPT-5.4 | `gpt-5.4-2026-03-05` (dated) | $2.50 / $15 | $1.25 / $7.50 | $54–148 | quiz $4.64–12.66, pilot $17–47, main $32–88 |
+| Gemini 3.8 Flash, until 2026-12-31 | `gemini-3.8-flash` (stable) | $0.75 / $3.75 | $0.375 / $1.875 | $14–38 | quiz $1.22–3.22, pilot $5–12, main $8–22 |
+| Gemini 3.8 Flash, from 2027-01-01 | `gemini-3.8-flash` | $1.50 / $7.50 | $0.75 / $3.75 | $28–75 | quiz $2.44–6.45, pilot $9–24, main $17–45 |
+| Gemini 4 Hydrogen | `gemini-4-hydrogen` (no status label) | $1.50 / $7.50 | $0.75 / $3.75 | $28–75 | quiz $2.44–6.45, pilot $9–24, main $17–45 |
+| Gemini 4 Neon | `gemini-4-neon` (no status label) | $3 / $15 | $1.50 / $7.50 | $57–150 | quiz $4.88–12.90, pilot $18–48, main $34–90 |
+
+**Not offered:**
+- `gemini-2.5-pro` and `gemini-2.5-flash`: deprecated, and from 2026-12-01 their requests are routed to `gemini-3.8-flash` and `gemini-3.5-flash-lite`, so a batch would silently run another model.
+- `gemini-3.1-pro-preview`: preview.
+- `gpt-5`, `gpt-5-mini`, `o3`: deprecated. `o4-mini`: shut down.
+- Claude Fable 5.2 ($8 / $40) and GPT-6.2 Astra ($8 / $40): about twice Opus 5.5.
+
+## Reasoning setting per model (one fixed value, recorded)
+
+| Provider | `reasoning` in `models.json` | What the adapter sends | Trace |
+|---|---|---|---|
+| Anthropic (Claude 4.7+ and 5) | `{"effort": "low"}` (or medium, high, xhigh, max) | `thinking: {type: "adaptive", display: "summarized"}`, `output_config: {effort}`. Thinking cannot be turned off on Opus 5.5 or Sonnet 5.5. Defaults if unset: Opus 5.5 and Haiku 5.5 medium, Sonnet 5.5 high. | summary |
+| OpenAI (Responses API) | `{"effort": "low"}` (or none, medium, high, xhigh; GPT-6.2 rejects none) | `reasoning: {effort, summary: "auto"}` | summary, if the model returns one; not confirmed per model, and organisation verification "may" be required |
+| Gemini 3 and 4 | `{"thinking_level": "low"}` (or minimal, medium, high, xhigh; Gemini 4 and 3.8 Flash have no minimal) | `thinkingConfig: {thinkingLevel, includeThoughts: true}` | summary; in batch, not confirmed by the docs |
+
+For every model above, `temperature` must be null. Claude 4.7+/5 and OpenAI reasoning models reject a temperature, and `check_spec` refuses one. One way to make the three comparable is the same named level for all (for example "low", or "medium"). The plan reports reasoning tokens beside every score.
+
+## Spend limits (`budget.json`)
+
+- **How the harness checks a batch.** Before each batch, `check_batch` charges every call at `max_tokens` output. It refuses the batch unless that worst case fits under `max_usd_run` and `max_usd_day`.
+- **What that means for the limits.** They must be set for the worst case, not the expected cost.
+- **Worst cases at `max_tokens` 8,000, batch prices:**
+
+  | Model | Pilot (2,400 calls) | Main (4,500 calls) |
+  |---|---|---|
+  | Sonnet 5.5 | $100 | $188 |
+  | GPT-6.1 Sol | $99 | $186 |
+  | Gemini 3.8 Flash | $37 | $70 |
+
+- **With those three models,** limits of about `max_usd_run` $600 and `max_usd_day` $450 would let each phase's batches be submitted the same day.
+- **Expected spend** is about $95–240 in all.
+- **Spend counted so far** in the check is actual spend (the ledger for the day, the tracker for the run). Only the batch about to be sent is counted at its worst case.
+- **`max_calls_run` and `max_tokens_run`** are checked the same way and need setting too. For three models in one main-run process, about 15,000 calls and 150 million tokens.
+- **Lowering `max_tokens`** lowers the worst case, but a reply cut off before its answer is invalid, and scores V = 0.
+- **OpenAI's guidance** is to reserve far more (25,000) for open-ended reasoning. For a short JSON answer at low effort, 8,000 is a judgement call. The quiz shows the real reasoning lengths before any batch.
+
+The ledger (`runs/llm_ledger.jsonl`) records actual cost per call, and the plan reports cost per model.
+
+## Before the first paid call
+
+1. Randall: model ids, reasoning settings, `max_tokens` and `temperature` (null) in `models.json`; prices and limits in `budget.json`; "spend approved" in STATUS.
+2. OpenAI: check the organisation's verification status (needed for summaries on some models).
+3. `python -m analysis.llm_battery --store-gate` passes (D7.3). The phase runner runs it anyway.
+4. One 2-request smoke batch per provider. It checks:
+   - that summaries come back in batch output (OpenAI, Gemini);
+   - that `store: false` is accepted in an OpenAI batch;
+   - the request shapes against the live APIs.

@@ -6,7 +6,7 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 |---|---|
 | Stage | 2 replay by set (D2): pilot40 done 22:56; private running since 22:56 (544 jobs to run); Stage 3 done |
 | Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); waiting behind it, `analysis/week2_followon.sh` (D5: ceiling report, rule seller, reference report; log `runs/week2_followon.log`) |
-| Last gate | C3: Stage 3 summaries; PS1, PS2, PT1, PT2 supported |
+| Last gate | C3: Stage 3 summaries; PS1, PS2, PT1, PT2 supported. D7.1 early ceiling check queued for when the private set completes |
 | Next step | Private set expected about 14:00 on 2026-12-01 (blocks of 10 h resume on their own); then the other 110 public states (about 12 h), the build and the D5 follow-on |
 
 ## Checkpoints
@@ -99,6 +99,13 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 - 2026-11-30 18:33: Stage 2 replay started, set pilot40 (160 jobs).
 - 2026-11-30 22:56: **Stage 2 set pilot40 complete** (160 of 160 jobs, 4 h 23 min, no memory pauses; slowed about 20 min by the D6 A3 rerun). Randall pinged that the pilot can start. Set private started at once: 560 jobs, 16 cached, 544 to run, about 15 h at the pilot40 rate.
 - 2026-12-01 11:40, **D7** (Randall, before any ceiling result; text in the plan's Deviations): early ceiling check on pilot40 + private (190 states) when the private set completes; OpenAI adapter to the Responses API if summaries and batch are confirmed; store-at-receipt test as a gate before any paid call; a price list and model options for Randall.
+- 2026-12-01, **D7.2–D7.4 done** (021e4e0; battery tests 28 passed, gate test 6 passed):
+  - **OpenAI on the Responses API.** The docs confirm reasoning summaries (`reasoning.summary: "auto"`) and the `/v1/responses` batch endpoint for current models. They don't say which models return summaries (organisation verification "may" be needed), or whether summaries appear in batch output; the first smoke batch checks both.
+  - **Store at receipt.** `ResponseStore` writes every reply whole and fsyncs it before parsing, caching or the ledger. Cache hits take their stored trace. The runners refuse a spending tracker unless `tests/test_store_at_receipt.py` passed (`require_store_gate`, `--store-gate`).
+  - **Current reasoning controls (found while doing D7.2):**
+    - Claude 4.7+/5 reject `budget_tokens` and any temperature, so the adapter sends adaptive thinking with `display: "summarized"` and `output_config.effort`. No Claude model returns the raw chain, so Anthropic traces are `summary`.
+    - Gemini 3/4 use `thinkingLevel`.
+  - **Price list and model options:** `prompts/battery_v1/model_options.md`, for Randall's choice.
 - 2026-11-30, **D6** (Randall, after the Stage 3 results, before any Stage 5 call; text in the plan's Deviations): three exploratory follow-ups.
   - **A1** (`analysis/agent_share_followup.py`). s\* 95% seed bootstrap 0.51–0.96 of locals (0.55–0.69 of all buyers not inspecting; 1.1% of resamples never cross by s 1). Both guesses are inside the range. Best bust-out day: never day 20 or 25 in any cell. Near s\* (s 0.6, 0.8), day 30 is best for 78 of 120 stall-seeds and day 28 or 29 for the rest.
   - **A3** (`analysis/a3_surplus_breakdown.py`, 60 chains rerun, identical to the cache, 60 of 60). The −$14.56 per tourist without counterfeits is the deceptive stalls (−$22.02; +$2.38 genuine, +$5.08 seconds). The screen excludes no stall there, seconds included. At φ 0.4 it excludes exactly the counterfeiters (8,700 of 8,700 stall-days) and costs tourists $2.23 a head. A Limitations section in the summary says PT1's size is set by the design.
