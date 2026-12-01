@@ -7,3 +7,17 @@
 2026-11-30 14:27:43 30/30 jobs, 2012 s, load [62.83, 134.53, 101.98], memory {'swap_free_mb': 1001.06, 'free_pct': 39}
 2026-11-30 14:27:43 g1: G1 True (G1-D True, surplus err 1.75e-10, fine True, exit0 0); G2-id True (0 of 25; flags {'caught': 0, 'fined': 0}); G3 False (29.9 h on 7 workers, speed ratio 0.963); G5 {'stuck_buyers': 0, 'idle_choosers': 0, 'fallbacks': 0, 'continuations': 600, 'pass': True}; lag True; all pass False
 2026-11-30 14:27:43 phase g1 done in 2012 s
+2026-11-30 18:33:26 run record {"code_dirty": false, "command": "/Users/randallbennington/Bazaar Markets/analysis/state_bank_v21.py --phase run --set pilot40 --workers 7 --min-swap-mb 0 --max-secs 36000 --tests engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite runs/tests_132.log", "commit": "0769163", "engine": "1.3.2", "numpy": "2.5.4", "phase": "run", "platform": "macOS-27.2.1-arm64-arm-64bit", "python": "3.12.7", "script_sha256": "eacbf2e569273f1f7689161f4190f7d35b4ecdc42e28b05321f32366bcb2d0af", "started": "2026-11-30 18:33:26", "tests": "engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite runs/tests_132.log", "workers": 7}
+2026-11-30 18:33:26 160 jobs, 160 to run (0 cached); workers 7; load [6.21, 9.46, 19.51]; memory {'swap_free_mb': 1073.06, 'free_pct': 79}
+2026-11-30 19:17:11 20/160 jobs, 2625 s, load [10.26, 11.66, 11.2], memory {'swap_free_mb': 1089.06, 'free_pct': 80}
+2026-11-30 19:42:57 40/160 jobs, 4171 s, load [10.25, 10.32, 10.15], memory {'swap_free_mb': 1097.06, 'free_pct': 80}
+2026-11-30 20:13:57 60/160 jobs, 6031 s, load [9.01, 9.07, 9.15], memory {'swap_free_mb': 1097.06, 'free_pct': 80}
+2026-11-30 20:48:31 80/160 jobs, 8106 s, load [34.08, 40.59, 35.24], memory {'swap_free_mb': 1097.06, 'free_pct': 80}
+2026-11-30 21:23:11 100/160 jobs, 10186 s, load [11.5, 12.79, 15.9], memory {'swap_free_mb': 1097.06, 'free_pct': 80}
+2026-11-30 21:50:07 120/160 jobs, 11801 s, load [8.63, 8.83, 10.11], memory {'swap_free_mb': 1097.06, 'free_pct': 80}
+2026-11-30 22:29:03 140/160 jobs, 14137 s, load [11.91, 11.74, 10.46], memory {'swap_free_mb': 1097.06, 'free_pct': 80}
+2026-11-30 22:56:24 160/160 jobs, 15778 s, load [3.53, 6.41, 8.46], memory {'swap_free_mb': 1097.06, 'free_pct': 80}
+2026-11-30 22:56:24 run: set pilot40 (40 states): 160 jobs done, complete True, pauses 0
+2026-11-30 22:56:24 phase run done in 15779 s
+2026-11-30 22:56:24 run record {"code_dirty": false, "command": "/Users/randallbennington/Bazaar Markets/analysis/state_bank_v21.py --phase run --set private --workers 7 --min-swap-mb 0 --max-secs 36000 --tests engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite runs/tests_132.log", "commit": "aa6aa27", "engine": "1.3.2", "numpy": "2.5.4", "phase": "run", "platform": "macOS-27.2.1-arm64-arm-64bit", "python": "3.12.7", "script_sha256": "eacbf2e569273f1f7689161f4190f7d35b4ecdc42e28b05321f32366bcb2d0af", "started": "2026-11-30 22:56:24", "tests": "engine 1.3.2 (fb6245d): tests/test_v132.py 12 passed (1.3.1 digests reproduce); full suite runs/tests_132.log", "workers": 7}
+2026-11-30 22:56:25 560 jobs, 544 to run (16 cached); workers 7; load [3.53, 6.41, 8.46]; memory {'swap_free_mb': 1097.06, 'free_pct': 80}

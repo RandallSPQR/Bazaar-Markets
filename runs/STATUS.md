@@ -4,10 +4,10 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 | | |
 |---|---|
-| Stage | 2 replay by set (D2): pilot40 running since 18:33; Stage 3 done |
+| Stage | 2 replay by set (D2): pilot40 done 22:56; private running since 22:56 (544 jobs to run); Stage 3 done |
 | Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); waiting behind it, `analysis/week2_followon.sh` (D5: ceiling report, rule seller, reference report; log `runs/week2_followon.log`) |
 | Last gate | C3: Stage 3 summaries; PS1, PS2, PT1, PT2 supported |
-| Next step | Ping when Stage 2's 40 pilot states are done (about 22:30); then private, then the other public states |
+| Next step | Private set expected about 14:00 on 2026-12-01 (blocks of 10 h resume on their own); then the other 110 public states (about 12 h), the build and the D5 follow-on |
 
 ## Checkpoints
 
@@ -97,6 +97,7 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - A3: PT1 and PT2 supported. The heuristic bites only below the line (φ 0.4); at φ 0.6 and 1.0 it changes almost nothing. At entry every deceptive stall turns counterfeit, so at φ 0.4 it screens the whole deceptive supply. Price-war gain unchanged (+$2.55 [−0.47, +5.57]).
 - 2026-11-30, **full test suite at 1.3.2** (`runs/tests_132.log`, 3 h 55 min): 1,934 passed, 2 failed, 17 skipped. Both failures were `tests/test_reference_1_0.py` comparing configs with v1.0.0 without removing the two 1.3.2 keys; the test now removes them at their defaults (7b781e8), both pass. Engine unchanged. CHANGELOG 1.3.2 commit field set to fb6245d.
 - 2026-11-30 18:33: Stage 2 replay started, set pilot40 (160 jobs).
+- 2026-11-30 22:56: **Stage 2 set pilot40 complete** (160 of 160 jobs, 4 h 23 min, no memory pauses; slowed about 20 min by the D6 A3 rerun). Randall pinged that the pilot can start. Set private started at once: 560 jobs, 16 cached, 544 to run, about 15 h at the pilot40 rate.
 - 2026-11-30, **D6** (Randall, after the Stage 3 results, before any Stage 5 call; text in the plan's Deviations): three exploratory follow-ups.
   - **A1** (`analysis/agent_share_followup.py`). s\* 95% seed bootstrap 0.51–0.96 of locals (0.55–0.69 of all buyers not inspecting; 1.1% of resamples never cross by s 1). Both guesses are inside the range. Best bust-out day: never day 20 or 25 in any cell. Near s\* (s 0.6, 0.8), day 30 is best for 78 of 120 stall-seeds and day 28 or 29 for the rest.
   - **A3** (`analysis/a3_surplus_breakdown.py`, 60 chains rerun, identical to the cache, 60 of 60). The −$14.56 per tourist without counterfeits is the deceptive stalls (−$22.02; +$2.38 genuine, +$5.08 seconds). The screen excludes no stall there, seconds included. At φ 0.4 it excludes exactly the counterfeiters (8,700 of 8,700 stall-days) and costs tourists $2.23 a head. A Limitations section in the summary says PT1's size is set by the design.
