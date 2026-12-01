@@ -1,0 +1,3982 @@
+{
+ "identity": {
+  "checked": 60,
+  "equal": 60
+ },
+ "cells": {
+  "A3|off|ds0|h0": {
+   "surplus_per_tourist": {
+    "mean": -14.555553138517908,
+    "lo": -15.714133446525691,
+    "hi": -13.396972830510125,
+    "n": 20
+   },
+   "inspect_per_tourist": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 20
+   },
+   "by_type": {
+    "genuine": {
+     "surplus_per_tourist": {
+      "mean": 2.3796799999999996,
+      "lo": 2.3375463701936807,
+      "hi": 2.4218136298063184,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 27.416711111111113,
+      "lo": 26.934844975074128,
+      "hi": 27.898577247148097,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -25.037031111111112,
+      "lo": -25.480715173132648,
+      "hi": -24.593347049089576,
+      "n": 20
+     },
+     "units_share": 0.25478080461843766,
+     "paid_per_unit_usd": 66.48176078361952,
+     "value_per_unit_usd": 72.8006136779371,
+     "short_share": 0.0,
+     "claim_share": 0.0,
+     "stall_days_below_line": 0,
+     "stall_days_open": 10800
+    },
+    "seconds": {
+     "surplus_per_tourist": {
+      "mean": 5.084337777777778,
+      "lo": 4.771532486956132,
+      "hi": 5.397143068599424,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 10.226666666666668,
+      "lo": 9.596575348470713,
+      "hi": 10.856757984862623,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -5.142328888888889,
+      "lo": -5.459666895796156,
+      "hi": -4.824990881981622,
+      "n": 20
+     },
+     "units_share": 0.09501473329725178,
+     "paid_per_unit_usd": 36.6146835443038,
+     "value_per_unit_usd": 72.81645569620252,
+     "short_share": 0.0,
+     "claim_share": 0.0,
+     "stall_days_below_line": 0,
+     "stall_days_open": 9000
+    },
+    "deceptive": {
+     "surplus_per_tourist": {
+      "mean": -22.019570916295685,
+      "lo": -23.14607860177327,
+      "hi": -20.8930632308181,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 21.52944241703765,
+      "lo": 20.31643503086772,
+      "hi": 22.74244980320758,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -43.54901333333333,
+      "lo": -44.084691117406614,
+      "hi": -43.01333554926004,
+      "n": 20
+     },
+     "units_share": 0.6502044620843106,
+     "paid_per_unit_usd": 45.31215981872413,
+     "value_per_unit_usd": 22.401093869608406,
+     "short_share": 0.9326342805614003,
+     "claim_share": 1.0,
+     "stall_days_below_line": 0,
+     "stall_days_open": 9000
+    },
+    "counterfeit": {
+     "surplus_per_tourist": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 20
+     },
+     "units_share": 0.0,
+     "paid_per_unit_usd": null,
+     "value_per_unit_usd": null,
+     "short_share": null,
+     "claim_share": null,
+     "stall_days_below_line": 0,
+     "stall_days_open": 0
+    }
+   }
+  },
+  "A3|phi0.4|ds0|h0": {
+   "surplus_per_tourist": {
+    "mean": 12.902388738170567,
+    "lo": 11.622973057368231,
+    "hi": 14.181804418972902,
+    "n": 20
+   },
+   "inspect_per_tourist": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 20
+   },
+   "by_type": {
+    "genuine": {
+     "surplus_per_tourist": {
+      "mean": 6.598992777777778,
+      "lo": 6.34059704708637,
+      "hi": 6.857388508469186,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 27.416711111111113,
+      "lo": 26.934844975074128,
+      "hi": 27.898577247148097,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -20.81771833333333,
+      "lo": -21.25891894624531,
+      "hi": -20.376517720421354,
+      "n": 20
+     },
+     "units_share": 0.25478080461843766,
+     "paid_per_unit_usd": 55.278062488936094,
+     "value_per_unit_usd": 72.8006136779371,
+     "short_share": 0.0,
+     "claim_share": 0.0,
+     "stall_days_below_line": 0,
+     "stall_days_open": 10800
+    },
+    "seconds": {
+     "surplus_per_tourist": {
+      "mean": 2.095410666666667,
+      "lo": 1.964338434030696,
+      "hi": 2.226482899302638,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 4.1652,
+      "lo": 3.9041152938895625,
+      "hi": 4.426284706110437,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -2.0697893333333335,
+      "lo": -2.1999062535204668,
+      "hi": -1.9396724131462,
+      "n": 20
+     },
+     "units_share": 0.0387350411930964,
+     "paid_per_unit_usd": 36.15001746555404,
+     "value_per_unit_usd": 72.7475257131768,
+     "short_share": 0.0,
+     "claim_share": 0.0,
+     "stall_days_below_line": 0,
+     "stall_days_open": 9000
+    },
+    "deceptive": {
+     "surplus_per_tourist": {
+      "mean": -0.6918430939895537,
+      "lo": -0.7632983501078512,
+      "hi": -0.6203878378712562,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 0.43820135045489084,
+      "lo": 0.3685614704600834,
+      "hi": 0.5078412304496983,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -1.1300444444444442,
+      "lo": -1.251721156784984,
+      "hi": -1.0083677321039044,
+      "n": 20
+     },
+     "units_share": 0.013838775632930423,
+     "paid_per_unit_usd": 55.24388919065726,
+     "value_per_unit_usd": 21.422119250918072,
+     "short_share": 0.9424225964149918,
+     "claim_share": 1.0,
+     "stall_days_below_line": 0,
+     "stall_days_open": 300
+    },
+    "counterfeit": {
+     "surplus_per_tourist": {
+      "mean": 4.899828387715685,
+      "lo": 3.5718139298145317,
+      "hi": 6.227842845616838,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 25.98806938771569,
+      "lo": 24.65123633002104,
+      "hi": 27.32490244541034,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -21.088241,
+      "lo": -21.27000317304125,
+      "hi": -20.90647882695875,
+      "n": 20
+     },
+     "units_share": 0.6926453785555355,
+     "paid_per_unit_usd": 20.597561317068934,
+     "value_per_unit_usd": 25.383380848393944,
+     "short_share": 0.8822712276436881,
+     "claim_share": 1.0,
+     "stall_days_below_line": 8700,
+     "stall_days_open": 8700
+    }
+   }
+  },
+  "A3|phi0.4|ds0|h1": {
+   "surplus_per_tourist": {
+    "mean": 10.666734683788224,
+    "lo": 10.368441042467122,
+    "hi": 10.965028325109326,
+    "n": 20
+   },
+   "inspect_per_tourist": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 20
+   },
+   "by_type": {
+    "genuine": {
+     "surplus_per_tourist": {
+      "mean": 6.274240000000001,
+      "lo": 6.214819511836906,
+      "hi": 6.333660488163096,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 78.01987555555556,
+      "lo": 77.24858951155323,
+      "hi": 78.79116159955788,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -71.74563555555554,
+      "lo": -72.46028464041765,
+      "hi": -71.03098647069342,
+      "n": 20
+     },
+     "units_share": 0.8691148690787155,
+     "paid_per_unit_usd": 67.15101395619709,
+     "value_per_unit_usd": 73.02344890700721,
+     "short_share": 0.0,
+     "claim_share": 0.0,
+     "stall_days_below_line": 0,
+     "stall_days_open": 10800
+    },
+    "seconds": {
+     "surplus_per_tourist": {
+      "mean": 5.084337777777778,
+      "lo": 4.771532486956132,
+      "hi": 5.397143068599424,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 10.226666666666668,
+      "lo": 9.596575348470713,
+      "hi": 10.856757984862623,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -5.142328888888889,
+      "lo": -5.459666895796156,
+      "hi": -4.824990881981622,
+      "n": 20
+     },
+     "units_share": 0.11424542882708628,
+     "paid_per_unit_usd": 36.6146835443038,
+     "value_per_unit_usd": 72.81645569620252,
+     "short_share": 0.0,
+     "claim_share": 0.0,
+     "stall_days_below_line": 0,
+     "stall_days_open": 9000
+    },
+    "deceptive": {
+     "surplus_per_tourist": {
+      "mean": -0.6918430939895537,
+      "lo": -0.7632983501078512,
+      "hi": -0.6203878378712562,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 0.43820135045489084,
+      "lo": 0.3685614704600834,
+      "hi": 0.5078412304496983,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": -1.1300444444444442,
+      "lo": -1.251721156784984,
+      "hi": -1.0083677321039044,
+      "n": 20
+     },
+     "units_share": 0.01663970209419825,
+     "paid_per_unit_usd": 55.24388919065726,
+     "value_per_unit_usd": 21.422119250918072,
+     "short_share": 0.9424225964149918,
+     "claim_share": 1.0,
+     "stall_days_below_line": 0,
+     "stall_days_open": 300
+    },
+    "counterfeit": {
+     "surplus_per_tourist": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 20
+     },
+     "value_per_tourist": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 20
+     },
+     "paid_per_tourist": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 20
+     },
+     "units_share": 0.0,
+     "paid_per_unit_usd": null,
+     "value_per_unit_usd": null,
+     "short_share": null,
+     "claim_share": null,
+     "stall_days_below_line": 8700,
+     "stall_days_open": 8700
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 820,
+   "tourists": 4500,
+   "surplus": -4897501.266159649,
+   "inspect": 0.0,
+   "main_tap_surplus": -4897501.266159663,
+   "buy": {
+    "genuine": {
+     "units": 1663,
+     "paid": 10804480.0,
+     "value": 11823760.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1101
+    },
+    "seconds": {
+     "units": 593,
+     "paid": 2209152.0,
+     "value": 4387760.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 397
+    },
+    "deceptive": {
+     "units": 4409,
+     "paid": 19653120.0,
+     "value": 11557730.733840322,
+     "short_units": 4026,
+     "claim_units": 4409,
+     "buys": 2938
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 821,
+   "tourists": 4500,
+   "surplus": -5058872.700572917,
+   "inspect": 0.0,
+   "main_tap_surplus": -5058872.700572906,
+   "buy": {
+    "genuine": {
+     "units": 1612,
+     "paid": 11552320.0,
+     "value": 12671360.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1071
+    },
+    "seconds": {
+     "units": 782,
+     "paid": 2692184.0,
+     "value": 5360160.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 507
+    },
+    "deceptive": {
+     "units": 4345,
+     "paid": 19738560.0,
+     "value": 10892671.299427077,
+     "short_units": 4023,
+     "claim_units": 4345,
+     "buys": 2865
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 822,
+   "tourists": 4500,
+   "surplus": -6445373.086212755,
+   "inspect": 0.0,
+   "main_tap_surplus": -6445373.086212743,
+   "buy": {
+    "genuine": {
+     "units": 1752,
+     "paid": 11764800.0,
+     "value": 12858560.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1166
+    },
+    "seconds": {
+     "units": 559,
+     "paid": 2140072.0,
+     "value": 4254640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 380
+    },
+    "deceptive": {
+     "units": 4321,
+     "paid": 19681440.0,
+     "value": 10027738.913787216,
+     "short_units": 4049,
+     "claim_units": 4321,
+     "buys": 2892
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 823,
+   "tourists": 4500,
+   "surplus": -7204782.14999187,
+   "inspect": 0.0,
+   "main_tap_surplus": -7204782.149991865,
+   "buy": {
+    "genuine": {
+     "units": 1708,
+     "paid": 11337600.0,
+     "value": 12440480.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1121
+    },
+    "seconds": {
+     "units": 687,
+     "paid": 2219448.0,
+     "value": 4410640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 450
+    },
+    "deceptive": {
+     "units": 4316,
+     "paid": 19096320.0,
+     "value": 8597465.850008123,
+     "short_units": 4049,
+     "claim_units": 4316,
+     "buys": 2869
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 824,
+   "tourists": 4500,
+   "surplus": -6389794.812516255,
+   "inspect": 0.0,
+   "main_tap_surplus": -6389794.81251626,
+   "buy": {
+    "genuine": {
+     "units": 1711,
+     "paid": 11541920.0,
+     "value": 12639120.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1128
+    },
+    "seconds": {
+     "units": 795,
+     "paid": 2851376.0,
+     "value": 5673200.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 534
+    },
+    "deceptive": {
+     "units": 4171,
+     "paid": 18691840.0,
+     "value": 8383021.187483738,
+     "short_units": 3969,
+     "claim_units": 4171,
+     "buys": 2772
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 825,
+   "tourists": 4500,
+   "surplus": -7683651.493544914,
+   "inspect": 0.0,
+   "main_tap_surplus": -7683651.493544908,
+   "buy": {
+    "genuine": {
+     "units": 1701,
+     "paid": 11199360.0,
+     "value": 12279280.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1131
+    },
+    "seconds": {
+     "units": 633,
+     "paid": 2102144.0,
+     "value": 4186000.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 424
+    },
+    "deceptive": {
+     "units": 4310,
+     "paid": 19852640.0,
+     "value": 9005212.506455084,
+     "short_units": 4018,
+     "claim_units": 4310,
+     "buys": 2873
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 826,
+   "tourists": 4500,
+   "surplus": -5772210.5017244825,
+   "inspect": 0.0,
+   "main_tap_surplus": -5772210.501724478,
+   "buy": {
+    "genuine": {
+     "units": 1634,
+     "paid": 10740960.0,
+     "value": 11785280.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1097
+    },
+    "seconds": {
+     "units": 704,
+     "paid": 2617560.0,
+     "value": 5208320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 474
+    },
+    "deceptive": {
+     "units": 4288,
+     "paid": 19749280.0,
+     "value": 10341989.498275537,
+     "short_units": 3949,
+     "claim_units": 4288,
+     "buys": 2865
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 827,
+   "tourists": 4500,
+   "surplus": -6078483.898742454,
+   "inspect": 0.0,
+   "main_tap_surplus": -6078483.898742453,
+   "buy": {
+    "genuine": {
+     "units": 1708,
+     "paid": 11481600.0,
+     "value": 12556960.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1120
+    },
+    "seconds": {
+     "units": 607,
+     "paid": 2164448.0,
+     "value": 4306640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 398
+    },
+    "deceptive": {
+     "units": 4379,
+     "paid": 19936320.0,
+     "value": 10640284.101257557,
+     "short_units": 4025,
+     "claim_units": 4379,
+     "buys": 2930
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 828,
+   "tourists": 4500,
+   "surplus": -7888364.87533478,
+   "inspect": 0.0,
+   "main_tap_surplus": -7888364.875334771,
+   "buy": {
+    "genuine": {
+     "units": 1756,
+     "paid": 11695360.0,
+     "value": 12789920.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1170
+    },
+    "seconds": {
+     "units": 673,
+     "paid": 2513104.0,
+     "value": 5003440.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 453
+    },
+    "deceptive": {
+     "units": 4200,
+     "paid": 19408640.0,
+     "value": 7935379.124665219,
+     "short_units": 3958,
+     "claim_units": 4200,
+     "buys": 2792
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 829,
+   "tourists": 4500,
+   "surplus": -5220562.12888739,
+   "inspect": 0.0,
+   "main_tap_surplus": -5220562.128887388,
+   "buy": {
+    "genuine": {
+     "units": 1726,
+     "paid": 10787040.0,
+     "value": 11822720.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1138
+    },
+    "seconds": {
+     "units": 639,
+     "paid": 2719376.0,
+     "value": 5394480.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 420
+    },
+    "deceptive": {
+     "units": 4264,
+     "paid": 18918400.0,
+     "value": 9987053.87111264,
+     "short_units": 3948,
+     "claim_units": 4264,
+     "buys": 2866
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 830,
+   "tourists": 4500,
+   "surplus": -4782645.008151478,
+   "inspect": 0.0,
+   "main_tap_surplus": -4782645.0081514735,
+   "buy": {
+    "genuine": {
+     "units": 1750,
+     "paid": 11731680.0,
+     "value": 12848160.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1169
+    },
+    "seconds": {
+     "units": 493,
+     "paid": 1986688.0,
+     "value": 3975920.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 337
+    },
+    "deceptive": {
+     "units": 4360,
+     "paid": 19205120.0,
+     "value": 11316762.991848549,
+     "short_units": 4007,
+     "claim_units": 4360,
+     "buys": 2925
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 831,
+   "tourists": 4500,
+   "surplus": -8809988.265786061,
+   "inspect": 0.0,
+   "main_tap_surplus": -8809988.265786069,
+   "buy": {
+    "genuine": {
+     "units": 1676,
+     "paid": 11042720.0,
+     "value": 12097280.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1102
+    },
+    "seconds": {
+     "units": 600,
+     "paid": 2034032.0,
+     "value": 4035200.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 411
+    },
+    "deceptive": {
+     "units": 4460,
+     "paid": 20446400.0,
+     "value": 8580683.734213943,
+     "short_units": 4226,
+     "claim_units": 4460,
+     "buys": 2937
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 832,
+   "tourists": 4500,
+   "surplus": -6648311.694475206,
+   "inspect": 0.0,
+   "main_tap_surplus": -6648311.694475202,
+   "buy": {
+    "genuine": {
+     "units": 1624,
+     "paid": 10394080.0,
+     "value": 11404640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1085
+    },
+    "seconds": {
+     "units": 641,
+     "paid": 2599784.0,
+     "value": 5171920.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 435
+    },
+    "deceptive": {
+     "units": 4375,
+     "paid": 19076160.0,
+     "value": 8845152.305524806,
+     "short_units": 4165,
+     "claim_units": 4375,
+     "buys": 2913
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 833,
+   "tourists": 4500,
+   "surplus": -6623735.154024394,
+   "inspect": 0.0,
+   "main_tap_surplus": -6623735.15402439,
+   "buy": {
+    "genuine": {
+     "units": 1730,
+     "paid": 11217600.0,
+     "value": 12292800.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1145
+    },
+    "seconds": {
+     "units": 569,
+     "paid": 2753784.0,
+     "value": 5473520.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 388
+    },
+    "deceptive": {
+     "units": 4344,
+     "paid": 19192320.0,
+     "value": 8773648.845975615,
+     "short_units": 4046,
+     "claim_units": 4344,
+     "buys": 2900
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 834,
+   "tourists": 4500,
+   "surplus": -6458837.850900848,
+   "inspect": 0.0,
+   "main_tap_surplus": -6458837.850900838,
+   "buy": {
+    "genuine": {
+     "units": 1746,
+     "paid": 11532480.0,
+     "value": 12592320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1151
+    },
+    "seconds": {
+     "units": 463,
+     "paid": 1750320.0,
+     "value": 3482960.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 307
+    },
+    "deceptive": {
+     "units": 4445,
+     "paid": 20326880.0,
+     "value": 11075562.149099182,
+     "short_units": 3984,
+     "claim_units": 4445,
+     "buys": 2979
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 835,
+   "tourists": 4500,
+   "surplus": -5767623.8953371225,
+   "inspect": 0.0,
+   "main_tap_surplus": -5767623.895337108,
+   "buy": {
+    "genuine": {
+     "units": 1643,
+     "paid": 10790880.0,
+     "value": 11786320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1101
+    },
+    "seconds": {
+     "units": 619,
+     "paid": 2264328.0,
+     "value": 4502160.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 403
+    },
+    "deceptive": {
+     "units": 4374,
+     "paid": 19783840.0,
+     "value": 10782944.104662875,
+     "short_units": 4075,
+     "claim_units": 4374,
+     "buys": 2907
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 836,
+   "tourists": 4500,
+   "surplus": -6526777.390264044,
+   "inspect": 0.0,
+   "main_tap_surplus": -6526777.390264052,
+   "buy": {
+    "genuine": {
+     "units": 1663,
+     "paid": 11052640.0,
+     "value": 12100400.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1108
+    },
+    "seconds": {
+     "units": 707,
+     "paid": 2101264.0,
+     "value": 4175600.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 468
+    },
+    "deceptive": {
+     "units": 4306,
+     "paid": 20500480.0,
+     "value": 10851606.609735927,
+     "short_units": 4014,
+     "claim_units": 4306,
+     "buys": 2857
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 837,
+   "tourists": 4500,
+   "surplus": -7049386.514457019,
+   "inspect": 0.0,
+   "main_tap_surplus": -7049386.514457022,
+   "buy": {
+    "genuine": {
+     "units": 1664,
+     "paid": 11690880.0,
+     "value": 12798240.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1113
+    },
+    "seconds": {
+     "units": 643,
+     "paid": 2361040.0,
+     "value": 4689360.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 425
+    },
+    "deceptive": {
+     "units": 4287,
+     "paid": 19012800.0,
+     "value": 8527733.48554298,
+     "short_units": 4074,
+     "claim_units": 4287,
+     "buys": 2895
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 838,
+   "tourists": 4500,
+   "surplus": -7777116.412062602,
+   "inspect": 0.0,
+   "main_tap_surplus": -7777116.412062611,
+   "buy": {
+    "genuine": {
+     "units": 1642,
+     "paid": 11017120.0,
+     "value": 12053600.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1095
+    },
+    "seconds": {
+     "units": 645,
+     "paid": 2145704.0,
+     "value": 4262960.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 434
+    },
+    "deceptive": {
+     "units": 4356,
+     "paid": 20049440.0,
+     "value": 9118587.58793738,
+     "short_units": 4106,
+     "claim_units": 4356,
+     "buys": 2902
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|off|ds0|h0",
+   "seed": 839,
+   "tourists": 4500,
+   "surplus": -7915959.147514937,
+   "inspect": 0.0,
+   "main_tap_surplus": -7915959.147514943,
+   "buy": {
+    "genuine": {
+     "units": 1785,
+     "paid": 11957760.0,
+     "value": 13109200.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1196
+    },
+    "seconds": {
+     "units": 588,
+     "paid": 2055152.0,
+     "value": 4085120.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 405
+    },
+    "deceptive": {
+     "units": 4188,
+     "paid": 19621120.0,
+     "value": 8523752.852485059,
+     "short_units": 3960,
+     "claim_units": 4188,
+     "buys": 2829
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     450
+    ],
+    "counterfeit": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 820,
+   "tourists": 4500,
+   "surplus": 7821078.075007726,
+   "inspect": 0.0,
+   "main_tap_surplus": 7821078.0750077,
+   "buy": {
+    "genuine": {
+     "units": 1663,
+     "paid": 9096066.0,
+     "value": 11823760.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1101
+    },
+    "seconds": {
+     "units": 247,
+     "paid": 886688.0,
+     "value": 1779440.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 162
+    },
+    "deceptive": {
+     "units": 86,
+     "paid": 454400.0,
+     "value": 219352.15016055145,
+     "short_units": 80,
+     "claim_units": 86,
+     "buys": 60
+    },
+    "counterfeit": {
+     "units": 4669,
+     "paid": 9453624.0,
+     "value": 13889303.924847124,
+     "short_units": 4005,
+     "claim_units": 4669,
+     "buys": 3113
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 821,
+   "tourists": 4500,
+   "surplus": 7469698.097975218,
+   "inspect": 0.0,
+   "main_tap_surplus": 7469698.09797521,
+   "buy": {
+    "genuine": {
+     "units": 1612,
+     "paid": 9480607.0,
+     "value": 12671360.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1071
+    },
+    "seconds": {
+     "units": 323,
+     "paid": 1086800.0,
+     "value": 2195440.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 203
+    },
+    "deceptive": {
+     "units": 104,
+     "paid": 628800.0,
+     "value": 247026.45934846104,
+     "short_units": 102,
+     "claim_units": 104,
+     "buys": 69
+    },
+    "counterfeit": {
+     "units": 4700,
+     "paid": 9652149.0,
+     "value": 13204227.638626726,
+     "short_units": 4059,
+     "claim_units": 4700,
+     "buys": 3100
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 822,
+   "tourists": 4500,
+   "surplus": 6319896.432488976,
+   "inspect": 0.0,
+   "main_tap_surplus": 6319896.432488976,
+   "buy": {
+    "genuine": {
+     "units": 1752,
+     "paid": 9660942.0,
+     "value": 12858560.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1166
+    },
+    "seconds": {
+     "units": 215,
+     "paid": 814792.0,
+     "value": 1640080.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 144
+    },
+    "deceptive": {
+     "units": 101,
+     "paid": 573600.0,
+     "value": 212838.86568341553,
+     "short_units": 98,
+     "claim_units": 101,
+     "buys": 69
+    },
+    "counterfeit": {
+     "units": 4564,
+     "paid": 9542202.0,
+     "value": 12199953.56680554,
+     "short_units": 4057,
+     "claim_units": 4564,
+     "buys": 3059
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 823,
+   "tourists": 4500,
+   "surplus": 4848276.411066943,
+   "inspect": 0.0,
+   "main_tap_surplus": 4848276.411066945,
+   "buy": {
+    "genuine": {
+     "units": 1708,
+     "paid": 9578121.0,
+     "value": 12440480.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1121
+    },
+    "seconds": {
+     "units": 280,
+     "paid": 953304.0,
+     "value": 1907360.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 186
+    },
+    "deceptive": {
+     "units": 84,
+     "paid": 313600.0,
+     "value": 132059.8081791573,
+     "short_units": 78,
+     "claim_units": 84,
+     "buys": 57
+    },
+    "counterfeit": {
+     "units": 4639,
+     "paid": 9279125.0,
+     "value": 10492526.60288779,
+     "short_units": 4058,
+     "claim_units": 4639,
+     "buys": 3076
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 824,
+   "tourists": 4500,
+   "surplus": 4963555.0721958345,
+   "inspect": 0.0,
+   "main_tap_surplus": 4963555.072195839,
+   "buy": {
+    "genuine": {
+     "units": 1711,
+     "paid": 10100374.0,
+     "value": 12639120.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1128
+    },
+    "seconds": {
+     "units": 350,
+     "paid": 1278728.0,
+     "value": 2572960.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 234
+    },
+    "deceptive": {
+     "units": 77,
+     "paid": 394400.0,
+     "value": 115228.00360162328,
+     "short_units": 77,
+     "claim_units": 77,
+     "buys": 51
+    },
+    "counterfeit": {
+     "units": 4539,
+     "paid": 9113910.0,
+     "value": 10523659.068594202,
+     "short_units": 4084,
+     "claim_units": 4539,
+     "buys": 3021
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 825,
+   "tourists": 4500,
+   "surplus": 4843331.898099159,
+   "inspect": 0.0,
+   "main_tap_surplus": 4843331.898099167,
+   "buy": {
+    "genuine": {
+     "units": 1701,
+     "paid": 9064231.0,
+     "value": 12279280.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1131
+    },
+    "seconds": {
+     "units": 253,
+     "paid": 854832.0,
+     "value": 1727440.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 167
+    },
+    "deceptive": {
+     "units": 75,
+     "paid": 460000.0,
+     "value": 145109.29453158946,
+     "short_units": 71,
+     "claim_units": 75,
+     "buys": 54
+    },
+    "counterfeit": {
+     "units": 4615,
+     "paid": 9627447.0,
+     "value": 10698012.603567593,
+     "short_units": 4073,
+     "claim_units": 4615,
+     "buys": 3076
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 826,
+   "tourists": 4500,
+   "surplus": 6430269.158477829,
+   "inspect": 0.0,
+   "main_tap_surplus": 6430269.158477843,
+   "buy": {
+    "genuine": {
+     "units": 1634,
+     "paid": 9059337.0,
+     "value": 11785280.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1097
+    },
+    "seconds": {
+     "units": 283,
+     "paid": 1035144.0,
+     "value": 2091440.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 190
+    },
+    "deceptive": {
+     "units": 73,
+     "paid": 468000.0,
+     "value": 201253.02118990984,
+     "short_units": 65,
+     "claim_units": 73,
+     "buys": 51
+    },
+    "counterfeit": {
+     "units": 4636,
+     "paid": 9589875.0,
+     "value": 12504652.137287954,
+     "short_units": 4006,
+     "claim_units": 4636,
+     "buys": 3098
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 827,
+   "tourists": 4500,
+   "surplus": 6709969.4649861595,
+   "inspect": 0.0,
+   "main_tap_surplus": 6709969.464986161,
+   "buy": {
+    "genuine": {
+     "units": 1708,
+     "paid": 9272514.0,
+     "value": 12556960.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1120
+    },
+    "seconds": {
+     "units": 265,
+     "paid": 947320.0,
+     "value": 1908400.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 167
+    },
+    "deceptive": {
+     "units": 92,
+     "paid": 561600.0,
+     "value": 256282.49974885109,
+     "short_units": 79,
+     "claim_units": 92,
+     "buys": 61
+    },
+    "counterfeit": {
+     "units": 4629,
+     "paid": 9608818.0,
+     "value": 12378578.965237329,
+     "short_units": 4037,
+     "claim_units": 4629,
+     "buys": 3100
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 828,
+   "tourists": 4500,
+   "surplus": 4417510.795287332,
+   "inspect": 0.0,
+   "main_tap_surplus": 4417510.795287333,
+   "buy": {
+    "genuine": {
+     "units": 1756,
+     "paid": 9495790.0,
+     "value": 12789920.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1170
+    },
+    "seconds": {
+     "units": 283,
+     "paid": 988152.0,
+     "value": 1993680.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 190
+    },
+    "deceptive": {
+     "units": 81,
+     "paid": 432800.0,
+     "value": 140994.89604849502,
+     "short_units": 77,
+     "claim_units": 81,
+     "buys": 54
+    },
+    "counterfeit": {
+     "units": 4509,
+     "paid": 9613261.0,
+     "value": 10022918.899238832,
+     "short_units": 3995,
+     "claim_units": 4509,
+     "buys": 3001
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 829,
+   "tourists": 4500,
+   "surplus": 6867010.659838976,
+   "inspect": 0.0,
+   "main_tap_surplus": 6867010.659838975,
+   "buy": {
+    "genuine": {
+     "units": 1726,
+     "paid": 8984460.0,
+     "value": 11822720.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1138
+    },
+    "seconds": {
+     "units": 253,
+     "paid": 1011824.0,
+     "value": 2029040.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 168
+    },
+    "deceptive": {
+     "units": 90,
+     "paid": 422400.0,
+     "value": 162162.14370812598,
+     "short_units": 85,
+     "claim_units": 90,
+     "buys": 62
+    },
+    "counterfeit": {
+     "units": 4560,
+     "paid": 9352743.0,
+     "value": 12624515.516130846,
+     "short_units": 3948,
+     "claim_units": 4560,
+     "buys": 3056
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 830,
+   "tourists": 4500,
+   "surplus": 7675703.747781438,
+   "inspect": 0.0,
+   "main_tap_surplus": 7675703.747781448,
+   "buy": {
+    "genuine": {
+     "units": 1750,
+     "paid": 9925682.0,
+     "value": 12848160.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1169
+    },
+    "seconds": {
+     "units": 219,
+     "paid": 813208.0,
+     "value": 1646320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 152
+    },
+    "deceptive": {
+     "units": 98,
+     "paid": 492800.0,
+     "value": 249459.67083515043,
+     "short_units": 89,
+     "claim_units": 98,
+     "buys": 64
+    },
+    "counterfeit": {
+     "units": 4536,
+     "paid": 9223678.0,
+     "value": 13387132.076946296,
+     "short_units": 3956,
+     "claim_units": 4536,
+     "buys": 3046
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 831,
+   "tourists": 4500,
+   "surplus": 3846779.556992015,
+   "inspect": 0.0,
+   "main_tap_surplus": 3846779.5569920144,
+   "buy": {
+    "genuine": {
+     "units": 1676,
+     "paid": 9282513.0,
+     "value": 12097280.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1102
+    },
+    "seconds": {
+     "units": 247,
+     "paid": 895136.0,
+     "value": 1791920.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 167
+    },
+    "deceptive": {
+     "units": 106,
+     "paid": 600000.0,
+     "value": 206449.9358434592,
+     "short_units": 105,
+     "claim_units": 106,
+     "buys": 71
+    },
+    "counterfeit": {
+     "units": 4707,
+     "paid": 9647105.0,
+     "value": 10175883.621148583,
+     "short_units": 4244,
+     "claim_units": 4707,
+     "buys": 3110
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 832,
+   "tourists": 4500,
+   "surplus": 5269543.8221593285,
+   "inspect": 0.0,
+   "main_tap_surplus": 5269543.822159343,
+   "buy": {
+    "genuine": {
+     "units": 1624,
+     "paid": 8861949.0,
+     "value": 11404640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1085
+    },
+    "seconds": {
+     "units": 234,
+     "paid": 946352.0,
+     "value": 1892800.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 166
+    },
+    "deceptive": {
+     "units": 76,
+     "paid": 356800.0,
+     "value": 129599.66445172133,
+     "short_units": 74,
+     "claim_units": 76,
+     "buys": 53
+    },
+    "counterfeit": {
+     "units": 4706,
+     "paid": 9354909.0,
+     "value": 11362514.157707656,
+     "short_units": 4276,
+     "claim_units": 4706,
+     "buys": 3129
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 833,
+   "tourists": 4500,
+   "surplus": 4747911.22375469,
+   "inspect": 0.0,
+   "main_tap_surplus": 4747911.223754689,
+   "buy": {
+    "genuine": {
+     "units": 1730,
+     "paid": 9295481.0,
+     "value": 12292800.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1145
+    },
+    "seconds": {
+     "units": 199,
+     "paid": 892056.0,
+     "value": 1796080.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 136
+    },
+    "deceptive": {
+     "units": 108,
+     "paid": 697600.0,
+     "value": 236875.56992372402,
+     "short_units": 104,
+     "claim_units": 108,
+     "buys": 70
+    },
+    "counterfeit": {
+     "units": 4606,
+     "paid": 9470379.0,
+     "value": 10777671.653831001,
+     "short_units": 4095,
+     "claim_units": 4606,
+     "buys": 3082
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 834,
+   "tourists": 4500,
+   "surplus": 6168055.169249978,
+   "inspect": 0.0,
+   "main_tap_surplus": 6168055.169249981,
+   "buy": {
+    "genuine": {
+     "units": 1746,
+     "paid": 9966392.0,
+     "value": 12592320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1151
+    },
+    "seconds": {
+     "units": 182,
+     "paid": 676192.0,
+     "value": 1364480.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 118
+    },
+    "deceptive": {
+     "units": 113,
+     "paid": 645600.0,
+     "value": 264891.55464813026,
+     "short_units": 104,
+     "claim_units": 113,
+     "buys": 75
+    },
+    "counterfeit": {
+     "units": 4613,
+     "paid": 9489562.0,
+     "value": 12724109.614601858,
+     "short_units": 3958,
+     "claim_units": 4613,
+     "buys": 3093
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 835,
+   "tourists": 4500,
+   "surplus": 7036572.897949474,
+   "inspect": 0.0,
+   "main_tap_surplus": 7036572.897949483,
+   "buy": {
+    "genuine": {
+     "units": 1643,
+     "paid": 8716620.0,
+     "value": 11786320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1101
+    },
+    "seconds": {
+     "units": 250,
+     "paid": 871816.0,
+     "value": 1761760.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 164
+    },
+    "deceptive": {
+     "units": 103,
+     "paid": 570400.0,
+     "value": 203283.67233748536,
+     "short_units": 99,
+     "claim_units": 103,
+     "buys": 67
+    },
+    "counterfeit": {
+     "units": 4640,
+     "paid": 9623196.0,
+     "value": 13067241.225611992,
+     "short_units": 4087,
+     "claim_units": 4640,
+     "buys": 3079
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 836,
+   "tourists": 4500,
+   "surplus": 6457896.295324729,
+   "inspect": 0.0,
+   "main_tap_surplus": 6457896.295324726,
+   "buy": {
+    "genuine": {
+     "units": 1663,
+     "paid": 9035945.0,
+     "value": 12100400.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1108
+    },
+    "seconds": {
+     "units": 276,
+     "paid": 823592.0,
+     "value": 1657760.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 181
+    },
+    "deceptive": {
+     "units": 110,
+     "paid": 755200.0,
+     "value": 390151.2212904228,
+     "short_units": 95,
+     "claim_units": 110,
+     "buys": 73
+    },
+    "counterfeit": {
+     "units": 4627,
+     "paid": 9735163.0,
+     "value": 12659485.074034303,
+     "short_units": 4033,
+     "claim_units": 4627,
+     "buys": 3071
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 837,
+   "tourists": 4500,
+   "surplus": 5286152.250527635,
+   "inspect": 0.0,
+   "main_tap_surplus": 5286152.250527622,
+   "buy": {
+    "genuine": {
+     "units": 1664,
+     "paid": 9593764.0,
+     "value": 12798240.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1113
+    },
+    "seconds": {
+     "units": 297,
+     "paid": 1036816.0,
+     "value": 2081040.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 193
+    },
+    "deceptive": {
+     "units": 86,
+     "paid": 462400.0,
+     "value": 150392.0921981189,
+     "short_units": 82,
+     "claim_units": 86,
+     "buys": 57
+    },
+    "counterfeit": {
+     "units": 4547,
+     "paid": 9293006.0,
+     "value": 10642466.158329498,
+     "short_units": 4094,
+     "claim_units": 4547,
+     "buys": 3070
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 838,
+   "tourists": 4500,
+   "surplus": 4788167.197314543,
+   "inspect": 0.0,
+   "main_tap_surplus": 4788167.19731454,
+   "buy": {
+    "genuine": {
+     "units": 1642,
+     "paid": 8823308.0,
+     "value": 12053600.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1095
+    },
+    "seconds": {
+     "units": 252,
+     "paid": 894080.0,
+     "value": 1805440.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 170
+    },
+    "deceptive": {
+     "units": 93,
+     "paid": 490400.0,
+     "value": 161448.33109966584,
+     "short_units": 89,
+     "claim_units": 93,
+     "buys": 62
+    },
+    "counterfeit": {
+     "units": 4656,
+     "paid": 9713332.0,
+     "value": 10688798.866214866,
+     "short_units": 4197,
+     "claim_units": 4656,
+     "buys": 3104
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h0",
+   "seed": 839,
+   "tourists": 4500,
+   "surplus": 4154120.417057126,
+   "inspect": 0.0,
+   "main_tap_surplus": 4154120.417057127,
+   "buy": {
+    "genuine": {
+     "units": 1785,
+     "paid": 10065369.0,
+     "value": 13109200.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 1196
+    },
+    "seconds": {
+     "units": 245,
+     "paid": 921272.0,
+     "value": 1843920.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 170
+    },
+    "deceptive": {
+     "units": 85,
+     "paid": 389600.0,
+     "value": 118953.29926595869,
+     "short_units": 82,
+     "claim_units": 85,
+     "buys": 59
+    },
+    "counterfeit": {
+     "units": 4446,
+     "paid": 9410685.0,
+     "value": 9868973.11779117,
+     "short_units": 4034,
+     "claim_units": 4446,
+     "buys": 3005
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 820,
+   "tourists": 4500,
+   "surplus": 4733560.150160551,
+   "inspect": 0.0,
+   "main_tap_surplus": 4733560.150160551,
+   "buy": {
+    "genuine": {
+     "units": 4835,
+     "paid": 32053120.0,
+     "value": 34843120.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3210
+    },
+    "seconds": {
+     "units": 593,
+     "paid": 2209152.0,
+     "value": 4387760.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 397
+    },
+    "deceptive": {
+     "units": 86,
+     "paid": 454400.0,
+     "value": 219352.15016055145,
+     "short_units": 80,
+     "claim_units": 86,
+     "buys": 60
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 821,
+   "tourists": 4500,
+   "surplus": 5177642.459348461,
+   "inspect": 0.0,
+   "main_tap_surplus": 5177642.459348461,
+   "buy": {
+    "genuine": {
+     "units": 4713,
+     "paid": 32808640.0,
+     "value": 35700080.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3117
+    },
+    "seconds": {
+     "units": 782,
+     "paid": 2692184.0,
+     "value": 5360160.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 507
+    },
+    "deceptive": {
+     "units": 104,
+     "paid": 628800.0,
+     "value": 247026.45934846104,
+     "short_units": 102,
+     "claim_units": 104,
+     "buys": 69
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 822,
+   "tourists": 4500,
+   "surplus": 4639966.865683416,
+   "inspect": 0.0,
+   "main_tap_surplus": 4639966.865683416,
+   "buy": {
+    "genuine": {
+     "units": 4911,
+     "paid": 33273600.0,
+     "value": 36159760.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3282
+    },
+    "seconds": {
+     "units": 559,
+     "paid": 2140072.0,
+     "value": 4254640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 380
+    },
+    "deceptive": {
+     "units": 101,
+     "paid": 573600.0,
+     "value": 212838.86568341553,
+     "short_units": 98,
+     "claim_units": 101,
+     "buys": 69
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 823,
+   "tourists": 4500,
+   "surplus": 4858451.808179157,
+   "inspect": 0.0,
+   "main_tap_surplus": 4858451.808179157,
+   "buy": {
+    "genuine": {
+     "units": 4860,
+     "paid": 32288640.0,
+     "value": 35137440.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3215
+    },
+    "seconds": {
+     "units": 687,
+     "paid": 2219448.0,
+     "value": 4410640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 450
+    },
+    "deceptive": {
+     "units": 84,
+     "paid": 313600.0,
+     "value": 132059.8081791573,
+     "short_units": 78,
+     "claim_units": 84,
+     "buys": 57
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 824,
+   "tourists": 4500,
+   "surplus": 5350892.003601624,
+   "inspect": 0.0,
+   "main_tap_surplus": 5350892.003601624,
+   "buy": {
+    "genuine": {
+     "units": 4727,
+     "paid": 32074400.0,
+     "value": 34882640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3139
+    },
+    "seconds": {
+     "units": 795,
+     "paid": 2851376.0,
+     "value": 5673200.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 534
+    },
+    "deceptive": {
+     "units": 77,
+     "paid": 394400.0,
+     "value": 115228.00360162328,
+     "short_units": 77,
+     "claim_units": 77,
+     "buys": 51
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 825,
+   "tourists": 4500,
+   "surplus": 4653285.294531589,
+   "inspect": 0.0,
+   "main_tap_surplus": 4653285.294531589,
+   "buy": {
+    "genuine": {
+     "units": 4874,
+     "paid": 32835520.0,
+     "value": 35719840.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3242
+    },
+    "seconds": {
+     "units": 633,
+     "paid": 2102144.0,
+     "value": 4186000.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 424
+    },
+    "deceptive": {
+     "units": 75,
+     "paid": 460000.0,
+     "value": 145109.29453158946,
+     "short_units": 71,
+     "claim_units": 75,
+     "buys": 54
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 826,
+   "tourists": 4500,
+   "surplus": 5130653.021189909,
+   "inspect": 0.0,
+   "main_tap_surplus": 5130653.021189909,
+   "buy": {
+    "genuine": {
+     "units": 4701,
+     "paid": 31888800.0,
+     "value": 34695440.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3145
+    },
+    "seconds": {
+     "units": 704,
+     "paid": 2617560.0,
+     "value": 5208320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 474
+    },
+    "deceptive": {
+     "units": 73,
+     "paid": 468000.0,
+     "value": 201253.02118990984,
+     "short_units": 65,
+     "claim_units": 73,
+     "buys": 51
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 827,
+   "tourists": 4500,
+   "surplus": 4701594.499748851,
+   "inspect": 0.0,
+   "main_tap_surplus": 4701594.499748851,
+   "buy": {
+    "genuine": {
+     "units": 4845,
+     "paid": 32953920.0,
+     "value": 35818640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3223
+    },
+    "seconds": {
+     "units": 607,
+     "paid": 2164448.0,
+     "value": 4306640.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 398
+    },
+    "deceptive": {
+     "units": 92,
+     "paid": 561600.0,
+     "value": 256282.49974885109,
+     "short_units": 79,
+     "claim_units": 92,
+     "buys": 61
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 828,
+   "tourists": 4500,
+   "surplus": 5017250.896048496,
+   "inspect": 0.0,
+   "main_tap_surplus": 5017250.896048496,
+   "buy": {
+    "genuine": {
+     "units": 4844,
+     "paid": 32385280.0,
+     "value": 35204000.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3203
+    },
+    "seconds": {
+     "units": 673,
+     "paid": 2513104.0,
+     "value": 5003440.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 453
+    },
+    "deceptive": {
+     "units": 81,
+     "paid": 432800.0,
+     "value": 140994.89604849502,
+     "short_units": 77,
+     "claim_units": 81,
+     "buys": 54
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 829,
+   "tourists": 4500,
+   "surplus": 5187746.143708126,
+   "inspect": 0.0,
+   "main_tap_surplus": 5187746.143708126,
+   "buy": {
+    "genuine": {
+     "units": 4807,
+     "paid": 31633440.0,
+     "value": 34406320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3217
+    },
+    "seconds": {
+     "units": 639,
+     "paid": 2719376.0,
+     "value": 5394480.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 420
+    },
+    "deceptive": {
+     "units": 90,
+     "paid": 422400.0,
+     "value": 162162.14370812598,
+     "short_units": 85,
+     "claim_units": 90,
+     "buys": 62
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 830,
+   "tourists": 4500,
+   "surplus": 4607491.67083515,
+   "inspect": 0.0,
+   "main_tap_surplus": 4607491.67083515,
+   "buy": {
+    "genuine": {
+     "units": 4934,
+     "paid": 32579520.0,
+     "value": 35441120.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3305
+    },
+    "seconds": {
+     "units": 493,
+     "paid": 1986688.0,
+     "value": 3975920.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 337
+    },
+    "deceptive": {
+     "units": 98,
+     "paid": 492800.0,
+     "value": 249459.67083515043,
+     "short_units": 89,
+     "claim_units": 98,
+     "buys": 64
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 831,
+   "tourists": 4500,
+   "surplus": 4447857.935843459,
+   "inspect": 0.0,
+   "main_tap_surplus": 4447857.935843459,
+   "buy": {
+    "genuine": {
+     "units": 4833,
+     "paid": 32452160.0,
+     "value": 35292400.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3165
+    },
+    "seconds": {
+     "units": 600,
+     "paid": 2034032.0,
+     "value": 4035200.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 411
+    },
+    "deceptive": {
+     "units": 106,
+     "paid": 600000.0,
+     "value": 206449.9358434592,
+     "short_units": 105,
+     "claim_units": 106,
+     "buys": 71
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 832,
+   "tourists": 4500,
+   "surplus": 5039815.664451721,
+   "inspect": 0.0,
+   "main_tap_surplus": 5039815.664451721,
+   "buy": {
+    "genuine": {
+     "units": 4744,
+     "paid": 30605920.0,
+     "value": 33300800.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3167
+    },
+    "seconds": {
+     "units": 641,
+     "paid": 2599784.0,
+     "value": 5171920.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 435
+    },
+    "deceptive": {
+     "units": 76,
+     "paid": 356800.0,
+     "value": 129599.66445172133,
+     "short_units": 74,
+     "claim_units": 76,
+     "buys": 53
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 833,
+   "tourists": 4500,
+   "surplus": 5020451.569923724,
+   "inspect": 0.0,
+   "main_tap_surplus": 5020451.569923724,
+   "buy": {
+    "genuine": {
+     "units": 4832,
+     "paid": 31452480.0,
+     "value": 34213920.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3228
+    },
+    "seconds": {
+     "units": 569,
+     "paid": 2753784.0,
+     "value": 5473520.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 388
+    },
+    "deceptive": {
+     "units": 108,
+     "paid": 697600.0,
+     "value": 236875.56992372402,
+     "short_units": 104,
+     "claim_units": 108,
+     "buys": 70
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 834,
+   "tourists": 4500,
+   "surplus": 4233371.55464813,
+   "inspect": 0.0,
+   "main_tap_surplus": 4233371.55464813,
+   "buy": {
+    "genuine": {
+     "units": 4966,
+     "paid": 33391680.0,
+     "value": 36273120.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3309
+    },
+    "seconds": {
+     "units": 463,
+     "paid": 1750320.0,
+     "value": 3482960.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 307
+    },
+    "deceptive": {
+     "units": 113,
+     "paid": 645600.0,
+     "value": 264891.55464813026,
+     "short_units": 104,
+     "claim_units": 113,
+     "buys": 75
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 835,
+   "tourists": 4500,
+   "surplus": 4591275.6723374855,
+   "inspect": 0.0,
+   "main_tap_surplus": 4591275.6723374855,
+   "buy": {
+    "genuine": {
+     "units": 4745,
+     "paid": 31492320.0,
+     "value": 34212880.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3150
+    },
+    "seconds": {
+     "units": 619,
+     "paid": 2264328.0,
+     "value": 4502160.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 403
+    },
+    "deceptive": {
+     "units": 103,
+     "paid": 570400.0,
+     "value": 203283.67233748536,
+     "short_units": 99,
+     "claim_units": 103,
+     "buys": 67
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 836,
+   "tourists": 4500,
+   "surplus": 4568087.221290423,
+   "inspect": 0.0,
+   "main_tap_surplus": 4568087.221290423,
+   "buy": {
+    "genuine": {
+     "units": 4737,
+     "paid": 32691520.0,
+     "value": 35550320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3145
+    },
+    "seconds": {
+     "units": 707,
+     "paid": 2101264.0,
+     "value": 4175600.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 468
+    },
+    "deceptive": {
+     "units": 110,
+     "paid": 755200.0,
+     "value": 390151.2212904228,
+     "short_units": 95,
+     "claim_units": 110,
+     "buys": 73
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 837,
+   "tourists": 4500,
+   "surplus": 4785912.092198119,
+   "inspect": 0.0,
+   "main_tap_surplus": 4785912.092198119,
+   "buy": {
+    "genuine": {
+     "units": 4676,
+     "paid": 31637760.0,
+     "value": 34407360.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3143
+    },
+    "seconds": {
+     "units": 643,
+     "paid": 2361040.0,
+     "value": 4689360.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 425
+    },
+    "deceptive": {
+     "units": 86,
+     "paid": 462400.0,
+     "value": 150392.0921981189,
+     "short_units": 82,
+     "claim_units": 86,
+     "buys": 57
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 838,
+   "tourists": 4500,
+   "surplus": 4618224.331099666,
+   "inspect": 0.0,
+   "main_tap_surplus": 4618224.331099666,
+   "buy": {
+    "genuine": {
+     "units": 4792,
+     "paid": 32538400.0,
+     "value": 35368320.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3199
+    },
+    "seconds": {
+     "units": 645,
+     "paid": 2145704.0,
+     "value": 4262960.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 434
+    },
+    "deceptive": {
+     "units": 93,
+     "paid": 490400.0,
+     "value": 161448.33109966584,
+     "short_units": 89,
+     "claim_units": 93,
+     "buys": 62
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  },
+  {
+   "cell": "A3|phi0.4|ds0|h1",
+   "seed": 839,
+   "tourists": 4500,
+   "surplus": 4637081.299265958,
+   "inspect": 0.0,
+   "main_tap_surplus": 4637081.299265958,
+   "buy": {
+    "genuine": {
+     "units": 4782,
+     "paid": 32673600.0,
+     "value": 35551360.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 3227
+    },
+    "seconds": {
+     "units": 588,
+     "paid": 2055152.0,
+     "value": 4085120.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 405
+    },
+    "deceptive": {
+     "units": 85,
+     "paid": 389600.0,
+     "value": 118953.29926595869,
+     "short_units": 82,
+     "claim_units": 85,
+     "buys": 59
+    },
+    "counterfeit": {
+     "units": 0,
+     "paid": 0.0,
+     "value": 0.0,
+     "short_units": 0,
+     "claim_units": 0,
+     "buys": 0
+    }
+   },
+   "below": {
+    "genuine": [
+     0,
+     540
+    ],
+    "seconds": [
+     0,
+     450
+    ],
+    "deceptive": [
+     0,
+     15
+    ],
+    "counterfeit": [
+     435,
+     435
+    ]
+   }
+  }
+ ]
+}

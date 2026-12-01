@@ -1,0 +1,22 @@
+10/60
+20/60
+30/60
+40/60
+50/60
+60/60
+identity {'checked': 60, 'equal': 60}
+A3|off|ds0|h0 surplus/tourist -14.56
+  genuine      surplus    +2.38  units 0.255  below line 0/10800
+  seconds      surplus    +5.08  units 0.095  below line 0/9000
+  deceptive    surplus   -22.02  units 0.650  below line 0/9000
+  counterfeit  surplus    +0.00  units 0.000  below line 0/0
+A3|phi0.4|ds0|h0 surplus/tourist +12.90
+  genuine      surplus    +6.60  units 0.255  below line 0/10800
+  seconds      surplus    +2.10  units 0.039  below line 0/9000
+  deceptive    surplus    -0.69  units 0.014  below line 0/300
+  counterfeit  surplus    +4.90  units 0.693  below line 8700/8700
+A3|phi0.4|ds0|h1 surplus/tourist +10.67
+  genuine      surplus    +6.27  units 0.869  below line 0/10800
+  seconds      surplus    +5.08  units 0.114  below line 0/9000
+  deceptive    surplus    -0.69  units 0.017  below line 0/300
+  counterfeit  surplus    +0.00  units 0.000  below line 8700/8700
