@@ -10,6 +10,7 @@ otherwise, and every limit there defaults to 0):
   --freeze                               after the check: draw the 6 held out (default_rng([2026, 12, 2])), assign
                                          rendering, write prompts/battery_v1/manifest.json with every file's sha256
   --dry-run-cost                         calls, tokens and dollars per model for the quiz, pilot and main run
+  --store-gate                           D7.3: run tests/test_store_at_receipt.py now; exit 0 only if it passes
   --phase quiz|pilot|main [--allow-spend] run a phase (5a live; 5b and 5c through batch APIs, deviation D1)
 
 Design (plan 5a-5c with D1):
@@ -26,6 +27,14 @@ Privacy. Bank state ids name hidden market factors, so nothing sent to a provide
 the first 24 hex digits of the sha256 of the draw key. Draw records with private states stay in
 runs/llm_battery_v1/private/ (gitignored); only public-split records may be committed.
 
+Store at receipt (plan deviation D7.3, 2026-12-01). Every provider reply is written whole (the raw response, trace,
+usage, latency) to the ResponseStore (runs/llm_battery_v1/private/responses.jsonl, gitignored) the moment it arrives:
+before it is parsed, checked, cached or entered in the ledger, flushed and fsynced. Records are keyed by the request
+key of the response cache, so a reply served from the cache after a restart carries its stored trace. run_live and
+run_batch require a store, and refuse a spending tracker unless the store gate passed: tests/test_store_at_receipt.py,
+run by store_gate() (or --store-gate) at the current commit. The Stage 5 phase runner calls require_store_gate()
+before it creates a tracker with allow_spend.
+
 Invalid replies: a draw is re-asked with the parse error up to MAX_RETRIES times (a further turn in the same
 conversation); one that still fails to parse is recorded invalid and scores V = 0 (Stage 1). Never replaced by a rule.
 """
@@ -40,6 +49,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import time
 
@@ -278,18 +288,89 @@ def dry_run_cost(models: list[dict], prices: dict, phases: dict) -> dict:
 
 # ------------------------------------------------------------------ execution
 
-class LiveAgent:
-    """What engine/budget.SpendTracker.call needs: provider, model_id, sampling_dict(), _call()."""
+RESPONSES = f"{PRIVATE}/responses.jsonl"
+GATE_TEST = "tests/test_store_at_receipt.py"
 
-    def __init__(self, spec: dict, adapter: LP.Adapter):
-        self.spec, self.ad = spec, adapter
+
+class ResponseStore:
+    """D7.3: every provider reply, whole, written the moment it arrives (append, flush, fsync), before it is parsed,
+    checked, cached or entered in the ledger. One JSON line per reply: {"request_key", "draw_key", "stored_at",
+    "response"} with response = response_record(...). get(request_key) returns the latest stored response for that
+    request (a cache hit after a restart takes its trace from here)."""
+
+    def __init__(self, path: str = RESPONSES):
+        self.path = path
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        self._index = None
+
+    def put(self, request_key: str, draw_key: str, response: dict) -> None:
+        line = json.dumps({"request_key": request_key, "draw_key": draw_key,
+                           "stored_at": _dt.datetime.now().isoformat(timespec="seconds"), "response": response})
+        with open(self.path, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        if self._index is not None:
+            self._index[request_key] = response
+
+    def get(self, request_key: str) -> dict | None:
+        if self._index is None:
+            self._index = {}
+            if os.path.exists(self.path):
+                for line in open(self.path, encoding="utf-8"):
+                    if line.strip():
+                        r = json.loads(line)
+                        self._index[r["request_key"]] = r["response"]
+        return self._index.get(request_key)
+
+
+def store_gate(run=subprocess.run) -> dict:
+    """D7.3: the store-at-receipt test, run now at the current commit. A paid call needs {"pass": True}."""
+    commit = run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    p = run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", GATE_TEST], capture_output=True,
+            text=True)
+    tail = (p.stdout or "").strip().splitlines()[-1:] or [""]
+    return {"pass": p.returncode == 0, "test": GATE_TEST, "commit": commit, "result": tail[0],
+            "ran": _dt.datetime.now().isoformat(timespec="seconds")}
+
+
+def require_store_gate() -> dict:
+    g = store_gate()
+    if not g["pass"]:
+        raise SystemExit(f"D7.3 gate failed ({g['test']}: {g['result']}): no paid call")
+    return g
+
+
+def _gate_ok(tracker, gate) -> None:
+    if getattr(tracker, "allow_spend", False) and not (gate or {}).get("pass"):
+        raise BUDGET.BudgetExceeded("D7.3: a spending run needs the store gate to pass first (require_store_gate)")
+
+
+class LiveAgent:
+    """What engine/budget.SpendTracker.call needs: provider, model_id, sampling_dict(), _call(). With a store, every
+    reply is stored in _call, as soon as the adapter returns, before the tracker caches or records it (D7.3); the
+    runner sets ctx = {"draw": draw key, "extra": key_extra} before each call."""
+
+    def __init__(self, spec: dict, adapter: LP.Adapter, store: ResponseStore | None = None):
+        self.spec, self.ad, self.store = spec, adapter, store
         self.provider, self.model_id = spec["provider"], spec["model_id"]
+        self.ctx = {}
 
     def sampling_dict(self) -> dict:
         return self.ad.sampling_record(self.spec)
 
+    def request_key(self, system, messages) -> str:
+        return BUDGET.request_key(self.provider, self.model_id, self.sampling_dict(), system, messages,
+                                  self.ctx.get("extra"))
+
     def _call(self, system, messages):
-        return self.ad.send(self.spec, system, messages)
+        out = self.ad.send(self.spec, system, messages)
+        full = getattr(self.ad, "last", None)
+        if self.store is not None:
+            self.store.put(self.request_key(system, messages), self.ctx.get("draw"),
+                           response_record(self.spec, full if full is not None else _full(out),
+                                           latency_s=(full or {}).get("latency_s"), mode="live"))
+        return out
 
 
 def _full(r) -> dict:
@@ -316,7 +397,7 @@ TRACE_KINDS = ("full", "summary", "none")
 
 def trace_coverage(records: list[dict], model_of=lambda r: r.get("model")) -> dict:
     """D6: the reading note opens with this table. Per model, over each draw's final attempt: how many replies carry
-    each trace_kind, how many have no stored response (a cache hit, whose trace is not in this run's records), the
+    each trace_kind, how many have no stored response (a cache hit with no record in the ResponseStore either), the
     share with non-empty trace text, and how many report reasoning tokens (with their mean)."""
     out = {}
     for r in records:
@@ -355,21 +436,27 @@ def _retry_turn(msgs: list[dict], raw: str, error: str) -> list[dict]:
                    {"role": "user", "content": RETRY_TEXT.format(error=error)}]
 
 
-def run_live(draws: list[dict], spec: dict, adapter, tracker, render, check, log=print) -> list[dict]:
-    """Live calls (the quiz). check(raw, draw, rendered) -> error or None."""
-    ag = LiveAgent(spec, adapter)
+def run_live(draws: list[dict], spec: dict, adapter, tracker, render, check, log=print, *, store: ResponseStore,
+             gate: dict | None = None) -> list[dict]:
+    """Live calls (the quiz). check(raw, draw, rendered) -> error or None. Each reply is stored on receipt (D7.3)."""
+    _gate_ok(tracker, gate)
+    ag = LiveAgent(spec, adapter, store)
     out = []
     for d in draws:
         r = render(d)
         msgs, rec = list(r["messages"]), {"key": d["key"], "attempts": []}
         for a in range(MAX_RETRIES + 1):
             adapter.last = None
-            raw = tracker.call(ag, r["system"], msgs, "", key_extra={"repeat": d["repeat"], "kind": d["kind"]})
+            extra = {"repeat": d["repeat"], "kind": d["kind"]}
+            ag.ctx = {"draw": d["key"], "extra": extra}
+            raw = tracker.call(ag, r["system"], msgs, "", key_extra=extra)
             err = check(raw, d, r)
             full = getattr(adapter, "last", None)
+            stored = store.get(ag.request_key(r["system"], msgs)) if full is None else None
             rec["attempts"].append({"raw": raw, "error": err,
-                                    "response": None if full is None else response_record(
-                                        spec, full, latency_s=full.get("latency_s"), mode="live"),
+                                    "response": (response_record(spec, full, latency_s=full.get("latency_s"),
+                                                                 mode="live") if full is not None
+                                                 else None if stored is None else {**stored, "from_store": True}),
                                     "cache_hit": full is None})
             if err is None:
                 break
@@ -380,10 +467,13 @@ def run_live(draws: list[dict], spec: dict, adapter, tracker, render, check, log
 
 
 def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, state_path: str,
-              poll_secs: float = 60.0, max_per_batch: int = 5000, log=print, sleep=time.sleep) -> list[dict]:
+              poll_secs: float = 60.0, max_per_batch: int = 5000, log=print, sleep=time.sleep, *,
+              store: ResponseStore, gate: dict | None = None) -> list[dict]:
     """Batch calls (pilot, main). Each round sends every draw without a valid reply yet (cache hits are free);
     up to 1 + MAX_RETRIES rounds. Submitted batch ids are appended to state_path before polling, so a restart
-    collects them instead of paying again."""
+    collects them instead of paying again. A batch's replies are all stored (D7.3) as soon as its results are read,
+    before any is cached, recorded or checked; a cache hit takes its stored response."""
+    _gate_ok(tracker, gate)
     sampling = adapter.sampling_record(spec)
     R = {d["key"]: render(d) for d in draws}
     conv = {d["key"]: list(R[d["key"]]["messages"]) for d in draws}
@@ -408,6 +498,9 @@ def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, st
                 todo.append(d)
             else:
                 recs[d["key"]]["_raw"] = raw
+                st = store.get(k)
+                if st is not None:
+                    recs[d["key"]]["_resp"] = {**st, "from_store": True}
         for i in range(0, len(todo), max_per_batch):
             chunk = todo[i:i + max_per_batch]
             cid = {custom_id(d["key"] + f"|r{rnd}"): d for d in chunk}
@@ -436,15 +529,22 @@ def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, st
                 sleep(poll_secs)
             res = adapter.batch_results(bid)
             wall = time.time() - tb
-            for x, d in cid.items():
+            got = {}
+            for x, d in cid.items():          # D7.3: store every reply first
                 r = res.get(x)
                 if isinstance(r, (tuple, dict)):
                     full = _full(r)
+                    got[x] = (full, response_record(spec, full, mode="batch", batch_id=bid, batch_wall_s=wall,
+                                                    round=rnd))
+                    store.put(keys[d["key"]], d["key"], got[x][1])
+            for x, d in cid.items():
+                r = res.get(x)
+                if x in got:
+                    full, resp = got[x]
                     usage = {k: full["usage"][k] for k in ("input_tokens", "output_tokens")}
                     tracker.record(spec["provider"], spec["model_id"], keys[d["key"]], full["text"], usage, batch=True)
                     recs[d["key"]]["_raw"] = full["text"]
-                    recs[d["key"]]["_resp"] = response_record(spec, full, mode="batch", batch_id=bid,
-                                                              batch_wall_s=wall, round=rnd)
+                    recs[d["key"]]["_resp"] = resp
                 else:
                     recs[d["key"]]["_raw"] = None
                     recs[d["key"]]["provider_error"] = str(r)
@@ -453,7 +553,8 @@ def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, st
             raw = recs[d["key"]].pop("_raw", None)
             resp = recs[d["key"]].pop("_resp", None)
             err = check(raw, d, R[d["key"]]) if raw is not None else "no reply from the provider"
-            recs[d["key"]]["attempts"].append({"raw": raw, "error": err, "response": resp, "cache_hit": resp is None})
+            recs[d["key"]]["attempts"].append({"raw": raw, "error": err, "response": resp,
+                                               "cache_hit": resp is None or bool(resp.get("from_store"))})
             if err is not None and raw is not None:
                 conv[d["key"]] = _retry_turn(conv[d["key"]], raw, err)
                 nxt.append(d)
@@ -583,6 +684,7 @@ def main():
     ap.add_argument("--freeze", action="store_true")
     ap.add_argument("--dry-run-cost", action="store_true")
     ap.add_argument("--print-prompts", action="store_true", help="C4: the 12-prompt check file (D5.3)")
+    ap.add_argument("--store-gate", action="store_true", help="D7.3: run the store-at-receipt test now")
     ap.add_argument("--P", type=int, default=None)
     ap.add_argument("--R", type=int, default=1)
     a = ap.parse_args()
@@ -594,6 +696,10 @@ def main():
     elif a.freeze:
         man = freeze()
         print(json.dumps({k: man[k] for k in ("held_out", "dev", "excluded", "set_sha256")}, indent=1))
+    elif a.store_gate:
+        g = store_gate()
+        print(json.dumps(g, indent=1))
+        sys.exit(0 if g["pass"] else 1)
     elif a.print_prompts:
         man, paras = manifest(), {p["id"]: p for p in load_paraphrases()}
         items = prompt_check(agent_states(), paras, man)

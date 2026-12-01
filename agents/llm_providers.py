@@ -10,16 +10,20 @@ Model spec (prompts/battery_v1/models.json, filled in by Randall; the harness re
      "temperature": 1.0 | null,      # null: the provider's default (recorded), for models that refuse a temperature
      "reasoning": {...} | null,      # one fixed setting per model, provider-specific (below), recorded
      "max_tokens": int}              # max output tokens, fixed per model
-  reasoning: anthropic {"budget_tokens": N} (extended thinking; the API requires temperature 1 with it);
-             openai {"effort": "minimal" | "low" | "medium" | "high"};
-             gemini {"thinking_budget": N}.
+  reasoning: anthropic {"effort": "low" | "medium" | "high" | "xhigh" | "max"} (D7, 2026-12-01: adaptive thinking with
+                       display "summarized" and output_config.effort; the Claude 4.7+ and 5 families accept only this,
+                       and reject any temperature) or {"budget_tokens": N} (older models: Haiku 4.5, Opus 4.5);
+             openai {"effort": "none" | "minimal" | "low" | "medium" | "high" | "xhigh"} (Responses API, D7; reasoning
+                       summaries requested with summary "auto");
+             gemini {"thinking_level": "minimal" | "low" | "medium" | "high" | "xhigh"} (Gemini 3 and 4, D7) or
+                    {"thinking_budget": N} (Gemini 2.5).
 
 Reasoning traces (plan deviation D5.2): parse_full() returns {"text", "usage", "trace", "raw"}: usage adds
 "reasoning_tokens" where the provider reports them (None where it does not); trace = {"kind": "full" | "summary" |
 "none", "text"}; raw = the provider's whole response object. Anthropic returns thinking text when thinking is on;
 whether it is the full chain or a summary depends on the model, so the model spec's "thinking_returned" ("full" or
-"summary") labels it; check_spec refuses an Anthropic spec with thinking on and no such label (D6). OpenAI's chat completions return no reasoning text ("none"; reasoning tokens
-from usage.completion_tokens_details). Gemini returns thought summaries when includeThoughts is on ("summary";
+"summary") labels it; check_spec refuses an Anthropic spec with thinking on and no such label (D6). OpenAI's Responses API returns reasoning summaries when asked ("summary"; reasoning
+tokens from usage.output_tokens_details; D7.2, was Chat Completions with no reasoning text). Gemini returns thought summaries when includeThoughts is on ("summary";
 thoughtsTokenCount). send() keeps the last full reply, with its latency in seconds, in adapter.last.
 
 API keys come only from the environment (ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY) and are sent only in
@@ -56,12 +60,30 @@ def check_spec(spec: dict) -> None:
         raise ValueError(f"model {spec['name']}: a pinned model id is required, got {mid!r}")
     if int(spec["max_tokens"]) <= 0:
         raise ValueError("max_tokens must be positive")
-    # 2026-11-30 (Randall, D6): an Anthropic model with thinking on must say what its thinking text is, so trace_kind
-    # is a recorded fact about the model, not the adapter's default.
-    if spec["provider"] == "anthropic" and (spec.get("reasoning") or {}).get("budget_tokens") \
-            and spec.get("thinking_returned") not in ("full", "summary"):
-        raise ValueError(f"model {spec['name']}: thinking is on, so thinking_returned must be \"full\" or \"summary\" "
-                         f"(got {spec.get('thinking_returned')!r})")
+    r = spec.get("reasoning") or {}
+    if spec["provider"] == "anthropic":
+        # 2026-11-30 (Randall, D6): an Anthropic model with thinking on must say what its thinking text is, so
+        # trace_kind is a recorded fact about the model, not the adapter's default.
+        if r.get("budget_tokens") and spec.get("thinking_returned") not in ("full", "summary"):
+            raise ValueError(f"model {spec['name']}: thinking is on, so thinking_returned must be \"full\" or "
+                             f"\"summary\" (got {spec.get('thinking_returned')!r})")
+        # 2026-12-01 (D7): with adaptive thinking the adapter asks for display "summarized"; the docs say no setting
+        # returns the raw chain, so the label is "summary" by construction and "full" would be false. These models
+        # also reject any temperature.
+        if r.get("effort"):
+            if spec.get("thinking_returned") not in (None, "summary"):
+                raise ValueError(f"model {spec['name']}: adaptive thinking returns a summary; thinking_returned "
+                                 f"{spec.get('thinking_returned')!r} is not possible")
+            if spec.get("temperature") is not None:
+                raise ValueError(f"model {spec['name']}: models with adaptive thinking reject a temperature; set "
+                                 f"temperature null")
+        if r.get("effort") and r.get("budget_tokens"):
+            raise ValueError(f"model {spec['name']}: give effort or budget_tokens, not both")
+    if spec["provider"] == "openai" and r.get("effort") and spec.get("temperature") is not None:
+        raise ValueError(f"model {spec['name']}: OpenAI reasoning models reject or ignore a temperature in the "
+                         f"Responses API; set temperature null")
+    if spec["provider"] == "gemini" and r.get("thinking_level") and r.get("thinking_budget") is not None:
+        raise ValueError(f"model {spec['name']}: give thinking_level or thinking_budget, not both")
 
 
 class UrllibTransport:
@@ -143,7 +165,10 @@ class Anthropic(Adapter):
         if spec.get("temperature") is not None:
             b["temperature"] = float(spec["temperature"])
         r = spec.get("reasoning") or {}
-        if r.get("budget_tokens"):
+        if r.get("effort"):
+            b["thinking"] = {"type": "adaptive", "display": "summarized"}
+            b["output_config"] = {"effort": r["effort"]}
+        elif r.get("budget_tokens"):
             b["thinking"] = {"type": "enabled", "budget_tokens": int(r["budget_tokens"])}
         return b
 
@@ -152,7 +177,7 @@ class Anthropic(Adapter):
         text = "".join(c.get("text", "") for c in obj.get("content", []) if c.get("type") == "text")
         think = "".join(c.get("thinking", "") for c in obj.get("content", []) if c.get("type") == "thinking")
         u = obj.get("usage", {})
-        kind = ((spec or {}).get("thinking_returned") or "summary") if think else "none"
+        kind = ((spec or {}).get("thinking_returned") or "summary") if think else "none"     # adaptive: "summary"
         return {"text": text, "usage": {"input_tokens": int(u.get("input_tokens", 0)),
                                         "output_tokens": int(u.get("output_tokens", 0)), "reasoning_tokens": None},
                 "trace": {"kind": kind, "text": think or None}, "raw": obj}
@@ -200,33 +225,49 @@ class Anthropic(Adapter):
 # ------------------------------------------------------------------ OpenAI
 
 class OpenAI(Adapter):
+    """Responses API (plan deviation D7.2, 2026-12-01; was Chat Completions). Docs read 2026-12-01
+    (developers.openai.com/api/docs: reasoning, batch, migrate-to-responses, text, API reference):
+      - request: the system prompt as the first input message with role "developer" (cacheable; top-level
+        `instructions` is billed uncached on GPT-6.2+), reasoning {"effort", "summary": "auto"} (summaries are
+        opt-in), max_output_tokens (includes reasoning tokens), store false; temperature only when the spec sets one;
+      - reply: output[] items; text = the "output_text" parts of "message" items (output_text is SDK-only), trace =
+        the "summary_text" parts of "reasoning" items (trace_kind "summary"; the raw chain is never returned);
+        usage.input_tokens, output_tokens, output_tokens_details.reasoning_tokens; status "incomplete" with
+        incomplete_details.reason "max_output_tokens" leaves the text empty (an invalid reply);
+      - batch: endpoint and line url "/v1/responses"; each output line's response.body is a Response.
+    Not stated in the docs, so checked by the first smoke batch: which models return summaries (organisation
+    verification "may" be needed) and whether summaries come back in batch output."""
     provider = "openai"
     BASE = "https://api.openai.com/v1"
+    PATH = "/v1/responses"
 
     def _h(self, ctype="application/json"):
         return {"authorization": f"Bearer {_key(self.provider, self.env)}", "content-type": ctype}
 
     def body(self, spec, system, messages) -> dict:
-        b = {"model": spec["model_id"], "max_completion_tokens": int(spec["max_tokens"]),
-             "messages": [{"role": "system", "content": system}] +
-                         [{"role": m["role"], "content": m["content"]} for m in messages]}
+        b = {"model": spec["model_id"], "max_output_tokens": int(spec["max_tokens"]), "store": False,
+             "input": [{"role": "developer", "content": system}] +
+                      [{"role": m["role"], "content": m["content"]} for m in messages]}
         if spec.get("temperature") is not None:
             b["temperature"] = float(spec["temperature"])
         r = spec.get("reasoning") or {}
         if r.get("effort"):
-            b["reasoning_effort"] = r["effort"]
+            b["reasoning"] = {"effort": r["effort"], "summary": "auto"}
         return b
 
     @staticmethod
     def parse_full(obj: dict, spec: dict | None = None) -> dict:
-        ch = obj.get("choices") or [{}]
-        text = (ch[0].get("message") or {}).get("content") or ""
-        u = obj.get("usage", {})
-        rt = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
-        return {"text": text, "usage": {"input_tokens": int(u.get("prompt_tokens", 0)),
-                                        "output_tokens": int(u.get("completion_tokens", 0)),
+        out = obj.get("output") or []
+        text = "".join(c.get("text", "") for it in out if it.get("type") == "message"
+                       for c in (it.get("content") or []) if c.get("type") == "output_text")
+        summ = "\n\n".join(c.get("text", "") for it in out if it.get("type") == "reasoning"
+                            for c in (it.get("summary") or []) if c.get("type") == "summary_text" and c.get("text"))
+        u = obj.get("usage") or {}
+        rt = (u.get("output_tokens_details") or {}).get("reasoning_tokens")
+        return {"text": text, "usage": {"input_tokens": int(u.get("input_tokens", 0)),
+                                        "output_tokens": int(u.get("output_tokens", 0)),
                                         "reasoning_tokens": None if rt is None else int(rt)},
-                "trace": {"kind": "none", "text": None}, "raw": obj}
+                "trace": {"kind": "summary" if summ else "none", "text": summ or None}, "raw": obj}
 
     @classmethod
     def parse(cls, obj: dict) -> tuple[str, dict]:
@@ -235,13 +276,13 @@ class OpenAI(Adapter):
 
     def send(self, spec, system, messages):
         t0 = time.time()
-        st, raw = self.t("POST", f"{self.BASE}/chat/completions", self._h(),
+        st, raw = self.t("POST", f"{self.BASE}/responses", self._h(),
                          json.dumps(self.body(spec, system, messages)).encode())
-        self.last = {**self.parse_full(_json(st, raw, "openai chat"), spec), "latency_s": time.time() - t0}
+        self.last = {**self.parse_full(_json(st, raw, "openai responses"), spec), "latency_s": time.time() - t0}
         return self.last["text"], self.last["usage"]
 
     def batch_submit(self, spec, items):
-        lines = "\n".join(json.dumps({"custom_id": cid, "method": "POST", "url": "/v1/chat/completions",
+        lines = "\n".join(json.dumps({"custom_id": cid, "method": "POST", "url": self.PATH,
                                       "body": self.body(spec, s, m)}) for cid, s, m in items).encode()
         bnd = uuid.uuid4().hex
         form = (f"--{bnd}\r\nContent-Disposition: form-data; name=\"purpose\"\r\n\r\nbatch\r\n"
@@ -250,7 +291,7 @@ class OpenAI(Adapter):
         st, raw = self.t("POST", f"{self.BASE}/files", self._h(f"multipart/form-data; boundary={bnd}"), form)
         fid = _json(st, raw, "openai file upload")["id"]
         st, raw = self.t("POST", f"{self.BASE}/batches", self._h(),
-                         json.dumps({"input_file_id": fid, "endpoint": "/v1/chat/completions",
+                         json.dumps({"input_file_id": fid, "endpoint": self.PATH,
                                      "completion_window": "24h"}).encode())
         return _json(st, raw, "openai batch submit")["id"]
 
@@ -292,7 +333,9 @@ class Gemini(Adapter):
         if spec.get("temperature") is not None:
             gc["temperature"] = float(spec["temperature"])
         r = spec.get("reasoning") or {}
-        if r.get("thinking_budget") is not None:
+        if r.get("thinking_level"):                                                     # Gemini 3 and 4 (D7)
+            gc["thinkingConfig"] = {"thinkingLevel": r["thinking_level"], "includeThoughts": True}
+        elif r.get("thinking_budget") is not None:
             gc["thinkingConfig"] = {"thinkingBudget": int(r["thinking_budget"]),
                                     "includeThoughts": int(r["thinking_budget"]) != 0}     # D5.2: thought summaries
         return {"systemInstruction": {"parts": [{"text": system}]},

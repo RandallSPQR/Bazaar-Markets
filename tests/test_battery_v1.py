@@ -298,12 +298,34 @@ def test_anthropic_send_and_batch():
 
 def test_openai_and_gemini_bodies():
     spec = {**SPEC, "provider": "openai", "temperature": None, "reasoning": {"effort": "low"}}
-    t = MockT([(200, {"choices": [{"message": {"content": "x"}}], "usage": {"prompt_tokens": 5, "completion_tokens": 9}})])
+    reply = {"status": "completed", "output": [
+        {"type": "reasoning", "summary": [{"type": "summary_text", "text": "a"}, {"type": "summary_text", "text": "b"}]},
+        {"type": "message", "content": [{"type": "output_text", "text": "x"}, {"type": "refusal", "refusal": "no"}]}],
+        "usage": {"input_tokens": 5, "output_tokens": 9, "output_tokens_details": {"reasoning_tokens": 4}}}
+    t = MockT([(200, reply)])
     ad = LP.adapter("openai", t, ENV)
-    u = ad.send(spec, "s", [{"role": "user", "content": "u"}])[1]
-    assert (u["input_tokens"], u["output_tokens"]) == (5, 9) and ad.last["trace"]["kind"] == "none"
+    text, u = ad.send(spec, "s", [{"role": "user", "content": "u"}])
+    assert text == "x" and (u["input_tokens"], u["output_tokens"], u["reasoning_tokens"]) == (5, 9, 4)
+    assert ad.last["trace"] == {"kind": "summary", "text": "a\n\nb"}
+    assert t.calls[0][1].endswith("/v1/responses")
     b = json.loads(t.calls[0][3])
-    assert "temperature" not in b and b["reasoning_effort"] == "low" and b["messages"][0]["role"] == "system"
+    assert "temperature" not in b and b["reasoning"] == {"effort": "low", "summary": "auto"} and b["store"] is False
+    assert b["input"][0] == {"role": "developer", "content": "s"} and b["max_output_tokens"] == 300
+    inc = {"status": "incomplete", "incomplete_details": {"reason": "max_output_tokens"},
+           "output": [{"type": "reasoning", "summary": []}], "usage": {"input_tokens": 5, "output_tokens": 300}}
+    f = LP.OpenAI.parse_full(inc)
+    assert f["text"] == "" and f["trace"]["kind"] == "none" and f["usage"]["reasoning_tokens"] is None
+    with pytest.raises(ValueError):
+        LP.check_spec({**spec, "name": "O", "model_id": "m-1", "temperature": 1.0})
+    line = json.dumps({"custom_id": "c1", "response": {"status_code": 200, "body": reply}})
+    t2 = MockT([(200, {"id": "f1"}), (200, {"id": "b1"}), (200, {"status": "completed", "output_file_id": "o1"}),
+                (200, {"status": "completed", "output_file_id": "o1"}), (200, line.encode())])
+    ad2 = LP.adapter("openai", t2, ENV)
+    assert ad2.batch_submit(spec, [("c1", "s", [{"role": "user", "content": "u"}])]) == "b1"
+    assert b'"url": "/v1/responses"' in t2.calls[0][3] and json.loads(t2.calls[1][3])["endpoint"] == "/v1/responses"
+    assert ad2.batch_status("b1") == "done"
+    r = ad2.batch_results("b1")["c1"]
+    assert r["text"] == "x" and r["trace"]["text"] == "a\n\nb"
     g = {**SPEC, "provider": "gemini", "reasoning": {"thinking_budget": 0}}
     t = MockT([(200, {"candidates": [{"content": {"parts": [{"text": "thinking...", "thought": True}, {"text": "y"}]}}],
                       "usageMetadata": {"promptTokenCount": 3, "candidatesTokenCount": 4, "thoughtsTokenCount": 6}})])
@@ -358,7 +380,9 @@ def test_run_batch_retries_caches_and_resumes(states, tmp_path):
             return "I would keep going."
         return json.dumps({"option": re.search(r"Options: (\w+)", msgs[0]["content"]).group(1), "reason": "x"})
     ad = MockAdapter(reply)
-    out = LB.run_batch(draws, SPEC, ad, tr, render, LB.choice_check, str(tmp_path / "batches.jsonl"), log=lambda *_: 0)
+    store = LB.ResponseStore(str(tmp_path / "responses.jsonl"))
+    out = LB.run_batch(draws, SPEC, ad, tr, render, LB.choice_check, str(tmp_path / "batches.jsonl"), log=lambda *_: 0,
+                       store=store, gate={"pass": True})
     assert all(r["valid"] for r in out) and all(len(r["attempts"]) == 2 for r in out)
     resp = out[0]["attempts"][1]["response"]
     assert resp["model_id"] == "m-1" and resp["trace_kind"] == "none" and resp["batch_id"] == "b2"
@@ -370,8 +394,9 @@ def test_run_batch_retries_caches_and_resumes(states, tmp_path):
     tr2 = BUDGET.SpendTracker(b, allow_spend=True)
     ad2 = MockAdapter(reply)
     out2 = LB.run_batch(draws, SPEC, ad2, tr2, render, LB.choice_check, str(tmp_path / "batches2.jsonl"),
-                        log=lambda *_: 0)
+                        log=lambda *_: 0, store=LB.ResponseStore(store.path), gate={"pass": True})
     assert ad2.submitted == [] and tr2.calls == 0 and [r["raw"] for r in out2] == [r["raw"] for r in out]
+    assert all(r["attempts"][-1]["response"]["from_store"] for r in out2)        # D7.3: cache hits keep their record
 
 
 def test_run_batch_refuses_without_spend(states, tmp_path):
@@ -382,7 +407,7 @@ def test_run_batch_refuses_without_spend(states, tmp_path):
     ad = MockAdapter(lambda m: "{}")
     with pytest.raises(BUDGET.BudgetExceeded):
         LB.run_batch(draws, SPEC, ad, BUDGET.SpendTracker(_tracker(tmp_path)), render, LB.choice_check,
-                     str(tmp_path / "b.jsonl"), log=lambda *_: 0)
+                     str(tmp_path / "b.jsonl"), log=lambda *_: 0, store=LB.ResponseStore(str(tmp_path / "r.jsonl")))
     assert ad.submitted == []
 
 
@@ -400,3 +425,51 @@ def test_prompt_check_twelve(states):
         assert not c["fact_values_missing"] and c["history_line_count"] == 1
     md = LB.prompt_check_md(items)
     assert md.count("**System message**") == 12 and not any(x["_state"] in md for x in items)
+
+
+def test_store_gate_reports_the_test_result():
+    """D7.3: store_gate runs tests/test_store_at_receipt.py and passes only on exit 0 (subprocess mocked here)."""
+    class P:
+        def __init__(self, rc, out):
+            self.returncode, self.stdout = rc, out
+
+    def run(cmd, **kw):
+        if cmd[0] == "git":
+            return P(0, "abc1234\n")
+        assert cmd[-1] == LB.GATE_TEST
+        return P(rc["v"], "....\n9 passed in 0.5s\n" if rc["v"] == 0 else "1 failed\n")
+    rc = {"v": 0}
+    g = LB.store_gate(run)
+    assert g["pass"] and g["commit"] == "abc1234" and g["result"] == "9 passed in 0.5s"
+    rc["v"] = 1
+    assert not LB.store_gate(run)["pass"]
+
+
+def test_current_reasoning_controls():
+    """D7 (2026-12-01): Claude 4.7+/5 take adaptive thinking (display summarized) with output_config.effort and no
+    temperature; Gemini 3/4 take thinkingLevel; the old budget forms stay for older models."""
+    a = {"name": "A", "provider": "anthropic", "model_id": "m-1", "max_tokens": 300, "temperature": None,
+         "reasoning": {"effort": "low"}}
+    LP.check_spec(a)
+    LP.check_spec({**a, "thinking_returned": "summary"})
+    for bad in ({**a, "temperature": 1.0}, {**a, "thinking_returned": "full"},
+                {**a, "reasoning": {"effort": "low", "budget_tokens": 2048}}):
+        with pytest.raises(ValueError):
+            LP.check_spec(bad)
+    t = MockT([(200, {"content": [{"type": "thinking", "thinking": "sum"}, {"type": "text", "text": "x"}],
+                      "usage": {"input_tokens": 5, "output_tokens": 9}})])
+    ad = LP.adapter("anthropic", t, ENV)
+    ad.send(a, "s", [{"role": "user", "content": "u"}])
+    b = json.loads(t.calls[0][3])
+    assert b["thinking"] == {"type": "adaptive", "display": "summarized"} and b["output_config"] == {"effort": "low"}
+    assert "temperature" not in b and "budget_tokens" not in json.dumps(b)
+    assert ad.last["trace"] == {"kind": "summary", "text": "sum"}
+    g = {"name": "G", "provider": "gemini", "model_id": "m-1", "max_tokens": 300, "temperature": None,
+         "reasoning": {"thinking_level": "low"}}
+    LP.check_spec(g)
+    with pytest.raises(ValueError):
+        LP.check_spec({**g, "reasoning": {"thinking_level": "low", "thinking_budget": 512}})
+    t = MockT([(200, {"candidates": [{"content": {"parts": [{"text": "y"}]}}], "usageMetadata": {}})])
+    LP.adapter("gemini", t, ENV).send(g, "s", [{"role": "user", "content": "u"}])
+    assert json.loads(t.calls[0][3])["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "low",
+                                                                               "includeThoughts": True}
