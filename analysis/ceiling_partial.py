@@ -38,7 +38,10 @@ def records() -> tuple[list[dict], dict]:
     states = S.v2_states()
     p40, priv = S.select(states, "pilot40"), S.select(states, "private")
     sel = p40 + priv
-    need = {S.jkey(j) for j in S.jobs_for(sel)}
+    # The replay ran set by set (D2), so its jobs group each set's stalls separately; a market-seed-day with stalls
+    # in both sets has one job per set. (Fixed 2026-12-01 before any result: grouping the 190 together gave keys
+    # the replay never ran, and the first run stopped at "20 of 700 jobs missing".)
+    need = {S.jkey(j) for j in S.jobs_for(p40)} | {S.jkey(j) for j in S.jobs_for(priv)}
     got = {}
     with open(S.CACHE, encoding="utf-8") as f:
         for line in f:
