@@ -29,8 +29,8 @@ The numbers come from the harness's design (the counts in `tests/test_battery_v1
 
 | Phase | Calls | Mode |
 |---|---|---|
-| Quiz (5a) | 324 = 18 paraphrases × 2 frames × 3 states × 3 tries | live |
-| Pilot (5b) | 2,400 = 40 states × 12 paraphrases × 2 frames × 2 observation sets, plus a quarter repeated | batch |
+| Quiz (5a) | 486 = 18 paraphrases × 3 conditions (C1–C3, D8) × 3 states × 3 tries | live |
+| Pilot (5b) | about 2,400 = 40 states × 12 paraphrases × 4 cells (C1, C2, C3 full; C2 reduced; D8), plus a quarter repeated | batch |
 | Main (5c, D1) | 4,500 = 150 private states × (12 × 2 observation sets + 6 held-out) | batch |
 
 **Assumptions in the estimates:**
@@ -40,6 +40,17 @@ The numbers come from the harness's design (the counts in `tests/test_battery_v1
 - Retries add 10%.
 
 `--dry-run-cost` after the freeze replaces these with the harness's own counts.
+
+**D8 sizing (2026-12-01).** `runs/llm_battery_v1/dry_run_cost_d8_sizing.json` uses the harness's design and token estimates, with 18 copies of the test fixture standing in for the paraphrases. Expected totals per model, all phases, at 500–2,000 reasoning tokens a call:
+
+| Model | Expected total |
+|---|---|
+| Sonnet 5.5 | $38–103 |
+| GPT-6.1 Sol | $38–102 |
+| Gemini 3.8 Flash | $14–39 |
+| Muse Spark 1.3 (live) | $34–86 |
+
+The tables below were computed before D8, with a 324-call quiz. The extra 162 quiz calls add a few dollars per model.
 
 ## Candidates
 
