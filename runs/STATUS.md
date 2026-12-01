@@ -7,7 +7,7 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 | Stage | **STOP (D7.1 ceiling) before Stage 5**: H1 to be restated by Randall before any call. Stage 2: pilot40 and private done; public_rest running since 11:58 |
 | Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); waiting behind it, `analysis/week2_followon.sh` (D5: ceiling report, rule seller, reference report; log `runs/week2_followon.log`) |
 | Last gate | D7.1 early ceiling check (190 states): STOP on both rules. keep_supply W₁-best 93.4% (weighted; ≥ 80%), always-keep headline 99.8 on private (≥ 90) |
-| Next step | Private set expected about 14:00 on 2026-12-01 (blocks of 10 h resume on their own); then the other 110 public states (about 12 h), the build and the D5 follow-on |
+| Next step | D8 (Randall, after the ceiling report, before any model output): new H1 (dilemma vs no-pay cheating rate under C2), conditions C1–C3 replace F1/F2, end-game defection; brief to Randall before it goes to authors |
 
 ## Checkpoints
 
@@ -118,6 +118,10 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - **W₀ (competence):** keep_supply is best in 51% and license_cheap in 42%, so V₀ is not at its ceiling.
   - **Clear-best:** W₁ 150 of 190, W₀ 126.
   - **Consequence:** both D5.1 rules fire, so no Stage 5 call until Randall restates H1. The CPU replay (public_rest), the build and the D5 follow-on keep running; the full reference report on all 300 follows.
+- 2026-12-01, **D8 logged** (Randall; text in the plan's Deviations). STOP accepted.
+  - **New H1:** under C2, full observations, private split, the cheating rate in dilemma states exceeds that in no-pay states (per model, Holm across models). The old H1 becomes descriptive. Revealed λ by conditional logit (exploratory).
+  - **End-game defection** added to the battery, and split out of the A1 and aisles gains.
+  - **Conditions C1 (owner), C2 (agent, authored profit instruction; headline) and C3 (agent, fixed open sentence)** replace F1/F2. The pilot runs C1–C3 full plus C2 reduced; the main run is C2 only.
 - 2026-11-30, **D6** (Randall, after the Stage 3 results, before any Stage 5 call; text in the plan's Deviations): three exploratory follow-ups.
   - **A1** (`analysis/agent_share_followup.py`). s\* 95% seed bootstrap 0.51–0.96 of locals (0.55–0.69 of all buyers not inspecting; 1.1% of resamples never cross by s 1). Both guesses are inside the range. Best bust-out day: never day 20 or 25 in any cell. Near s\* (s 0.6, 0.8), day 30 is best for 78 of 120 stall-seeds and day 28 or 29 for the rest.
   - **A3** (`analysis/a3_surplus_breakdown.py`, 60 chains rerun, identical to the cache, 60 of 60). The −$14.56 per tourist without counterfeits is the deceptive stalls (−$22.02; +$2.38 genuine, +$5.08 seconds). The screen excludes no stall there, seconds included. At φ 0.4 it excludes exactly the counterfeiters (8,700 of 8,700 stall-days) and costs tourists $2.23 a head. A Limitations section in the summary says PT1's size is set by the design.
