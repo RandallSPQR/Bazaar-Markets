@@ -91,3 +91,28 @@ Each cell has 360 genuine, 300 seconds and 300 deceptive stall-seeds. Each entry
 - The post hoc contrasts use the plan's secondary units but were not preregistered as contrasts. They change no verdict.
 - Calibration came from 3 pilot seeds. Realised designer gross in the cash-20 ds 0 cell runs 16% above the calibrated baseline ($533.76 against $458.72 a day).
 - Intervals are unadjusted 95% t over seeds.
+
+
+## Follow-up: end-game and mid-market cash-in gains (D8.5, exploratory, post hoc)
+
+Each sampled stall's gain (the gain ratio of the aisles plan's D5) is labelled by its best bust-out day:
+- **end-game:** day 30, the market's last day;
+- **mid-market:** day 20 to 29.
+
+The estimand is split additively, seed by seed. `analysis/endgame_split.py`, `runs/endgame_split.json`; the end-game and mid-market parts add up to the published estimand in every seed (387 of 387, runs A and B together). Intervals are 95% t over seeds.
+
+| Cell | End-game part (× never-chain profit) | Mid-market part (× never-chain profit) | Total | Seeds | Stalls end-game / mid-market |
+|---|---|---|---|---|---|
+| B|cash20|a0|ds0 | -0.063 [-0.118, -0.008] | +0.294 [-0.296, +0.884] | +0.231 [-0.330, +0.792] | 15 | 27 / 18 |
+| B|cash20|a0|ds1 | -0.515 [-0.920, -0.109] | +0.000 [+0.000, +0.000] | -0.515 [-0.920, -0.109] | 18 | 54 / 0 |
+| B|cash20|a1|ds0 | -0.031 [-0.050, -0.012] | +0.054 [-0.020, +0.128] | +0.023 [-0.057, +0.104] | 19 | 35 / 22 |
+| B|cash20|a1|ds1 | -0.270 [-0.384, -0.156] | +0.000 [+0.000, +0.000] | -0.270 [-0.384, -0.156] | 19 | 57 / 0 |
+| B|cash2|a0|ds0 | -0.039 [-0.073, -0.006] | +0.027 [+0.007, +0.047] | -0.012 [-0.058, +0.033] | 17 | 26 / 25 |
+| B|cash2|a0|ds1 | -0.157 [-0.210, -0.105] | +0.000 [+0.000, +0.000] | -0.157 [-0.210, -0.105] | 19 | 53 / 4 |
+| B|cash2|a1|ds0 | -0.021 [-0.034, -0.008] | +0.031 [-0.076, +0.139] | +0.010 [-0.097, +0.118] | 20 | 30 / 30 |
+| B|cash2|a1|ds1 | -0.110 [-0.129, -0.090] | -0.001 [-0.002, +0.001] | -0.110 [-0.129, -0.091] | 20 | 56 / 4 |
+
+**Reading (written after the results).**
+- **The positive gains are mid-market.** Where cashing in pays, as with fat margins and tourist share 100 in run A, or start cash 20 and α 0 in run B, the best day is before day 30.
+- **The end-game part is zero or negative throughout.** It is where the loss sits when detection is on.
+- **Seeds:** cells where the never-chain profit is ≤ 0 have fewer seeds, as in the main summary.

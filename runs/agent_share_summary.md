@@ -114,3 +114,32 @@ The range covers both guesses: the plan's 0.6 of locals, and Randall's two third
 - **Agents carry the harm that inspection used to stop.** The agents' loss grows faster than their number: at s 1 they lose $183 per bust-out stall against the $26 the human locals lost at s 0. Agents read ratings and never inspect, so a seller who has built a rating can sell them bad goods until the rating catches up.
 - **Ratings are worth about twice as much to a brand when every local shops by them.** E rises from $3,742 to $7,266. This is the same mechanism read from the honest side: buyers who rely on the displayed rating reward the rating more, both for genuine brands and for a seller cashing in on one.
 - **Best bust-out day.** Without detection, day 30 is best for 38–50 of 60 stall-seeds and the rest bust on day 28 or 29; no stall does best on days 20 or 25. More agents push a few more stalls to an earlier day (day 30 for 50 at s 0, 38 at s 1). With detection, day 30 is best for 59–60, so a cash-in only pays, if at all, on the last day.
+
+
+## Follow-up: end-game and mid-market cash-in gains (D8.5, exploratory, post hoc)
+
+Each sampled stall's gain is labelled by its best bust-out day:
+- **end-game:** day 30, the market's last day;
+- **mid-market:** day 20 to 29.
+
+The estimand is split additively, seed by seed. `analysis/endgame_split.py`, `runs/endgame_split.json`; the end-game and mid-market parts add up to the published estimand in every seed (240 of 240). Intervals are 95% t over seeds.
+
+| Cell | End-game part (% of revenue) | Mid-market part (% of revenue) | Total | Seeds | Stalls end-game / mid-market |
+|---|---|---|---|---|---|
+| A1|s0.2|ds0 | -0.517 [-0.690, -0.344] | +0.010 [-0.079, +0.099] | -0.507 [-0.714, -0.300] | 20 | 47 / 13 |
+| A1|s0.2|ds1 | -3.054 [-3.269, -2.839] | +0.000 [+0.000, +0.000] | -3.054 [-3.269, -2.839] | 20 | 60 / 0 |
+| A1|s0.4|ds0 | -0.258 [-0.394, -0.122] | -0.068 [-0.224, +0.088] | -0.326 [-0.540, -0.112] | 20 | 42 / 18 |
+| A1|s0.4|ds1 | -2.946 [-3.176, -2.715] | +0.000 [+0.000, +0.000] | -2.946 [-3.176, -2.715] | 20 | 60 / 0 |
+| A1|s0.6|ds0 | -0.148 [-0.305, +0.010] | +0.012 [-0.185, +0.208] | -0.136 [-0.403, +0.131] | 20 | 38 / 22 |
+| A1|s0.6|ds1 | -2.988 [-3.185, -2.791] | +0.000 [+0.000, +0.000] | -2.988 [-3.185, -2.791] | 20 | 60 / 0 |
+| A1|s0.8|ds0 | -0.093 [-0.238, +0.052] | +0.154 [-0.017, +0.325] | +0.061 [-0.182, +0.305] | 20 | 40 / 20 |
+| A1|s0.8|ds1 | -2.977 [-3.177, -2.777] | +0.000 [+0.000, +0.000] | -2.977 [-3.177, -2.777] | 20 | 60 / 0 |
+| A1|s0|ds0 | -0.624 [-0.801, -0.447] | -0.024 [-0.100, +0.052] | -0.648 [-0.833, -0.463] | 20 | 50 / 10 |
+| A1|s0|ds1 | -3.077 [-3.298, -2.857] | +0.000 [+0.000, +0.000] | -3.077 [-3.298, -2.857] | 20 | 60 / 0 |
+| A1|s1|ds0 | +0.032 [-0.068, +0.132] | +0.207 [+0.015, +0.400] | +0.239 [+0.008, +0.471] | 20 | 38 / 22 |
+| A1|s1|ds1 | -2.782 [-3.119, -2.445] | -0.088 [-0.273, +0.096] | -2.870 [-3.141, -2.599] | 20 | 59 / 1 |
+
+**Reading (written after the results).**
+- **Where gains are positive, they are mid-market.** At s 0.8 and 1 with no detection, the gain comes from switches before the last day.
+- **The end-game part is about zero or negative in every cell but one** (s 1, ds 0, +0.03). A stall whose best day is 30 is mostly one for which cashing in doesn't pay at all: day 30 is the least costly day, not a profitable one.
+- **With detection (ds 1)** almost every stall's best day is 30, and the whole loss sits there.

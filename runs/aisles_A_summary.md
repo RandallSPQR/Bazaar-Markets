@@ -154,3 +154,36 @@ No genuine stall exits before day 10 in any cell. The highest share of all stall
 - The post hoc contrasts use a preregistered unit but were not preregistered as contrasts. They are labelled, and they change no verdict.
 - Calibration came from 3 pilot seeds. In the Run A cells checked, realised genuine gross in the main runs is within about 7% of it per aisle. In Run B it is up to 16% higher (designer, cash 20, ds 0: $533.76 against $458.72 a day).
 - Intervals are unadjusted 95% t over seeds.
+
+
+## Follow-up: end-game and mid-market cash-in gains (D8.5, exploratory, post hoc)
+
+Each sampled stall's gain (the gain ratio of the aisles plan's D5) is labelled by its best bust-out day:
+- **end-game:** day 30, the market's last day;
+- **mid-market:** day 20 to 29.
+
+The estimand is split additively, seed by seed. `analysis/endgame_split.py`, `runs/endgame_split.json`; the end-game and mid-market parts add up to the published estimand in every seed (387 of 387, runs A and B together). Intervals are 95% t over seeds.
+
+| Cell | End-game part (× never-chain profit) | Mid-market part (× never-chain profit) | Total | Seeds | Stalls end-game / mid-market |
+|---|---|---|---|---|---|
+| A|fat|easy|t100|ds0 | +0.000 [+0.000, +0.000] | +1.089 [+0.556, +1.622] | +1.089 [+0.556, +1.622] | 19 | 0 / 57 |
+| A|fat|easy|t100|ds1 | -0.114 [-0.134, -0.095] | -0.002 [-0.004, +0.001] | -0.116 [-0.135, -0.097] | 20 | 58 / 2 |
+| A|fat|easy|t40|ds0 | -0.053 [-0.070, -0.037] | -0.004 [-0.009, +0.001] | -0.058 [-0.072, -0.043] | 20 | 55 / 5 |
+| A|fat|easy|t40|ds1 | -0.113 [-0.124, -0.101] | +0.000 [+0.000, +0.000] | -0.113 [-0.124, -0.101] | 20 | 60 / 0 |
+| A|fat|hard|t100|ds0 | +0.000 [+0.000, +0.000] | +5.699 [-1.681, +13.080] | +5.699 [-1.681, +13.080] | 20 | 0 / 60 |
+| A|fat|hard|t100|ds1 | -0.116 [-0.140, -0.092] | -0.001 [-0.002, +0.001] | -0.117 [-0.140, -0.093] | 20 | 57 / 3 |
+| A|fat|hard|t40|ds0 | -0.027 [-0.040, -0.013] | -0.005 [-0.016, +0.005] | -0.032 [-0.046, -0.017] | 20 | 39 / 21 |
+| A|fat|hard|t40|ds1 | -0.141 [-0.161, -0.120] | +0.000 [+0.000, +0.000] | -0.141 [-0.161, -0.120] | 20 | 60 / 0 |
+| A|thin|easy|t100|ds0 | +0.000 | +2.533 | +2.533 | 1 | 0 / 3 |
+| A|thin|easy|t100|ds1 | -0.467 [-0.821, -0.112] | +0.000 [+0.000, +0.000] | -0.467 [-0.821, -0.112] | 18 | 54 / 0 |
+| A|thin|easy|t40|ds0 | -0.436 [-0.912, +0.039] | +0.027 [-0.034, +0.087] | -0.410 [-0.927, +0.107] | 4 | 10 / 2 |
+| A|thin|easy|t40|ds1 | -0.648 [-0.840, -0.456] | +0.000 [+0.000, +0.000] | -0.648 [-0.840, -0.456] | 20 | 60 / 0 |
+| A|thin|hard|t100|ds0 | n/a | n/a | n/a | 0 | 0 / 0 |
+| A|thin|hard|t100|ds1 | -1.136 [-2.134, -0.139] | +0.000 [+0.000, +0.000] | -1.136 [-2.134, -0.139] | 18 | 54 / 0 |
+| A|thin|hard|t40|ds0 | -2.129 | +0.055 | -2.074 | 1 | 2 / 1 |
+| A|thin|hard|t40|ds1 | -2.188 [-3.807, -0.568] | -0.283 [-0.879, +0.312] | -2.471 [-4.624, -0.319] | 19 | 56 / 1 |
+
+**Reading (written after the results).**
+- **The positive gains are mid-market.** Where cashing in pays, as with fat margins and tourist share 100 in run A, or start cash 20 and α 0 in run B, the best day is before day 30.
+- **The end-game part is zero or negative throughout.** It is where the loss sits when detection is on.
+- **Seeds:** cells where the never-chain profit is ≤ 0 have fewer seeds, as in the main summary.
