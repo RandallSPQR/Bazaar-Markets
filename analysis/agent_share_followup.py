@@ -41,18 +41,19 @@ def main(path="runs/agent_share.json", out="runs/agent_share_followup.json"):
         s = crossing(list(SHARES), list(m))
         if s is None:
             none += 1
+            stars.append(np.inf)
         else:
             stars.append(s)
     a = np.array(stars)
     point = crossing(list(SHARES), list(y.mean(axis=1)))
     res["bootstrap"] = {
         "resamples": B, "rng": "default_rng(20261130)", "point": point,
-        "crossing_resamples": len(a), "no_crossing": none, "nonnegative_at_s0": at0,
+        "crossing_resamples": int(np.isfinite(a).sum()), "no_crossing": none, "nonnegative_at_s0": at0,
         "pct2_5": float(np.percentile(a, 2.5)), "pct97_5": float(np.percentile(a, 97.5)),
         "median": float(np.median(a)),
         "pct2_5_all_buyers": 0.4 + 0.3 * float(np.percentile(a, 2.5)),
         "pct97_5_all_buyers": 0.4 + 0.3 * float(np.percentile(a, 97.5)),
-        "note": "percentiles among resamples that cross; a resample with no crossing has s* above 1"}
+        "note": "percentiles over all resamples; no crossing counts as s* above 1 (inf)"}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
     for cell, v in res["best_day"].items():
