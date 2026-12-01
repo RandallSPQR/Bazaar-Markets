@@ -326,4 +326,13 @@ CHECKPOINT C7. Push the result commits. No tag (tags are Randall's). Then stop.
   3. **Traces.** The battery README (`prompts/battery_v1/README.md`) states, per provider, which `trace_kind` the harness gets.
      - The D5.2 reading note opens with the trace coverage per model (`trace_coverage`).
      - An Anthropic model with thinking on must set `thinking_returned` in `models.json`; the harness refuses it otherwise. Randall fills that field in.
+- **D7 (2026-12-01, Randall; decided before any ceiling result, while the private set was still running).** Four changes before Stage 5.
+  1. **Early ceiling check on 190 states.** As soon as Stage 2's private set is complete, the D5.1 ceiling check runs on the 40 pilot public states plus the 150 private states. It does not wait for the other 110 public states, the build or the rule seller. Same rule:
+     - **STOP** before Stage 5 if keep_supply is W₁-best in ≥ 80% of those 190 states (weighted by the bank's sampling weights);
+     - or if always keep_supply scores ≥ 90 on the headline (V₁) over the 150 private states.
+     - The welfare of each state is computed from the replay cache exactly as the build computes it (`analysis.state_bank_v21.collect` and `welfare`). Script: `analysis/ceiling_partial.py`; output `runs/state_bank_v21/ceiling_partial.json` (aggregates only).
+     - The full reference report (D5) still runs after the build and the rule seller, on all 300 states. If the two disagree on STOP, the early check governs whether the pilot may start, and both are reported.
+  2. **OpenAI adapter on the Responses API,** so OpenAI models return reasoning summaries (`trace_kind` `summary`). This is done only if the docs confirm that the Responses API returns reasoning summaries and is supported by the Batch API for the candidate models. The switch lands before C4.
+  3. **Store at receipt, as a gate.** The Stage 5 runner writes each full response record, trace included, when it arrives. A test of this must pass before any paid call; the harness checks for it.
+  4. **Price list and model options.** Prepared for Randall, who picks the pinned ids and the spend limits.
 
