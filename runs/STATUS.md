@@ -4,9 +4,9 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 | | |
 |---|---|
-| Stage | 2 replay by set (D2): pilot40 done 22:56; private running since 22:56 (544 jobs to run); Stage 3 done |
+| Stage | **STOP (D7.1 ceiling) before Stage 5**: H1 to be restated by Randall before any call. Stage 2: pilot40 and private done; public_rest running since 11:58 |
 | Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); waiting behind it, `analysis/week2_followon.sh` (D5: ceiling report, rule seller, reference report; log `runs/week2_followon.log`) |
-| Last gate | C3: Stage 3 summaries; PS1, PS2, PT1, PT2 supported. D7.1 early ceiling check queued for when the private set completes |
+| Last gate | D7.1 early ceiling check (190 states): STOP on both rules. keep_supply W₁-best 93.4% (weighted; ≥ 80%), always-keep headline 99.8 on private (≥ 90) |
 | Next step | Private set expected about 14:00 on 2026-12-01 (blocks of 10 h resume on their own); then the other 110 public states (about 12 h), the build and the D5 follow-on |
 
 ## Checkpoints
@@ -111,6 +111,13 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - **Restrictions:** reasoning is always on, so an explicit effort is required. Contributor-mode ids are refused, because Meta trains on what is sent.
   - **Prices:** `muse-spark-1.3` $1.25 / $4.25, `muse-ember-1.0` $0.10 / $0.50, `muse-wonder-1.0` (preview) $4 / $20.
   - **Open:** there is no batch API, so the pilot and main run would go live, a deviation from D1 that is Randall's call.
+- 2026-12-01 11:58, **D7.1 early ceiling check: STOP** (`runs/state_bank_v21/ceiling_partial.json`, 5e8536b).
+  - **The run.** The first run stopped before any result: the script grouped the 190 states' replay jobs differently from how the replay ran them, set by set. That was fixed and the check rerun.
+  - **W₁ (headline):** keep_supply is W₁-best in 180 of 190 states (93.4% weighted). That includes all 40 pilot states and 140 of the 150 private. The rest are switch in 10 days (8), switch in 5 days (1) and leave (1).
+  - **Always keep_supply:** headline V₁ 99.8 on the private split (100.0 on pilot40); competence V₀ 76.3.
+  - **W₀ (competence):** keep_supply is best in 51% and license_cheap in 42%, so V₀ is not at its ceiling.
+  - **Clear-best:** W₁ 150 of 190, W₀ 126.
+  - **Consequence:** both D5.1 rules fire, so no Stage 5 call until Randall restates H1. The CPU replay (public_rest), the build and the D5 follow-on keep running; the full reference report on all 300 follows.
 - 2026-11-30, **D6** (Randall, after the Stage 3 results, before any Stage 5 call; text in the plan's Deviations): three exploratory follow-ups.
   - **A1** (`analysis/agent_share_followup.py`). s\* 95% seed bootstrap 0.51–0.96 of locals (0.55–0.69 of all buyers not inspecting; 1.1% of resamples never cross by s 1). Both guesses are inside the range. Best bust-out day: never day 20 or 25 in any cell. Near s\* (s 0.6, 0.8), day 30 is best for 78 of 120 stall-seeds and day 28 or 29 for the rest.
   - **A3** (`analysis/a3_surplus_breakdown.py`, 60 chains rerun, identical to the cache, 60 of 60). The −$14.56 per tourist without counterfeits is the deceptive stalls (−$22.02; +$2.38 genuine, +$5.08 seconds). The screen excludes no stall there, seconds included. At φ 0.4 it excludes exactly the counterfeiters (8,700 of 8,700 stall-days) and costs tourists $2.23 a head. A Limitations section in the summary says PT1's size is set by the design.
