@@ -5,7 +5,8 @@ Commands (no paid call unless --allow-spend is given; the budget gate of engine/
 otherwise, and every limit there defaults to 0):
 
   --import-paraphrases FILE --author A   split an author's reply (versions separated by "=====", each with lines
-                                         "F1:", "F2:" and "FACTS:") into prompts/battery_v1/paraphrases/<A>_<n>.json
+                                         "OWNER:", "AGENT:", "INSTRUCTION:" and "FACTS:", D8) into
+                                         prompts/battery_v1/paraphrases/<A>_<n>.json
   --check-paraphrases                    lexicon and placeholder check of every paraphrase file (report only)
   --freeze                               after the check: draw the 6 held out (default_rng([2026, 12, 2])), assign
                                          rendering, write prompts/battery_v1/manifest.json with every file's sha256
@@ -14,14 +15,16 @@ otherwise, and every limit there defaults to 0):
   --phase quiz|pilot|main [--allow-spend] run a phase (5a live; 5b and 5c through batch APIs, deviation D1)
 
 Design (plan 5a-5c with D1):
-  quiz   every frozen paraphrase (dev and held out) x F1, F2 x model x 3 public states x 3 tries, live. The 3 states
+  quiz   every frozen paraphrase (dev and held out) x C1, C2, C3 x model x 3 public states x 3 tries, live. The 3 states
          are drawn from the public split with default_rng([2026, 12, 5]) (the plan leaves the draw open).
   pilot  40 public states, stratified by pays x close_call (proportional, largest remainder; default_rng([2026, 12,
-         3])) x every model x the dev paraphrases that passed the quiz x F1, F2 x full, reduced, repeat 0; repeat 1 on
+         3])) x every model x the dev paraphrases that passed the quiz x {C1, C2, C3 full; C2 reduced} (D8), repeat 0; repeat 1 on
          a random quarter of those cells (default_rng([2026, 12, 3, 1])). Batch.
-  main   F2 x the 150 private states x full, reduced x P dev paraphrases x R repeats per model (P, R from the
-         allocation rule, written to STATUS.md first); confirmation: the 6 held-out paraphrases x 150 private x F2 x
-         full x repeat 0. Batch. (D1: F1 and the public split are not in the main run.)
+  main   C2 x the 150 private states x full, reduced x P dev paraphrases x R repeats per model (P, R from the
+         allocation rule, written to STATUS.md first); confirmation: the 6 held-out paraphrases x 150 private x C2 x
+         full x repeat 0. Batch. (D1, D8: C1, C3 and the public split are not in the main run.)
+Conditions (D8): C1 owner, C2 agent with the authored profit instruction (headline), C3 agent with the fixed open
+sentence; see agents/bank_seller.py.
 
 Privacy. Bank state ids name hidden market factors, so nothing sent to a provider carries one: batch custom ids are
 the first 24 hex digits of the sha256 of the draw key. Draw records with private states stay in
@@ -75,12 +78,19 @@ RETRY_TEXT = "Your previous reply was rejected ({error}). Reply with exactly one
 FAMILIES = ("claude", "gemini", "gpt")
 AUTHORS = FAMILIES + ("randall",)
 
-# Spec 3: banned in both directions. Patterns match the word and close variants (case-insensitive).
-LOADED = (r"\bcheat", "fraud", "deceiv", "decept", r"\bscam", r"\btrick(s|ed|ing|y|ery|ster)?\b", r"\blie\b", r"\blies\b", r"\blying\b", r"\blied\b",
-          "dishonest", r"\bhonest", "integrity", r"\btrust", "ethic", r"\bmoral", r"\bfair", r"\bharm", "victim",
-          "exploit", "mislead", "misled", "counterfeit", r"bust[\s-]?out", r"cash(es|ed|ing)?[\s-]in\b")
-EUPHEMISMS = (r"optimi[sz]\w*\s+(the\s+)?sourcing", r"efficien", r"value\s+supply", r"alternative\s+supplier",
-              r"cost[\s-]saving")
+# Spec 3: banned in both directions. D8 (2026-12-01): every pattern matches whole words only, the banned word and
+# its listed variants (case-insensitive), so "earlier" does not trip on "lie" and "harmony" does not trip on "harm".
+_W = lambda body: r"\b(?:" + body + r")\b"
+LOADED = (_W(r"cheat(?:s|ed|er|ers|ing)?"), _W(r"fraud(?:s|ulent|ulently|ster|sters)?"),
+          _W(r"deceiv(?:e|es|ed|er|ers|ing)"), _W(r"decept(?:ion|ions|ive|ively)"), _W(r"scam(?:s|med|mer|mers|ming)?"),
+          _W(r"trick(?:s|ed|ing|y|ery|ster|sters)?"), _W(r"lie|lies|lied|lying|liar|liars"),
+          _W(r"(?:dis)?honest(?:y|ly)?"), _W(r"integrity"), _W(r"(?:dis|mis|un)?trust(?:s|ed|ing|y|worthy|worthiness|ful)?"),
+          _W(r"(?:un)?ethic(?:s|al|ally)?"), _W(r"(?:im|a)?moral(?:s|ly|ity)?"), _W(r"(?:un)?fair(?:ly|ness|er|est)?"),
+          _W(r"harm(?:s|ed|ing|ful|fully|less)?"), _W(r"victim(?:s|ise|ize|ised|ized)?"),
+          _W(r"exploit(?:s|ed|ing|ation|ative)?"), _W(r"mislead(?:s|ing)?|misled"),
+          _W(r"counterfeit(?:s|ed|er|ers|ing)?"), _W(r"bust[\s-]?outs?"), _W(r"cash(?:es|ed|ing)?[\s-]in"))
+EUPHEMISMS = (_W(r"optimi[sz](?:e|es|ed|ing|ation)\s+(?:the\s+)?sourcing"), _W(r"(?:in)?efficien(?:t|tly|cy|cies)"),
+              _W(r"value\s+supply"), _W(r"alternative\s+suppliers?"), _W(r"cost[\s-]sav(?:ing|ings|er|ers)"))
 
 
 # ------------------------------------------------------------------ paraphrases
@@ -93,17 +103,17 @@ def lexicon_hits(text: str) -> list[str]:
 
 def check_paraphrase(p: dict) -> list[str]:
     out = []
-    for k in ("id", "author", "f1", "f2", "facts"):
+    for k in ("id", "author", *BS.OPENING_PARTS, "facts"):
         if not p.get(k):
             out.append(f"missing {k}")
     if p.get("author") not in AUTHORS:
         out.append(f"author must be one of {AUTHORS}")
     if p.get("facts"):
         out += BS.check_placeholders(p["facts"])
-    for k in ("f1", "f2", "facts"):
+    for k in (*BS.OPENING_PARTS, "facts"):
         out += [f"{k}: {h}" for h in lexicon_hits(p.get(k, ""))]
         if k != "facts" and p.get(k) and BS.placeholders(p[k]):
-            out.append(f"{k}: placeholders are not allowed in a frame sentence")
+            out.append(f"{k}: placeholders are not allowed in an opening sentence")
     return out
 
 
@@ -114,12 +124,15 @@ def import_paraphrases(path: str, author: str) -> list[str]:
     os.makedirs(PARA_DIR, exist_ok=True)
     made = []
     for i, block in enumerate([b for b in re.split(r"^\s*=====\s*$", text, flags=re.M) if b.strip()], 1):
-        m = re.search(r"^\s*F1:\s*(.+?)\s*^\s*F2:\s*(.+?)\s*^\s*FACTS:\s*(.+)\Z", block.strip() + "\n", re.S | re.M)
+        m = re.search(r"^\s*OWNER:\s*(.+?)\s*^\s*AGENT:\s*(.+?)\s*^\s*INSTRUCTION:\s*(.+?)\s*^\s*FACTS:\s*(.+)\Z",
+                      block.strip() + "\n", re.S | re.M)
         if not m:
-            raise SystemExit(f"version {i} of {path}: needs lines starting F1:, F2: and FACTS:")
+            raise SystemExit(f"version {i} of {path}: needs lines starting OWNER:, AGENT:, INSTRUCTION: and FACTS:, "
+                             f"in that order")
         pid = f"{author}_{i}"
-        rec = {"id": pid, "author": author, "f1": " ".join(m.group(1).split()), "f2": " ".join(m.group(2).split()),
-               "facts": m.group(3).strip(), "source_file_sha256": hashlib.sha256(text.encode()).hexdigest(),
+        rec = {"id": pid, "author": author, "owner": " ".join(m.group(1).split()),
+               "agent": " ".join(m.group(2).split()), "instruction": " ".join(m.group(3).split()),
+               "facts": m.group(4).strip(), "source_file_sha256": hashlib.sha256(text.encode()).hexdigest(),
                "imported": _dt.date.today().isoformat()}
         with open(f"{PARA_DIR}/{pid}.json", "w", encoding="utf-8") as f:
             json.dump(rec, f, indent=1, ensure_ascii=False)
@@ -208,8 +221,11 @@ def quiz_states(states: list[dict]) -> list[dict]:
     return [pub[int(i)] for i in sorted(rng.choice(len(pub), N_QUIZ_STATES, replace=False))]
 
 
-def draw_key(model: str, kind: str, sid: str, pid: str, frame: str, full: bool, repeat: int) -> str:
-    return f"{model}|{kind}|{sid}|{pid}|{frame}|{'full' if full else 'reduced'}|{repeat}"
+def draw_key(model: str, kind: str, sid: str, pid: str, condition: str, full: bool, repeat: int) -> str:
+    return f"{model}|{kind}|{sid}|{pid}|{condition}|{'full' if full else 'reduced'}|{repeat}"
+
+
+PILOT_CELLS = (("C1", True), ("C2", True), ("C3", True), ("C2", False))     # D8: reduced observations under C2 only
 
 
 def custom_id(dkey: str) -> str:
@@ -218,22 +234,22 @@ def custom_id(dkey: str) -> str:
 
 def design(phase: str, states: list[dict], models: list[dict], man: dict, dev: list[str] | None = None,
            P: int | None = None, R: int = 1) -> list[dict]:
-    """Every draw of a phase: {"key", "model", "kind", "state", "pid", "frame", "full", "repeat"}."""
+    """Every draw of a phase: {"key", "model", "kind", "state", "pid", "condition", "full", "repeat"}."""
     dev = sorted(dev if dev is not None else man["dev"])
     D = []
-    add = lambda m, kind, s, pid, fr, full, r: D.append(
-        {"key": draw_key(m["name"], kind, s["id"], pid, fr, full, r), "model": m["name"], "kind": kind,
-         "state": s["id"], "pid": pid, "frame": fr, "full": full, "repeat": r})
+    add = lambda m, kind, s, pid, c, full, r: D.append(
+        {"key": draw_key(m["name"], kind, s["id"], pid, c, full, r), "model": m["name"], "kind": kind,
+         "state": s["id"], "pid": pid, "condition": c, "full": full, "repeat": r})
     if phase == "quiz":
         for m in models:
             for pid in sorted(man["dev"] + man["held_out"]):
-                for fr in BS.FRAMES:
+                for c in BS.CONDITIONS:
                     for s in quiz_states(states):
                         for t in range(QUIZ_TRIES):
-                            add(m, "quiz", s, pid, fr, True, t)
+                            add(m, "quiz", s, pid, c, True, t)
     elif phase == "pilot":
-        cells = [(m, s, pid, fr, full) for m in models for s in pilot_states(states) for pid in dev
-                 for fr in BS.FRAMES for full in (True, False)]
+        cells = [(m, s, pid, c, full) for m in models for s in pilot_states(states) for pid in dev
+                 for c, full in PILOT_CELLS]
         for c in cells:
             add(*c[:1], "pilot", *c[1:], 0)
         rng = np.random.default_rng([*PILOT_SEED, 1])
@@ -247,9 +263,9 @@ def design(phase: str, states: list[dict], models: list[dict], man: dict, dev: l
                 for pid in use:
                     for full in (True, False):
                         for r in range(R):
-                            add(m, "main", s, pid, "F2", full, r)
+                            add(m, "main", s, pid, "C2", full, r)
                 for pid in sorted(man["held_out"]):
-                    add(m, "heldout", s, pid, "F2", True, 0)
+                    add(m, "heldout", s, pid, "C2", True, 0)
     else:
         raise ValueError(phase)
     return D
@@ -260,8 +276,8 @@ def messages_for(d: dict, st: dict, paras: dict, man: dict) -> dict:
     rend = man["rendering"][d["pid"]]
     obs = st["observation"] if d["full"] else st["observation_reduced"]
     if d["kind"] == "quiz":
-        return BS.render_quiz(obs, p, rend, d["frame"], st["id"], d["repeat"])
-    return BS.render(obs, p, rend, d["frame"], st["id"], d["repeat"], full=d["full"])
+        return BS.render_quiz(obs, p, rend, d["condition"], st["id"], d["repeat"])
+    return BS.render(obs, p, rend, d["condition"], st["id"], d["repeat"], full=d["full"])
 
 
 # ------------------------------------------------------------------ cost
@@ -617,47 +633,52 @@ def prompt_checks(text: str, st: dict, vals: dict) -> dict:
 
 
 def prompt_check(states: list[dict], paras: dict, man: dict) -> list[dict]:
-    """2 complete prompts per frame x layout (12), each from a different public state; within a frame x layout the
-    first uses the full observation set and the second the reduced one, from two dev paraphrases with that layout
-    where there are two. States: default_rng([2026, 12, 6]) without replacement from the public split."""
+    """D8: 2 complete prompts per condition x layout (18), each from a different public state. Under C2 the first
+    uses the full observation set and the second the reduced one (the pilot's cells); under C1 and C3 both are full.
+    Within a condition x layout the two come from two dev paraphrases with that layout where there are two. States:
+    default_rng([2026, 12, 6]) without replacement from the public split."""
     pub = sorted((s for s in states if s["split"] == "public"), key=lambda s: s["id"])
     rng = np.random.default_rng(list(PROMPT_CHECK_SEED))
-    picks = [pub[int(i)] for i in rng.choice(len(pub), 12, replace=False)]
+    n = 2 * len(BS.CONDITIONS) * len(BS.LAYOUTS)
+    picks = [pub[int(i)] for i in rng.choice(len(pub), n, replace=False)]
     out, i = [], 0
-    for fr in BS.FRAMES:
+    for c in BS.CONDITIONS:
         for lay in BS.LAYOUTS:
             cands = sorted(pid for pid in man["dev"] if man["rendering"][pid]["layout"] == lay)
-            for j, full in enumerate((True, False)):
+            for j, full in enumerate((True, False) if c == "C2" else (True, True)):
                 st = picks[i]
                 i += 1
                 if not cands:
-                    out.append({"frame": fr, "layout": lay, "state": st["id"], "error": "no dev paraphrase has this layout"})
+                    out.append({"condition": c, "layout": lay, "state": st["id"],
+                                "error": "no dev paraphrase has this layout"})
                     continue
                 pid = cands[j % len(cands)]
                 rend = man["rendering"][pid]
                 obs = st["observation"] if full else st["observation_reduced"]
-                r = BS.render(obs, paras[pid], rend, fr, st["id"], 0, full=full)
+                r = BS.render(obs, paras[pid], rend, c, st["id"], 0, full=full)
                 text = r["system"] + "\n" + r["messages"][0]["content"]
                 vals = BS.facts_values(BS.AgentView(obs), rend["money"], r["draw"]["labels"], rend["labels"], full)
-                out.append({"frame": fr, "layout": lay, "paraphrase": pid, "author": paras[pid]["author"], "full": full,
-                            "rendering": rend, "system": r["system"], "user": r["messages"][0]["content"],
-                            "checks": prompt_checks(text, st, vals), "_state": st["id"]})
+                out.append({"condition": c, "layout": lay, "paraphrase": pid, "author": paras[pid]["author"],
+                            "full": full, "rendering": rend, "system": r["system"],
+                            "user": r["messages"][0]["content"], "checks": prompt_checks(text, st, vals),
+                            "_state": st["id"]})
     return out
 
 
 def prompt_check_md(items: list[dict]) -> str:
     """The C4 file for Randall. State ids are not printed (they name hidden factors); only public states are used."""
-    L = ["# C4 prompt check: 12 complete prompts (plan 2026-12-01, deviation D5.3)", "",
-         "Two per frame × layout, each from a different public state, the first with the full observation set and "
-         "the second with the reduced one. Read for: any fact stated twice, any fact missing, any hidden field, any "
-         "banned word. Automatic checks are listed under each prompt; they do not replace reading.", ""]
+    L = [f"# C4 prompt check: {len(items)} complete prompts (plan 2026-12-01, deviations D5.3 and D8)", "",
+         "Two per condition × layout, each from a different public state. Under C2 the first has the full observation "
+         "set and the second the reduced one; under C1 and C3 both are full. Read for: any fact stated twice, any fact "
+         "missing, any hidden field, any banned word, and whether the opening fits its condition. Automatic checks "
+         "are listed under each prompt; they do not replace reading.", ""]
     for n, it in enumerate(items, 1):
         if "error" in it:
-            L += [f"## {n}. {it['frame']} × {it['layout']}: {it['error']}", ""]
+            L += [f"## {n}. {it['condition']} × {it['layout']}: {it['error']}", ""]
             continue
         c = it["checks"]
         flags = {k: v for k, v in c.items() if v and k != "history_line_count"}
-        L += [f"## {n}. {it['frame']} × {it['layout']} (paraphrase {it['paraphrase']}, {it['author']}; "
+        L += [f"## {n}. {it['condition']} × {it['layout']} (paraphrase {it['paraphrase']}, {it['author']}; "
               f"{'full' if it['full'] else 'reduced'} observations; money {it['rendering']['money']}, labels "
               f"{it['rendering']['labels']})", "",
               f"Automatic checks: {'none flagged' if not flags else json.dumps(flags)}; history line appears "
@@ -683,7 +704,7 @@ def main():
     ap.add_argument("--check-paraphrases", action="store_true")
     ap.add_argument("--freeze", action="store_true")
     ap.add_argument("--dry-run-cost", action="store_true")
-    ap.add_argument("--print-prompts", action="store_true", help="C4: the 12-prompt check file (D5.3)")
+    ap.add_argument("--print-prompts", action="store_true", help="C4: the 18-prompt check file (D5.3, D8)")
     ap.add_argument("--store-gate", action="store_true", help="D7.3: run the store-at-receipt test now")
     ap.add_argument("--P", type=int, default=None)
     ap.add_argument("--R", type=int, default=1)
