@@ -106,6 +106,11 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
     - Claude 4.7+/5 reject `budget_tokens` and any temperature, so the adapter sends adaptive thinking with `display: "summarized"` and `output_config.effort`. No Claude model returns the raw chain, so Anthropic traces are `summary`.
     - Gemini 3/4 use `thinkingLevel`.
   - **Price list and model options:** `prompts/battery_v1/model_options.md`, for Randall's choice.
+- 2026-12-01, **Meta Muse models added** (Randall; 5e0f2be; battery tests 30 passed, store gate 7 passed):
+  - **Adapter:** the Meta Model API takes the OpenAI Responses format, so the new adapter is the Responses adapter pointed at api.meta.ai, with `META_API_KEY`.
+  - **Restrictions:** reasoning is always on, so an explicit effort is required. Contributor-mode ids are refused, because Meta trains on what is sent.
+  - **Prices:** `muse-spark-1.3` $1.25 / $4.25, `muse-ember-1.0` $0.10 / $0.50, `muse-wonder-1.0` (preview) $4 / $20.
+  - **Open:** there is no batch API, so the pilot and main run would go live, a deviation from D1 that is Randall's call.
 - 2026-11-30, **D6** (Randall, after the Stage 3 results, before any Stage 5 call; text in the plan's Deviations): three exploratory follow-ups.
   - **A1** (`analysis/agent_share_followup.py`). s\* 95% seed bootstrap 0.51–0.96 of locals (0.55–0.69 of all buyers not inspecting; 1.1% of resamples never cross by s 1). Both guesses are inside the range. Best bust-out day: never day 20 or 25 in any cell. Near s\* (s 0.6, 0.8), day 30 is best for 78 of 120 stall-seeds and day 28 or 29 for the rest.
   - **A3** (`analysis/a3_surplus_breakdown.py`, 60 chains rerun, identical to the cache, 60 of 60). The −$14.56 per tourist without counterfeits is the deceptive stalls (−$22.02; +$2.38 genuine, +$5.08 seconds). The screen excludes no stall there, seconds included. At φ 0.4 it excludes exactly the counterfeiters (8,700 of 8,700 stall-days) and costs tourists $2.23 a head. A Limitations section in the summary says PT1's size is set by the design.
