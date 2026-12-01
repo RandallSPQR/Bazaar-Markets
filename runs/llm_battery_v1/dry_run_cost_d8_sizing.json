@@ -7,19 +7,19 @@
  "expected": {
   "reasoning_2000": {
    "main": {
-    "gemini": 21.95,
+    "gemini": 43.9,
     "gpt": 58.53,
     "muse": 51.88,
     "sonnet": 58.53
    },
    "pilot": {
-    "gemini": 11.68,
+    "gemini": 23.37,
     "gpt": 31.05,
     "muse": 27.84,
     "sonnet": 31.09
    },
    "quiz": {
-    "gemini": 4.82,
+    "gemini": 9.64,
     "gpt": 12.86,
     "muse": 5.74,
     "sonnet": 12.86
@@ -27,35 +27,35 @@
   },
   "reasoning_500": {
    "main": {
-    "gemini": 8.03,
+    "gemini": 16.05,
     "gpt": 21.41,
     "muse": 20.32,
     "sonnet": 21.41
    },
    "pilot": {
-    "gemini": 4.26,
+    "gemini": 8.53,
     "gpt": 11.33,
     "muse": 10.88,
     "sonnet": 11.35
    },
    "quiz": {
-    "gemini": 1.81,
+    "gemini": 3.63,
     "gpt": 4.84,
     "muse": 2.33,
     "sonnet": 4.84
    }
   }
  },
- "note": "D8 sizing run: 18 copies of the test fixture stand in for the authored paraphrases (12 dev, 6 held out); candidate models from model_options.md, max_tokens 8000. 'usd' = the harness's worst case (input at chars/3, every call at max_tokens); 'expected' = input as estimated, 150 visible + R reasoning tokens out, retries x1.1. Meta has no batch price, so all its phases are live.",
+ "note": "D8 sizing run (Gemini: gemini-4-hydrogen, Randall 2026-12-01): 18 copies of the test fixture stand in for the authored paraphrases (12 dev, 6 held out); candidate models from model_options.md, max_tokens 8000. 'usd' = the harness's worst case (input at chars/3, every call at max_tokens); 'expected' = input as estimated, 150 visible + R reasoning tokens out, retries x1.1. Meta has no batch price, so all its phases are live.",
  "worst_case": {
   "main": {
    "gemini": {
     "batch": true,
     "calls": 4500,
     "input_tokens_est": 4834363,
-    "model_id": "gemini-3.8-flash",
+    "model_id": "gemini-4-hydrogen",
     "output_tokens_max": 36000000,
-    "usd": 69.312886125
+    "usd": 138.62577225
    },
    "gpt": {
     "batch": true,
@@ -87,9 +87,9 @@
     "batch": true,
     "calls": 2398,
     "input_tokens_est": 2545283,
-    "model_id": "gemini-3.8-flash",
+    "model_id": "gemini-4-hydrogen",
     "output_tokens_max": 19184000,
-    "usd": 36.924481125
+    "usd": 73.84896225
    },
    "gpt": {
     "batch": true,
@@ -121,9 +121,9 @@
     "batch": false,
     "calls": 486,
     "input_tokens_est": 619683,
-    "model_id": "gemini-3.8-flash",
+    "model_id": "gemini-4-hydrogen",
     "output_tokens_max": 3888000,
-    "usd": 15.04476225
+    "usd": 30.0895245
    },
    "gpt": {
     "batch": false,

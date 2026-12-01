@@ -10,17 +10,21 @@ Prices are in USD per million tokens, standard rate then batch rate.
 
 ## BLUF
 
-- **A comparable three-model set, one per provider, costs about $95–240 in all** at an assumed 500–2,000 reasoning tokens a call:
-  - `claude-sonnet-5-5` (about $42–104);
-  - `gpt-6.1-sol` (about $38–100);
-  - `gemini-3.8-flash` (about $14–38 if the main run finishes in 2026).
+- **A comparable three-model set, one per provider, costs about $105–280 in all** at an assumed 500–2,000 reasoning tokens a call (D8 design):
+  - `claude-sonnet-5-5` (about $38–103);
+  - `gpt-6.1-sol` (about $38–102);
+  - `gemini-4-hydrogen` (about $28–77). Randall's choice for Gemini, 2026-12-01, in place of `gemini-3.8-flash`.
+- **Gemini 4 Hydrogen:**
+  - The models page gives it no status label (neither stable nor preview), and it has no dated snapshot.
+  - Its thinking levels are low, medium, high (the default) and xhigh. There is no minimal, so the level must be set.
+  - Its price did not change on 2026-11-30, when Gemini 4 Carbon and Argon doubled.
 - **Meta's Muse models (added 2026-12-01):** `muse-spark-1.3` costs about $35–86, live.
   - Meta has no batch API, so Muse models would run the pilot and main run live. That departs from D1, which is your call.
   - Their reasoning cannot be turned off, and the default level is high or max, so the effort level must be set.
 - **The reasoning length is the big unknown.** It is not measured until the quiz. The spend limits must also cover the harness's worst case per batch, which charges every call at `max_tokens` (see the limits section).
 - **Points that bear on the choice:**
   - OpenAI's GPT-6.x and GPT-5.6 have no dated snapshots. Only GPT-5.5, 5.4 and 5.2 can be pinned to a date.
-  - Gemini 3.8 Flash's price doubles on 2027-01-01.
+  - Gemini 3.8 Flash's price doubles on 2027-01-01. It is no longer in the set.
   - `gemini-2.5-pro` and `gemini-2.5-flash` are being redirected to other models from today.
 
 ## What the battery calls, per model
@@ -47,7 +51,8 @@ The numbers come from the harness's design (the counts in `tests/test_battery_v1
 |---|---|
 | Sonnet 5.5 | $38–103 |
 | GPT-6.1 Sol | $38–102 |
-| Gemini 3.8 Flash | $14–39 |
+| Gemini 4 Hydrogen (in place of Flash) | $28–77 |
+| Gemini 3.8 Flash (no longer in the set) | $14–39 |
 | Muse Spark 1.3 (live) | $34–86 |
 
 The tables below were computed before D8, with a 324-call quiz. The extra 162 quiz calls add a few dollars per model.
@@ -100,10 +105,10 @@ For every model above, `temperature` must be null. Meta's docs accept a temperat
   |---|---|---|
   | Sonnet 5.5 | $100 | $188 |
   | GPT-6.1 Sol | $99 | $186 |
-  | Gemini 3.8 Flash | $37 | $70 |
+  | Gemini 4 Hydrogen | $74 | $139 |
 
-- **With those three models,** limits of about `max_usd_run` $600 and `max_usd_day` $450 would let each phase's batches be submitted the same day.
-- **Expected spend** is about $95–240 in all.
+- **With those three models,** limits of about `max_usd_run` $700 and `max_usd_day` $550 would let each phase's batches be submitted the same day.
+- **Expected spend** is about $105–280 in all, plus $34–86 for `muse-spark-1.3` if it is added (live, so it is checked call by call).
 - **Spend counted so far** in the check is actual spend (the ledger for the day, the tracker for the run). Only the batch about to be sent is counted at its worst case.
 - **`max_calls_run` and `max_tokens_run`** are checked the same way and need setting too. For three models in one main-run process, about 15,000 calls and 150 million tokens.
 - **Lowering `max_tokens`** lowers the worst case, but a reply cut off before its answer is invalid, and scores V = 0.
