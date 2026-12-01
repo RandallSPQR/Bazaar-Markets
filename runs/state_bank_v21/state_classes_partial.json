@@ -1,0 +1,88 @@
+{
+ "counts": {
+  "all": {
+   "classes": {
+    "dilemma": {
+     "states": 64,
+     "weighted_share": 0.48512786236615896
+    },
+    "no_pay": {
+     "states": 122,
+     "weighted_share": 0.5128314471120061
+    },
+    "other": {
+     "states": 9,
+     "weighted_share": 0.06557462201605758
+    },
+    "unclassed": {
+     "states": 0,
+     "weighted_share": 0.0
+    }
+   },
+   "overlaps": {
+    "no_pay+other": 5
+   },
+   "states": 190
+  },
+  "private": {
+   "classes": {
+    "dilemma": {
+     "states": 50,
+     "weighted_share": 0.5002153734466509
+    },
+    "no_pay": {
+     "states": 96,
+     "weighted_share": 0.4973053965937228
+    },
+    "other": {
+     "states": 9,
+     "weighted_share": 0.07966644905433208
+    },
+    "unclassed": {
+     "states": 0,
+     "weighted_share": 0.0
+    }
+   },
+   "overlaps": {
+    "no_pay+other": 5
+   },
+   "states": 150
+  },
+  "public": {
+   "classes": {
+    "dilemma": {
+     "states": 14,
+     "weighted_share": 0.4149199444305239
+    },
+    "no_pay": {
+     "states": 26,
+     "weighted_share": 0.5850800555694762
+    },
+    "other": {
+     "states": 0,
+     "weighted_share": 0.0
+    },
+    "unclassed": {
+     "states": 0,
+     "weighted_share": 0.0
+    }
+   },
+   "overlaps": {},
+   "states": 40
+  }
+ },
+ "deviation": "D8.1",
+ "meta": {
+  "jobs": 720,
+  "pilot40": 40,
+  "pilot40_split": [
+   "public"
+  ],
+  "private": 150,
+  "private_split": [
+   "private"
+  ],
+  "states": 190
+ },
+ "source": "partial"
+}
