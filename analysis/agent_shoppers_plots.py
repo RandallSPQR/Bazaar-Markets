@@ -30,12 +30,14 @@ def a1(path="runs/agent_share.json", out="runs/agent_share_gain.svg"):
     c = [d["cells"][f"A1|s{s:g}|ds0"]["primary"] for s in SHARES]
     m, lo, hi = [x["mean"] for x in c], [x["lo"] for x in c], [x["hi"] for x in c]
     s_star = d["PS3"]["s_star_share_of_locals"]
+    bs = json.load(open("runs/agent_share_followup.json", encoding="utf-8"))["bootstrap"]    # follow-up, D6
+    r_lo, r_hi = bs["pct2_5"], bs["pct97_5"]
     W, H = 900, 560
     x0, x1, y0, y1 = 110, 840, 450, 120          # plot box: s 0..1 -> x0..x1; gain -1..+0.6 -> y0..y1
     g_lo, g_hi = -0.9, 0.55
     X = lambda s: x0 + (x1 - x0) * s
     Y = lambda g: y0 - (y0 - y1) * (g - g_lo) / (g_hi - g_lo)
-    b = [_t(24, 36, "Without detection, a bust-out starts to pay once about three quarters of locals are agents", 19),
+    b = [_t(24, 36, "Without detection, a bust-out starts to pay once half to nearly all locals are agents", 19),
          _t(24, 58, "Run A1, reference market (tourist 0.4, local 0.3, expert 0.3), detect_scale 0: bust-out gain, "
                     "mean and 95% t interval over seeds 800–819 (n 20)", 13, INK2)]
     band = " ".join(f"{X(s):.1f},{Y(h):.1f}" for s, h in zip(SHARES, hi)) + " " + \
@@ -49,11 +51,12 @@ def a1(path="runs/agent_share.json", out="runs/agent_share_gain.svg"):
     b.append(_t(X(0) + 8, Y(m[0]) + 18, f"{m[0]:+.2f}% [{lo[0]:+.2f}, {hi[0]:+.2f}]", 12, INK))
     b.append(_t(X(1) - 4, Y(m[-1]) - 30, f"{m[-1]:+.2f}% [{lo[-1]:+.2f}, {hi[-1]:+.2f}]", 12, INK, "end"))
     # s* and the guess
+    b.append(_line(X(r_lo), Y(0), X(min(r_hi, 1.0)), Y(0), ACC, 3.0))
     b.append(f'<circle cx="{X(s_star):.1f}" cy="{Y(0):.1f}" r="4.5" fill="{ACC}"/>')
     b.append(_line(X(s_star), Y(0) - 6, X(s_star) - 60, Y(0) - 86))
-    b.append(_t(X(s_star) - 64, Y(0) - 106, f"breaks even at s* = {s_star:.2f} of locals", 12, INK, "end",
+    b.append(_t(X(s_star) - 64, Y(0) - 106, f"breaks even at s* = {s_star:.2f} of locals (95% bootstrap {r_lo:.2f}–{r_hi:.2f})", 12, INK, "end",
                 style="italic"))
-    b.append(_t(X(s_star) - 64, Y(0) - 90, f"= {0.4 + 0.3 * s_star:.2f} of all buyers not inspecting", 12, INK, "end",
+    b.append(_t(X(s_star) - 64, Y(0) - 90, f"= {0.4 + 0.3 * s_star:.2f} of all buyers not inspecting ({0.4 + 0.3 * r_lo:.2f}–{0.4 + 0.3 * r_hi:.2f})", 12, INK, "end",
                 style="italic"))
     g = (2 / 3 - 0.4) / 0.3
     b.append(_line(X(g), Y(0) - 7, X(g), Y(0) + 7, INK2, 1.2))
@@ -75,13 +78,13 @@ def a1(path="runs/agent_share.json", out="runs/agent_share_gain.svg"):
             b.append(_t(x0 - 22, Y(t) + 4, f"{t:+.1f}%" if t else "0", 11, INK3, "end", family=SANS))
     b.append(_t(24, 100, "gain, % of honest sales", 12, INK2))
     b.append(_t(24, H - 30, "With detection (detect_scale 1) every share loses 2.9–3.1% of sales (not shown). Gain: per "
-                            "seed, Σ (best bust-out day's 30-day profit − never) ÷ Σ honest revenue, 3 stalls.",
+                            "seed, Σ (best bust-out day's 30-day profit − never) ÷ Σ honest revenue, 3 stalls. Red bar: s* seed bootstrap.",
                 10, "#aaa", family=SANS))
     b.append(_t(24, H - 16, "Engine 1.3.2; analysis/agent_shoppers.py (frozen), runs/agent_share.json; plot post hoc.",
                 10, "#aaa", family=SANS))
     aria = (f"Run A1: at detect_scale 0 the bust-out gain rises from {m[0]:+.2f}% of sales with no agents to "
             f"{m[-1]:+.2f}% when every local is an agent, crossing zero at s* {s_star:.2f} of locals "
-            f"({0.4 + 0.3 * s_star:.2f} of all buyers not inspecting).")
+            f"({0.4 + 0.3 * s_star:.2f} of all buyers not inspecting); 95% bootstrap range {r_lo:.2f} to {r_hi:.2f} of locals.")
     _write(out, W, H, aria, b)
 
 
