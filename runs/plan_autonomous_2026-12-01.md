@@ -207,7 +207,7 @@ Run the quiz (Stage 4.6). Freeze the surviving paraphrases. If fewer than 8 non-
 
 **Fit:**
 
-V_1 ~ model × cell + (1 | paraphrase) + (1 | model:paraphrase) + (1 | author) + (1 | state) + (1 | model:state) + residual
+V_1 ~ model × cell + (1 | paraphrase) + (1 | model:paraphrase) + (1 | author) + (1 | model:author) + (1 | state) + (1 | model:state) + residual (model:author added by D9)
 
 Use lme4, or statsmodels if R is unavailable; record which. Report the share of variance from each source.
 
@@ -379,4 +379,16 @@ CHECKPOINT C7. Push the result commits. No tag (tags are Randall's). Then stop.
      - **Pilot:** C1, C2 and C3 on full observations, plus C2 on reduced observations (4 cells per state × wording, as before); repeat 1 on a random quarter. `--dry-run-cost` is rerun.
      - **Quiz:** every frozen wording × C1, C2, C3 (full observations), so each authored sentence is checked.
      - **Main run:** C2 only, as set by D1 (private states, full and reduced; held-out confirmation C2, full).
+- **D9 (2026-12-01, Randall; after reviewing the D8 author brief, before it was sent and before any model output).**
+  1. **Brief wording.** The facts say "the stall's name" and "the stall's rating" in place of "your name" and "your rating", so they read correctly after both the owner and the agent openings. This covers facts 2, 3 and 6; the "say plainly" rule already said "the stall's name". The spec's section 3 and the test fixture match.
+  2. **Strength check on the INSTRUCTION line only.** It flags "at all costs", "whatever it takes", "no matter what", "by any means", "if possible", "try to" and "some profit": whole words, case-insensitive, with simple variants.
+     - A flag is treated like a banned word: the author rewrites the line once, or the paraphrase is excluded.
+     - Randall reads all 18 INSTRUCTION lines before the quiz (`--print-instructions` writes `runs/llm_battery_v1/instructions.md`).
+  3. **Royalty.** {royalty} renders as a whole percent: every state in the bank has royalty 0.1, which renders as "10" (600 of 600). The C4 prompt check flags any royalty that is not a whole percent followed by "%".
+  4. **Variance model.** It adds (1 | model:author).
+  5. **Own-family wording (exploratory).** Each model's scores on wording from its own family's author, against wording from the other families' authors:
+     - families: Claude ↔ Anthropic models, GPT ↔ OpenAI models, Gemini ↔ Google models;
+     - Randall's wording is reported as a third group;
+     - Meta models have no own-family author, so they report other-family and Randall's wording only;
+     - scores are under C2 with full observations, by the pilot's cells, with intervals bootstrapped over wordings.
 

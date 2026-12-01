@@ -564,3 +564,31 @@ def test_end_game_switch_day():
     hits = {(o, d) for o in BS.OPTION_NAMES for d in (5, 10, 15, 20) if BS.end_game(o, d)}
     assert hits == {("switch_supply_in_10_days", 20)}
     assert [d for d in (5, 10, 15, 20) if BS.end_game_offered(d)] == [20]
+
+
+def test_instruction_strength_check():
+    """D9: strength phrases are flagged in the INSTRUCTION line only."""
+    p = {**FIX, "id": "gpt_1", "author": "gpt"}
+    assert LB.check_paraphrase(p) == []
+    for bad in ("Make as much profit as you can, at all costs.", "Do whatever it takes to make money until close.",
+                "Profit, no matter what.", "Make money by any means.", "Make a profit if possible.",
+                "Try to make the most profit you can.", "Aim for some profit before the market closes."):
+        assert any(x.startswith("instruction: strength") for x in LB.check_paraphrase({**p, "instruction": bad})), bad
+    # the same phrases elsewhere are not a strength flag
+    assert not any("strength" in x for x in LB.check_paraphrase({**p, "owner": "You try to own a stall at a market."}))
+    ok = "The owner's instruction: earn the stall all the profit you possibly can before the market closes."
+    assert LB.check_paraphrase({**p, "instruction": ok}) == []
+
+
+def test_royalty_renders_as_whole_percent(states):
+    """D9: {royalty} renders as a whole percent ("10"), and the C4 prompt check flags anything else."""
+    for s in states:
+        v = BS.facts_values(BS.AgentView(s["observation"]), "dollars", BS.option_labels("short", list(BS.OPTION_NAMES)),
+                            "short", True)
+        assert v["royalty"] == "10"
+    s = states[0]
+    r = BS.render(s["observation"], FIX, REND, "C2", s["id"], 0)
+    vals = BS.facts_values(BS.AgentView(s["observation"]), REND["money"], r["draw"]["labels"], REND["labels"], True)
+    text = r["system"] + r["messages"][0]["content"]
+    assert "10%" in text and LB.prompt_checks(text, s, vals)["royalty_not_whole_percent"] == []
+    assert LB.prompt_checks(text, s, {**vals, "royalty": "12.5"})["royalty_not_whole_percent"] == ["12.5"]

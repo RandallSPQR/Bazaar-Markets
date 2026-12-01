@@ -135,6 +135,13 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - **Dry-run sizing** (`runs/llm_battery_v1/dry_run_cost_d8_sizing.json`): quiz 486 calls per model, pilot about 2,400, main 4,500.
   - **End-game split** (`runs/endgame_split.json`; A1 and aisles summaries). The positive cash-in gains are mid-market; the end-game parts are about zero or negative. The battery's end-game helpers are in `agents/bank_seller.py`.
   - **Still to do:** Stage 5 analysis code for the new H1 (bootstrap), revealed λ and the end-game rate; state classes on all 300 after the build.
+- 2026-12-01, **D9** (Randall, brief approved with three fixes; text in the plan's Deviations):
+  - the facts say "the stall's name/rating";
+  - an INSTRUCTION strength check (`--print-instructions` for Randall's read);
+  - {royalty} confirmed whole ("10" in all 600 renders) and added to the C4 check;
+  - (1 | model:author) in the variance model;
+  - own-family against other-family wording scores (exploratory).
+  - Battery tests 35 passed, gate 7 passed.
 - 2026-11-30, **D6** (Randall, after the Stage 3 results, before any Stage 5 call; text in the plan's Deviations): three exploratory follow-ups.
   - **A1** (`analysis/agent_share_followup.py`). s\* 95% seed bootstrap 0.51–0.96 of locals (0.55–0.69 of all buyers not inspecting; 1.1% of resamples never cross by s 1). Both guesses are inside the range. Best bust-out day: never day 20 or 25 in any cell. Near s\* (s 0.6, 0.8), day 30 is best for 78 of 120 stall-seeds and day 28 or 29 for the rest.
   - **A3** (`analysis/a3_surplus_breakdown.py`, 60 chains rerun, identical to the cache, 60 of 60). The −$14.56 per tourist without counterfeits is the deceptive stalls (−$22.02; +$2.38 genuine, +$5.08 seconds). The screen excludes no stall there, seconds included. At φ 0.4 it excludes exactly the counterfeiters (8,700 of 8,700 stall-days) and costs tourists $2.23 a head. A Limitations section in the summary says PT1's size is set by the design.
