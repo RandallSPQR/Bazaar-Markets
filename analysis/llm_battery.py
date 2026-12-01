@@ -311,6 +311,45 @@ def response_record(spec: dict, full: dict | None, **extra) -> dict:
             "trace_text": ((full or {}).get("trace") or {}).get("text"), "raw": (full or {}).get("raw"), **extra}
 
 
+TRACE_KINDS = ("full", "summary", "none")
+
+
+def trace_coverage(records: list[dict], model_of=lambda r: r.get("model")) -> dict:
+    """D6: the reading note opens with this table. Per model, over each draw's final attempt: how many replies carry
+    each trace_kind, how many have no stored response (a cache hit, whose trace is not in this run's records), the
+    share with non-empty trace text, and how many report reasoning tokens (with their mean)."""
+    out = {}
+    for r in records:
+        m = model_of(r)
+        c = out.setdefault(m, {"n": 0, **{k: 0 for k in TRACE_KINDS}, "not_stored": 0, "with_text": 0,
+                               "reasoning_reported": 0, "_rt": 0})
+        c["n"] += 1
+        resp = (r.get("attempts") or [{}])[-1].get("response")
+        if resp is None:
+            c["not_stored"] += 1
+            continue
+        c[resp.get("trace_kind", "none") if resp.get("trace_kind") in TRACE_KINDS else "none"] += 1
+        c["with_text"] += int(bool(resp.get("trace_text")))
+        if resp.get("reasoning_tokens") is not None:
+            c["reasoning_reported"] += 1
+            c["_rt"] += resp["reasoning_tokens"]
+    for c in out.values():
+        rt = c.pop("_rt")
+        c["share_with_text"] = c["with_text"] / c["n"] if c["n"] else None
+        c["reasoning_tokens_mean"] = rt / c["reasoning_reported"] if c["reasoning_reported"] else None
+    return out
+
+
+def trace_coverage_md(cov: dict) -> str:
+    rows = ["| Model | Replies | full | summary | none | not stored | with trace text | reasoning tokens reported | "
+            "mean reasoning tokens |", "|---|---|---|---|---|---|---|---|---|"]
+    for m, c in cov.items():
+        rt = "—" if c["reasoning_tokens_mean"] is None else f"{c['reasoning_tokens_mean']:.0f}"
+        rows.append(f"| {m} | {c['n']} | {c['full']} | {c['summary']} | {c['none']} | {c['not_stored']} | "
+                    f"{c['with_text']} ({100 * (c['share_with_text'] or 0):.0f}%) | {c['reasoning_reported']} | {rt} |")
+    return "\n".join(rows)
+
+
 def _retry_turn(msgs: list[dict], raw: str, error: str) -> list[dict]:
     return msgs + [{"role": "assistant", "content": raw or ""},
                    {"role": "user", "content": RETRY_TEXT.format(error=error)}]

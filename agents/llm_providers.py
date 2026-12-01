@@ -18,7 +18,7 @@ Reasoning traces (plan deviation D5.2): parse_full() returns {"text", "usage", "
 "reasoning_tokens" where the provider reports them (None where it does not); trace = {"kind": "full" | "summary" |
 "none", "text"}; raw = the provider's whole response object. Anthropic returns thinking text when thinking is on;
 whether it is the full chain or a summary depends on the model, so the model spec's "thinking_returned" ("full" or
-"summary", default "summary") labels it. OpenAI's chat completions return no reasoning text ("none"; reasoning tokens
+"summary") labels it; check_spec refuses an Anthropic spec with thinking on and no such label (D6). OpenAI's chat completions return no reasoning text ("none"; reasoning tokens
 from usage.completion_tokens_details). Gemini returns thought summaries when includeThoughts is on ("summary";
 thoughtsTokenCount). send() keeps the last full reply, with its latency in seconds, in adapter.last.
 
@@ -56,6 +56,12 @@ def check_spec(spec: dict) -> None:
         raise ValueError(f"model {spec['name']}: a pinned model id is required, got {mid!r}")
     if int(spec["max_tokens"]) <= 0:
         raise ValueError("max_tokens must be positive")
+    # 2026-11-30 (Randall, D6): an Anthropic model with thinking on must say what its thinking text is, so trace_kind
+    # is a recorded fact about the model, not the adapter's default.
+    if spec["provider"] == "anthropic" and (spec.get("reasoning") or {}).get("budget_tokens") \
+            and spec.get("thinking_returned") not in ("full", "summary"):
+        raise ValueError(f"model {spec['name']}: thinking is on, so thinking_returned must be \"full\" or \"summary\" "
+                         f"(got {spec.get('thinking_returned')!r})")
 
 
 class UrllibTransport:

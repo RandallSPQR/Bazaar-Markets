@@ -240,7 +240,7 @@ class MockT:
 
 ENV = {"ANTHROPIC_API_KEY": "sk-test-a", "OPENAI_API_KEY": "sk-test-o", "GOOGLE_API_KEY": "g-test"}
 SPEC = {"name": "A", "provider": "anthropic", "model_id": "m-1", "max_tokens": 300, "temperature": 1.0,
-        "reasoning": {"budget_tokens": 1024}}
+        "reasoning": {"budget_tokens": 1024}, "thinking_returned": "summary"}
 
 
 def test_spec_refuses_aliases():
@@ -248,6 +248,30 @@ def test_spec_refuses_aliases():
         with pytest.raises(ValueError):
             LP.check_spec({**SPEC, "model_id": bad})
     LP.check_spec(SPEC)
+
+
+def test_anthropic_thinking_needs_a_trace_label():
+    """D6: thinking on without thinking_returned is refused; thinking off needs no label."""
+    for bad in (None, "", "partial"):
+        spec = {**SPEC, "thinking_returned": bad}
+        with pytest.raises(ValueError):
+            LP.check_spec(spec)
+    LP.check_spec({k: v for k, v in SPEC.items() if k != "thinking_returned"} | {"reasoning": None})
+    LP.check_spec({**SPEC, "thinking_returned": "full"})
+
+
+def test_trace_coverage_per_model():
+    def rec(model, kind, text=None, rt=None, stored=True):
+        resp = {"trace_kind": kind, "trace_text": text, "reasoning_tokens": rt} if stored else None
+        return {"model": model, "attempts": [{"response": None}, {"response": resp}]}
+    rs = [rec("A", "summary", "t", None), rec("A", "none"), rec("A", None, stored=False),
+          rec("B", "none", None, 120), rec("B", "none", None, 80)]
+    cov = LB.trace_coverage(rs)
+    assert cov["A"] == {"n": 3, "full": 0, "summary": 1, "none": 1, "not_stored": 1, "with_text": 1,
+                        "reasoning_reported": 0, "share_with_text": 1 / 3, "reasoning_tokens_mean": None}
+    assert cov["B"]["none"] == 2 and cov["B"]["reasoning_tokens_mean"] == 100.0
+    md = LB.trace_coverage_md(cov)
+    assert md.count("\n") == 3 and "| A | 3 | 0 | 1 | 1 | 1 | 1 (33%) | 0 | — |" in md
 
 
 def test_anthropic_send_and_batch():
