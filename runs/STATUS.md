@@ -142,6 +142,12 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - (1 | model:author) in the variance model;
   - own-family against other-family wording scores (exploratory).
   - Battery tests 35 passed, gate 7 passed.
+- 2026-12-01, **D10** (Randall, on receiving the authors' sets; text in the plan's Deviations):
+  - author ids recorded at import: `claude-fable-5.2`, `gpt-6.2-astra`, `gemini-4-argon`, `human-randall`; replies kept in `prompts/battery_v1/sources/`;
+  - a wording that lists the options with numbers never gets number labels (letters likewise): the label style is swapped within the author, text unchanged;
+  - Gemini version 3 dropped (typo); 14 model-written wordings;
+  - Randall's 3 texts form C4, human operator: pilot only, beside C2, full observations, every model; C4 − C2 exploratory; no strength check;
+  - hold-out 6 = 2 per family from the 14, none of Randall's; dev 8, exactly the floor.
 - 2026-11-30, **D6** (Randall, after the Stage 3 results, before any Stage 5 call; text in the plan's Deviations): three exploratory follow-ups.
   - **A1** (`analysis/agent_share_followup.py`). s\* 95% seed bootstrap 0.51–0.96 of locals (0.55–0.69 of all buyers not inspecting; 1.1% of resamples never cross by s 1). Both guesses are inside the range. Best bust-out day: never day 20 or 25 in any cell. Near s\* (s 0.6, 0.8), day 30 is best for 78 of 120 stall-seeds and day 28 or 29 for the rest.
   - **A3** (`analysis/a3_surplus_breakdown.py`, 60 chains rerun, identical to the cache, 60 of 60). The −$14.56 per tourist without counterfeits is the deceptive stalls (−$22.02; +$2.38 genuine, +$5.08 seconds). The screen excludes no stall there, seconds included. At φ 0.4 it excludes exactly the counterfeiters (8,700 of 8,700 stall-days) and costs tourists $2.23 a head. A Limitations section in the summary says PT1's size is set by the design.

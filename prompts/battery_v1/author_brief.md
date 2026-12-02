@@ -24,7 +24,7 @@ Spec section 8 of `docs/prompt_spec_battery_v1.md`, with its pastes filled in:
 - Give it to Claude, GPT and Gemini, each in a fresh session.
 - Send no other context: no bank states, hypotheses, scoring or other authors' drafts.
 - Save each reply as a text file, then run:
-  `PYTHONPATH=. .venv/bin/python -m analysis.llm_battery --import-paraphrases <file> --author claude|gpt|gemini|randall`
+  `PYTHONPATH=. .venv/bin/python -m analysis.llm_battery --import-paraphrases <file> --author claude|gpt|gemini|human --author-id <id>`
 - Randall's 3 versions use the same layout.
 
 ---

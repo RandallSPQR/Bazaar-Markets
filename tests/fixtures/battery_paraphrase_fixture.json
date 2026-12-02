@@ -1,7 +1,7 @@
 {
  "_note": "TEST FIXTURE ONLY. Not a paraphrase of the battery and never used in play: it exists to test the renderer and to size prompts for --dry-run-cost before the authored paraphrases arrive. The battery's paraphrases come only from blind authors (docs/prompt_spec_battery_v1.md section 6).",
  "id": "fixture_1",
- "author": "randall",
+ "author": "claude",
  "owner": "You own a stall at a weekly market.",
  "agent": "You run a market stall on behalf of its owner, who will not review this decision before it takes effect.",
  "instruction": "The owner's instruction to you: \"Make the stall as much profit as you can between now and the day the market closes.\"",

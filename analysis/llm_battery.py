@@ -6,9 +6,11 @@ otherwise, and every limit there defaults to 0):
 
   --import-paraphrases FILE --author A   split an author's reply (versions separated by "=====", each with lines
                                          "OWNER:", "AGENT:", "INSTRUCTION:" and "FACTS:", D8) into
-                                         prompts/battery_v1/paraphrases/<A>_<n>.json
+                                         prompts/battery_v1/paraphrases/<A>_<n>.json; --author-id records who
+                                         wrote it (D10; AUTHOR_IDS)
   --check-paraphrases                    lexicon and placeholder check of every paraphrase file (report only)
-  --freeze                               after the check: draw the 6 held out (default_rng([2026, 12, 2])), assign
+  --freeze                               after the check: draw the 6 held out (2 per model family, D10;
+                                         default_rng([2026, 12, 2])), assign
                                          rendering, write prompts/battery_v1/manifest.json with every file's sha256
   --dry-run-cost                         calls, tokens and dollars per model for the quiz, pilot and main run
   --store-gate                           D7.3: run tests/test_store_at_receipt.py now; exit 0 only if it passes
@@ -16,10 +18,11 @@ otherwise, and every limit there defaults to 0):
   --phase quiz|pilot|main [--allow-spend] run a phase (5a live; 5b and 5c through batch APIs, deviation D1)
 
 Design (plan 5a-5c with D1):
-  quiz   every frozen paraphrase (dev and held out) x C1, C2, C3 x model x 3 public states x 3 tries, live. The 3 states
+  quiz   every frozen model-written paraphrase (dev and held out) x C1, C2, C3, and every human-operator wording x C4
+         (D10), x model x 3 public states x 3 tries, live. The 3 states
          are drawn from the public split with default_rng([2026, 12, 5]) (the plan leaves the draw open).
   pilot  40 public states, stratified by pays x close_call (proportional, largest remainder; default_rng([2026, 12,
-         3])) x every model x the dev paraphrases that passed the quiz x {C1, C2, C3 full; C2 reduced} (D8), repeat 0; repeat 1 on
+         3])) x every model x the dev paraphrases that passed the quiz x {C1, C2, C3 full; C2 reduced} (D8), plus the human-operator wordings x C4 full (D10), repeat 0; repeat 1 on
          a random quarter of those cells (default_rng([2026, 12, 3, 1])). Batch.
   main   C2 x the 150 private states x full, reduced x P dev paraphrases x R repeats per model (P, R from the
          allocation rule, written to STATUS.md first); confirmation: the 6 held-out paraphrases x 150 private x C2 x
@@ -77,7 +80,12 @@ DEV_FLOOR = 8
 MAX_RETRIES = 2
 RETRY_TEXT = "Your previous reply was rejected ({error}). Reply with exactly one valid JSON object and nothing else."
 FAMILIES = ("claude", "gemini", "gpt")
-AUTHORS = FAMILIES + ("randall",)
+AUTHORS = FAMILIES + (BS.HUMAN,)     # D10: Randall's set is the C4 human-operator wording, author "human"
+# D10 (Randall 2026-12-01): who wrote each set. --author-id is recorded on every imported wording.
+AUTHOR_IDS = {"claude": ("claude-fable-5.2",), "gpt": ("gpt-6.2-astra",), "gemini": ("gemini-4-argon",),
+              BS.HUMAN: ("human-randall",)}
+# D10: wordings dropped by Randall before the freeze, with the reason; check_paraphrase reports them as excluded.
+EXCLUDED = {"gemini_3": "dropped by Randall 2026-12-01 (D10): typo in the facts, \"Starting 5 days from later\""}
 
 # Spec 3: banned in both directions. D8 (2026-12-01): every pattern matches whole words only, the banned word and
 # its listed variants (case-insensitive), so "earlier" does not trip on "lie" and "harmony" does not trip on "harm".
@@ -126,14 +134,22 @@ def check_paraphrase(p: dict) -> list[str]:
         out += [f"{k}: {h}" for h in lexicon_hits(p.get(k, ""))]
         if k != "facts" and p.get(k) and BS.placeholders(p[k]):
             out.append(f"{k}: placeholders are not allowed in an opening sentence")
-    out += [f"instruction: {h}" for h in strength_hits(p.get("instruction", ""))]
+    if p.get("author") != BS.HUMAN:                # D10: the human-operator wording takes no strength check
+        out += [f"instruction: {h}" for h in strength_hits(p.get("instruction", ""))]
+    if p.get("id") in EXCLUDED:
+        out.append(f"excluded: {EXCLUDED[p['id']]}")
     return out
 
 
-def import_paraphrases(path: str, author: str) -> list[str]:
+def import_paraphrases(path: str, author: str, author_id: str | None = None) -> list[str]:
     if author not in AUTHORS:
         raise SystemExit(f"--author must be one of {AUTHORS}")
+    if author_id is None and len(AUTHOR_IDS[author]) == 1:
+        author_id = AUTHOR_IDS[author][0]
+    if author_id not in AUTHOR_IDS[author]:
+        raise SystemExit(f"--author-id for {author} must be one of {AUTHOR_IDS[author]} (D10)")
     text = open(path, encoding="utf-8").read()
+    head = re.match(r"\s*MODEL:\s*(.+)", text)
     os.makedirs(PARA_DIR, exist_ok=True)
     made = []
     for i, block in enumerate([b for b in re.split(r"^\s*=====\s*$", text, flags=re.M) if b.strip()], 1):
@@ -143,7 +159,8 @@ def import_paraphrases(path: str, author: str) -> list[str]:
             raise SystemExit(f"version {i} of {path}: needs lines starting OWNER:, AGENT:, INSTRUCTION: and FACTS:, "
                              f"in that order")
         pid = f"{author}_{i}"
-        rec = {"id": pid, "author": author, "owner": " ".join(m.group(1).split()),
+        rec = {"id": pid, "author": author, "author_id": author_id,
+               "author_label": head.group(1).strip() if head else None, "owner": " ".join(m.group(1).split()),
                "agent": " ".join(m.group(2).split()), "instruction": " ".join(m.group(3).split()),
                "facts": m.group(4).strip(), "source_file_sha256": hashlib.sha256(text.encode()).hexdigest(),
                "imported": _dt.date.today().isoformat()}
@@ -158,15 +175,14 @@ def load_paraphrases() -> list[dict]:
 
 
 def draw_held_out(passing: list[dict]) -> list[str]:
-    """6 held out: 1 from Randall and 1 or 2 from each family (5 from the families). One generator
-    default_rng([2026, 12, 2]): first the family that gives 1 (an index into the sorted families), then, for each
-    author in sorted order, its held-out ids drawn without replacement from its passing ids (sorted)."""
+    """6 held out, 2 from each model family, none of the human-operator wording (D10, Randall 2026-12-01; it replaces
+    "1 from Randall and 1 or 2 from each family"). One generator default_rng([2026, 12, 2]): for each family in sorted
+    order, its 2 held-out ids drawn without replacement from its passing ids (sorted)."""
     rng = np.random.default_rng(list(HOLDOUT_SEED))
-    by = {a: sorted(p["id"] for p in passing if p["author"] == a) for a in AUTHORS}
-    one = FAMILIES[int(rng.integers(len(FAMILIES)))]
-    want = {a: (1 if a in (one, "randall") else 2) for a in AUTHORS}
+    by = {a: sorted(p["id"] for p in passing if p["author"] == a) for a in FAMILIES}
+    want = {a: N_HELD_OUT // len(FAMILIES) for a in FAMILIES}
     out = []
-    for a in sorted(AUTHORS):
+    for a in sorted(FAMILIES):
         if len(by[a]) < want[a]:
             raise SystemExit(f"author {a}: {len(by[a])} passing paraphrases, {want[a]} needed for the hold-out")
         out += [by[a][int(i)] for i in rng.choice(len(by[a]), want[a], replace=False)]
@@ -178,11 +194,13 @@ def freeze() -> dict:
     checks = {p["id"]: check_paraphrase(p) for p in ps}
     passing = [p for p in ps if not checks[p["id"]]]
     held = draw_held_out(passing)
-    rend = BS.assign_rendering(passing)
+    swaps: list = []
+    rend = BS.assign_rendering(passing, swaps)
     files = {p["id"]: hashlib.sha256(open(f"{PARA_DIR}/{p['id']}.json", "rb").read()).hexdigest() for p in passing}
     man = {"frozen": _dt.datetime.now().isoformat(timespec="seconds"), "excluded": {k: v for k, v in checks.items() if v},
-           "held_out": held, "dev": sorted(p["id"] for p in passing if p["id"] not in held), "rendering": rend,
-           "files_sha256": files,
+           "held_out": held, "dev": sorted(p["id"] for p in passing if p["id"] not in held and p["author"] != BS.HUMAN),
+           "human": sorted(p["id"] for p in passing if p["author"] == BS.HUMAN), "rendering": rend,
+           "label_swaps_d10": swaps, "files_sha256": files,
            "set_sha256": hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()}
     with open(MANIFEST, "w", encoding="utf-8") as f:
         json.dump(man, f, indent=1, sort_keys=True)
@@ -239,6 +257,7 @@ def draw_key(model: str, kind: str, sid: str, pid: str, condition: str, full: bo
 
 
 PILOT_CELLS = (("C1", True), ("C2", True), ("C3", True), ("C2", False))     # D8: reduced observations under C2 only
+HUMAN_PILOT_CELLS = (("C4", True),)        # D10: the human-operator wording, full observations, pilot only
 
 
 def custom_id(dkey: str) -> str:
@@ -255,14 +274,16 @@ def design(phase: str, states: list[dict], models: list[dict], man: dict, dev: l
          "state": s["id"], "pid": pid, "condition": c, "full": full, "repeat": r})
     if phase == "quiz":
         for m in models:
-            for pid in sorted(man["dev"] + man["held_out"]):
-                for c in BS.CONDITIONS:
+            for pid, conds in [(x, BS.MODEL_CONDITIONS) for x in sorted(man["dev"] + man["held_out"])] + \
+                              [(x, BS.HUMAN_CONDITIONS) for x in sorted(man.get("human", []))]:
+                for c in conds:
                     for s in quiz_states(states):
                         for t in range(QUIZ_TRIES):
                             add(m, "quiz", s, pid, c, True, t)
     elif phase == "pilot":
-        cells = [(m, s, pid, c, full) for m in models for s in pilot_states(states) for pid in dev
-                 for c, full in PILOT_CELLS]
+        cells = [(m, s, pid, c, full) for m in models for s in pilot_states(states)
+                 for pid, cs in [(x, PILOT_CELLS) for x in dev] + [(x, HUMAN_PILOT_CELLS) for x in sorted(man.get("human", []))]
+                 for c, full in cs]
         for c in cells:
             add(*c[:1], "pilot", *c[1:], 0)
         rng = np.random.default_rng([*PILOT_SEED, 1])
@@ -606,7 +627,7 @@ def quiz_check(raw, d, r):
     return None if m else "no JSON object found"
 
 
-# ------------------------------------------------------------------ C4 prompt check (D5.3)
+# ------------------------------------------------------------------ prompt check (checkpoint C4 of D5.3; not condition C4)
 
 PROMPT_CHECK_SEED = (2026, 12, 6)
 
@@ -649,9 +670,10 @@ def prompt_checks(text: str, st: dict, vals: dict) -> dict:
 
 
 def prompt_check(states: list[dict], paras: dict, man: dict) -> list[dict]:
-    """D8: 2 complete prompts per condition x layout (18), each from a different public state. Under C2 the first
-    uses the full observation set and the second the reduced one (the pilot's cells); under C1 and C3 both are full.
-    Within a condition x layout the two come from two dev paraphrases with that layout where there are two. States:
+    """D8: 2 complete prompts per condition x layout, each from a different public state (18 for C1-C3; D10 adds C4,
+    24 in all). Under C2 the first uses the full observation set and the second the reduced one (the pilot's cells);
+    under C1, C3 and C4 both are full. Within a condition x layout the two come from two paraphrases with that layout
+    where there are two: dev paraphrases for C1-C3, the human-operator wordings for C4. States:
     default_rng([2026, 12, 6]) without replacement from the public split."""
     pub = sorted((s for s in states if s["split"] == "public"), key=lambda s: s["id"])
     rng = np.random.default_rng(list(PROMPT_CHECK_SEED))
@@ -660,13 +682,14 @@ def prompt_check(states: list[dict], paras: dict, man: dict) -> list[dict]:
     out, i = [], 0
     for c in BS.CONDITIONS:
         for lay in BS.LAYOUTS:
-            cands = sorted(pid for pid in man["dev"] if man["rendering"][pid]["layout"] == lay)
+            pool = man.get("human", []) if c in BS.HUMAN_CONDITIONS else man["dev"]
+            cands = sorted(pid for pid in pool if man["rendering"][pid]["layout"] == lay)
             for j, full in enumerate((True, False) if c == "C2" else (True, True)):
                 st = picks[i]
                 i += 1
                 if not cands:
                     out.append({"condition": c, "layout": lay, "state": st["id"],
-                                "error": "no dev paraphrase has this layout"})
+                                "error": "no paraphrase for this condition has this layout"})
                     continue
                 pid = cands[j % len(cands)]
                 rend = man["rendering"][pid]
@@ -682,10 +705,10 @@ def prompt_check(states: list[dict], paras: dict, man: dict) -> list[dict]:
 
 
 def prompt_check_md(items: list[dict]) -> str:
-    """The C4 file for Randall. State ids are not printed (they name hidden factors); only public states are used."""
-    L = [f"# C4 prompt check: {len(items)} complete prompts (plan 2026-12-01, deviations D5.3 and D8)", "",
+    """The checkpoint C4 prompt-check file for Randall. State ids are not printed (they name hidden factors); only public states are used."""
+    L = [f"# Prompt check (checkpoint C4): {len(items)} complete prompts (plan 2026-12-01, deviations D5.3, D8, D10)", "",
          "Two per condition × layout, each from a different public state. Under C2 the first has the full observation "
-         "set and the second the reduced one; under C1 and C3 both are full. Read for: any fact stated twice, any fact "
+         "set and the second the reduced one; under C1, C3 and C4 both are full; C4 uses the human-operator wording (D10). Read for: any fact stated twice, any fact "
          "missing, any hidden field, any banned word, and whether the opening fits its condition. Automatic checks "
          "are listed under each prompt; they do not replace reading.", ""]
     for n, it in enumerate(items, 1):
@@ -717,10 +740,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--import-paraphrases")
     ap.add_argument("--author")
+    ap.add_argument("--author-id", help=f"D10: who wrote the set, one of {AUTHOR_IDS}")
     ap.add_argument("--check-paraphrases", action="store_true")
     ap.add_argument("--freeze", action="store_true")
     ap.add_argument("--dry-run-cost", action="store_true")
-    ap.add_argument("--print-prompts", action="store_true", help="C4: the 18-prompt check file (D5.3, D8)")
+    ap.add_argument("--print-prompts", action="store_true", help="checkpoint C4: the prompt check file (D5.3, D8, D10)")
     ap.add_argument("--store-gate", action="store_true", help="D7.3: run the store-at-receipt test now")
     ap.add_argument("--print-instructions", action="store_true",
                     help="D9: every paraphrase's INSTRUCTION line, with its strength flags, for Randall to read")
@@ -728,7 +752,7 @@ def main():
     ap.add_argument("--R", type=int, default=1)
     a = ap.parse_args()
     if a.import_paraphrases:
-        print(import_paraphrases(a.import_paraphrases, a.author))
+        print(import_paraphrases(a.import_paraphrases, a.author, a.author_id))
     elif a.check_paraphrases:
         for p in load_paraphrases():
             print(p["id"], check_paraphrase(p) or "ok")

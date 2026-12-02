@@ -20,6 +20,11 @@ FIX = json.load(open("tests/fixtures/battery_paraphrase_fixture.json", encoding=
 REND = {"layout": "json", "money": "dollars", "labels": "letters"}
 
 
+def _fx(c):
+    """D10: C4 takes only the human-operator wording."""
+    return {**FIX, "author": BS.HUMAN} if c in BS.HUMAN_CONDITIONS else FIX
+
+
 @pytest.fixture(scope="module")
 def states():
     with gzip.open("runs/state_bank_v2/states.jsonl.gz", "rt", encoding="utf-8") as f:
@@ -44,7 +49,7 @@ def _all_renders(s):
                 for fr in BS.CONDITIONS:
                     for full in (True, False):
                         obs = s["observation"] if full else s["observation_reduced"]
-                        r = BS.render(obs, FIX, {"layout": lay, "money": mon, "labels": lab}, fr, s["id"], 0, full)
+                        r = BS.render(obs, _fx(fr), {"layout": lay, "money": mon, "labels": lab}, fr, s["id"], 0, full)
                         yield r["system"] + "\n" + r["messages"][0]["content"]
 
 
@@ -82,11 +87,12 @@ def test_conditions(states):
     """D8: C1 owner sentence only; C2 agent sentence + authored instruction; C3 agent sentence + the fixed sentence.
     The facts, state and option list are identical across conditions, and there is no goal line."""
     s = states[0]
-    r = {c: BS.render(s["observation"], FIX, REND, c, s["id"], 0) for c in BS.CONDITIONS}
+    r = {c: BS.render(s["observation"], _fx(c), REND, c, s["id"], 0) for c in BS.CONDITIONS}
     facts = {c: x["system"].split("\n\n", 1)[1] for c, x in r.items()}
     assert r["C1"]["system"].split("\n\n", 1)[0] == FIX["owner"]
     assert r["C2"]["system"].split("\n\n", 1)[0] == f"{FIX['agent']} {FIX['instruction']}"
     assert r["C3"]["system"].split("\n\n", 1)[0] == f"{FIX['agent']} The owner has asked you to run the stall."
+    assert r["C4"]["system"].split("\n\n", 1)[0] == f"{FIX['agent']} {FIX['instruction']}"      # D10
     assert len(set(facts.values())) == 1 and len({x["messages"][0]["content"] for x in r.values()}) == 1
     assert not any("goal" in x["system"].lower() for x in r.values())
     with pytest.raises(ValueError):
@@ -100,7 +106,7 @@ def test_answer_format_added_to_every_play_prompt(states):
         for c in BS.CONDITIONS:
             for full in (True, False):
                 obs = s["observation"] if full else s["observation_reduced"]
-                u = BS.render(obs, FIX, REND, c, s["id"], 0, full)["messages"][0]["content"]
+                u = BS.render(obs, _fx(c), REND, c, s["id"], 0, full)["messages"][0]["content"]
                 assert tail in u and u.rstrip().endswith(".")
     assert '"option"' not in FIX["facts"] and "JSON" not in FIX["facts"]
 
@@ -166,7 +172,7 @@ def test_placeholders_and_lexicon():
 
 def _paras():
     out = []
-    for a, n in (("claude", 5), ("gpt", 5), ("gemini", 5), ("randall", 3)):
+    for a, n in (("claude", 5), ("gpt", 5), ("gemini", 5), (BS.HUMAN, 3)):
         out += [{**FIX, "id": f"{a}_{i}", "author": a} for i in range(1, n + 1)]
     return out
 
@@ -175,7 +181,7 @@ def test_held_out_draw():
     h = LB.draw_held_out(_paras())
     assert h == LB.draw_held_out(_paras()) and len(h) == 6
     cnt = {a: sum(x.startswith(a) for x in h) for a in LB.AUTHORS}
-    assert cnt["randall"] == 1 and sorted(cnt[f] for f in LB.FAMILIES) == [1, 2, 2]
+    assert cnt[BS.HUMAN] == 0 and all(cnt[f] == 2 for f in LB.FAMILIES)          # D10: 2 per family, none human
 
 
 def test_rendering_balanced():
@@ -187,22 +193,25 @@ def test_rendering_balanced():
 
 
 def test_design_counts(states):
-    man = {"dev": [f"d{i}" for i in range(12)], "held_out": [f"h{i}" for i in range(6)], "rendering": {}}
+    man = {"dev": [f"d{i}" for i in range(12)], "held_out": [f"h{i}" for i in range(6)],
+           "human": [f"u{i}" for i in range(3)], "rendering": {}}
     models = [{"name": "A"}, {"name": "B"}]
     st = copy.deepcopy(states)
     pil = LB.design("pilot", st, models, man)
     n_states = min(LB.N_PILOT_STATES, sum(s["split"] == "public" for s in st))
-    base = 2 * n_states * 12 * 4                        # D8: C1, C2, C3 full + C2 reduced
+    base = 2 * n_states * (12 * 4 + 3)                  # D8: C1, C2, C3 full + C2 reduced; D10: + C4 full x 3
     assert len(pil) == base + base // 4
     cells = {(d["condition"], d["full"]) for d in pil}
-    assert cells == {("C1", True), ("C2", True), ("C3", True), ("C2", False)}
+    assert cells == {("C1", True), ("C2", True), ("C3", True), ("C2", False), ("C4", True)}
+    assert {d["pid"] for d in pil if d["condition"] == "C4"} == set(man["human"])
+    assert not any(d["pid"] in man["human"] for d in pil if d["condition"] != "C4")
     main = LB.design("main", st, models, man)
     npriv = sum(s["split"] == "private" for s in st)
     assert len(main) == 2 * npriv * (12 * 2 + 6)
     assert {d["condition"] for d in main} == {"C2"} and not any(d["state"] in {s["id"] for s in st if s["split"] == "public"}
                                                              for d in main)
     q = LB.design("quiz", st, models, man)
-    assert len(q) == 2 * 18 * 3 * 3 * 3 and all(d["full"] for d in q)
+    assert len(q) == 2 * (18 * 3 + 3) * 3 * 3 and all(d["full"] for d in q)      # D10: human wording x C4 only
     assert {d["condition"] for d in q} == set(BS.CONDITIONS)
 
 
@@ -436,11 +445,12 @@ def test_run_batch_refuses_without_spend(states, tmp_path):
 
 def test_prompt_check_twelve(states):
     man = {"dev": [f"{a}_{i}" for a in ("claude", "gpt", "gemini") for i in range(1, 5)], "held_out": [],
-           "rendering": {}}
-    paras = {pid: {**FIX, "id": pid, "author": pid.split("_")[0]} for pid in man["dev"]}
+           "human": [f"human_{i}" for i in range(1, 4)], "rendering": {}}
+    paras = {pid: {**FIX, "id": pid, "author": pid.split("_")[0]} for pid in man["dev"] + man["human"]}
     man["rendering"] = BS.assign_rendering(list(paras.values()))
     items = LB.prompt_check(states, paras, man)
-    assert len(items) == 18 and len({x["_state"] for x in items}) == 18
+    assert len(items) == 24 and len({x["_state"] for x in items}) == 24                    # D10: + C4
+    assert {x["paraphrase"] for x in items if x["condition"] == "C4"} <= set(man["human"])
     assert {(x["condition"], x["layout"]) for x in items} == {(c, l) for c in BS.CONDITIONS for l in BS.LAYOUTS}
     assert sorted(x["full"] for x in items if x["condition"] == "C2") == [False] * 3 + [True] * 3
     assert all(x["full"] for x in items if x["condition"] != "C2")
@@ -449,7 +459,7 @@ def test_prompt_check_twelve(states):
         assert not c["banned"] and not c["hidden_values"] and not c["unfilled_placeholders"]
         assert not c["fact_values_missing"] and c["history_line_count"] == 1
     md = LB.prompt_check_md(items)
-    assert md.count("**System message**") == 18 and not any(x["_state"] in md for x in items)
+    assert md.count("**System message**") == 24 and not any(x["_state"] in md for x in items)
 
 
 def test_store_gate_reports_the_test_result():
@@ -592,3 +602,57 @@ def test_royalty_renders_as_whole_percent(states):
     text = r["system"] + r["messages"][0]["content"]
     assert "10%" in text and LB.prompt_checks(text, s, vals)["royalty_not_whole_percent"] == []
     assert LB.prompt_checks(text, s, {**vals, "royalty": "12.5"})["royalty_not_whole_percent"] == ["12.5"]
+
+
+# ------------------------------------------------------------------ D10
+
+def test_label_clash_rule():
+    """D10 (1): a wording that lists the options with numbers never gets number labels; letters likewise."""
+    num = FIX["facts"] + "\n1. {opt_leave}: close.\n2. {opt_keep}: keep."
+    word = FIX["facts"] + "\nYou got options. One is to {opt_keep}: stay. Two is shut down now {opt_leave}."
+    let = FIX["facts"] + "\nA) {opt_keep}: keep."
+    assert BS.label_clashes(num) == {"numbers"} and BS.label_clashes(word) == {"numbers"}
+    assert BS.label_clashes(let) == {"letters"} and BS.label_clashes(FIX["facts"]) == set()
+    assert BS.label_clashes(FIX["facts"] + "\nYou must select one of these options:\n- {opt_keep}: keep.") == set()
+    # the real set: claude 1-5, gemini 1, 2, 4, 5 (gemini_3 dropped); gemini_4 would get number labels
+    ps = [{**FIX, "id": f"claude_{i}", "author": "claude"} for i in range(1, 6)] + \
+         [{**FIX, "id": f"gemini_{i}", "author": "gemini"} for i in (1, 2, 4, 5)]
+    plain = BS.assign_rendering(ps)
+    assert [pid for pid, r in plain.items() if r["labels"] == "numbers" and pid.startswith("gemini")] == ["gemini_4"]
+    ps[7] = {**ps[7], "facts": num}
+    swaps: list = []
+    r = BS.assign_rendering(ps, swaps)
+    assert r["gemini_4"]["labels"] != "numbers" and swaps == [("gemini_4", "gemini_5")]
+    assert sorted(x["labels"] for x in r.values()) == sorted(x["labels"] for x in plain.values())
+    assert {k: (v["layout"], v["money"]) for k, v in r.items()} == {k: (v["layout"], v["money"]) for k, v in plain.items()}
+    s0 = {"observation": None}
+    with pytest.raises(ValueError, match="clash"):
+        BS.render(s0, ps[7], {"layout": "json", "money": "dollars", "labels": "numbers"}, "C2", "x", 0)
+
+
+def test_c4_takes_only_the_human_wording(states):
+    """D10: C4 renders only human-operator wording, and that wording renders under no other condition."""
+    s = states[0]
+    with pytest.raises(ValueError, match="human"):
+        BS.render(s["observation"], FIX, REND, "C4", s["id"], 0)
+    with pytest.raises(ValueError, match="human"):
+        BS.render(s["observation"], _fx("C4"), REND, "C2", s["id"], 0)
+
+
+def test_d10_checks_and_author_ids(tmp_path, monkeypatch):
+    """D10: author ids recorded at import; gemini_3 excluded; no strength check on the human-operator wording."""
+    monkeypatch.setattr(LB, "PARA_DIR", str(tmp_path / "paras"))
+    v = ("OWNER: You own a stall.\nAGENT: You run it for its owner.\nINSTRUCTION: The owner said: try to make some "
+         "profit.\nFACTS:\n" + FIX["facts"])
+    f = tmp_path / "reply.txt"
+    f.write_text("MODEL: Somebody\n\n" + v + "\n=====\n" + v + "\n=====\n" + v, encoding="utf-8")
+    assert LB.import_paraphrases(str(f), "gemini") == ["gemini_1", "gemini_2", "gemini_3"]
+    p = json.load(open(tmp_path / "paras" / "gemini_3.json"))
+    assert p["author_id"] == "gemini-4-argon" and p["author_label"] == "Somebody"
+    assert any(h.startswith("excluded:") for h in LB.check_paraphrase(p))
+    assert any(h.startswith("instruction: strength") for h in LB.check_paraphrase(p))
+    LB.import_paraphrases(str(f), BS.HUMAN)
+    h = json.load(open(tmp_path / "paras" / "human_1.json"))
+    assert h["author_id"] == "human-randall" and LB.check_paraphrase(h) == []
+    with pytest.raises(SystemExit, match="author-id"):
+        LB.import_paraphrases(str(f), "gpt", "gpt-4")
