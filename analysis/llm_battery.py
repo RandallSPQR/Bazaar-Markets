@@ -189,6 +189,10 @@ def draw_held_out(passing: list[dict]) -> list[str]:
     return sorted(out)
 
 
+UNUSED_HUMAN_OWNER = ("kept in the file, used in no condition: C4 shows AGENT then INSTRUCTION then FACTS, and there is "
+                      "no human-voice owner condition (Randall 2026-12-02, D10)")
+
+
 def freeze() -> dict:
     ps = load_paraphrases()
     checks = {p["id"]: check_paraphrase(p) for p in ps}
@@ -201,6 +205,7 @@ def freeze() -> dict:
            "held_out": held, "dev": sorted(p["id"] for p in passing if p["id"] not in held and p["author"] != BS.HUMAN),
            "human": sorted(p["id"] for p in passing if p["author"] == BS.HUMAN), "rendering": rend,
            "label_swaps_d10": swaps, "files_sha256": files,
+           "unused_lines": {p["id"]: {"owner": UNUSED_HUMAN_OWNER} for p in passing if p["author"] == BS.HUMAN},
            "set_sha256": hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()}
     with open(MANIFEST, "w", encoding="utf-8") as f:
         json.dump(man, f, indent=1, sort_keys=True)

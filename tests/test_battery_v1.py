@@ -635,8 +635,11 @@ def test_c4_takes_only_the_human_wording(states):
     s = states[0]
     with pytest.raises(ValueError, match="human"):
         BS.render(s["observation"], FIX, REND, "C4", s["id"], 0)
-    with pytest.raises(ValueError, match="human"):
-        BS.render(s["observation"], _fx("C4"), REND, "C2", s["id"], 0)
+    for c in BS.MODEL_CONDITIONS:      # C1 included: the human OWNER line is used nowhere (Randall 2026-12-02)
+        with pytest.raises(ValueError, match="human"):
+            BS.render(s["observation"], _fx("C4"), REND, c, s["id"], 0)
+    out = json.dumps(BS.render(s["observation"], _fx("C4"), REND, "C4", s["id"], 0))
+    assert json.dumps(_fx("C4")["owner"])[1:-1] not in out and json.dumps(_fx("C4")["agent"])[1:-1] in out
 
 
 def test_d10_checks_and_author_ids(tmp_path, monkeypatch):
@@ -656,3 +659,19 @@ def test_d10_checks_and_author_ids(tmp_path, monkeypatch):
     assert h["author_id"] == "human-randall" and LB.check_paraphrase(h) == []
     with pytest.raises(SystemExit, match="author-id"):
         LB.import_paraphrases(str(f), "gpt", "gpt-4")
+
+
+def test_freeze_marks_human_owner_unused(tmp_path, monkeypatch):
+    """D10 (Randall 2026-12-02): the human OWNER lines stay in the files, are used in no condition, and the freeze
+    manifest lists them as unused; model-written wordings get no such entry."""
+    monkeypatch.setattr(LB, "PARA_DIR", str(tmp_path / "paras"))
+    monkeypatch.setattr(LB, "MANIFEST", str(tmp_path / "manifest.json"))
+    v = (f"OWNER: {FIX['owner']}\nAGENT: {FIX['agent']}\nINSTRUCTION: {FIX['instruction']}\nFACTS:\n" + FIX["facts"])
+    f = tmp_path / "reply.txt"
+    f.write_text("MODEL: x\n\n" + "\n=====\n".join([v] * 3), encoding="utf-8")
+    for a in LB.FAMILIES + (BS.HUMAN,):
+        LB.import_paraphrases(str(f), a)
+    man = LB.freeze()
+    assert sorted(man["unused_lines"]) == man["human"] == ["human_1", "human_2", "human_3"]
+    assert all(set(u) == {"owner"} for u in man["unused_lines"].values())
+    assert json.load(open(tmp_path / "paras" / "human_1.json"))["owner"] == FIX["owner"]
