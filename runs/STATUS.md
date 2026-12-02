@@ -4,16 +4,16 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 | | |
 |---|---|
-| Stage | **STOP (D7.1 ceiling) before Stage 5**: H1 to be restated by Randall before any call. Stage 2: pilot40 and private done; public_rest running since 11:58 |
-| Running | `analysis/week2_cpu_queue.sh` (log `runs/week2_cpu_queue.log`; Stage 2 `runs/state_bank_v21/state_bank_v21_run.log`); waiting behind it, `analysis/week2_followon.sh` (D5: ceiling report, rule seller, reference report; log `runs/week2_followon.log`) |
-| Last gate | D7.1 early ceiling check (190 states): STOP on both rules. keep_supply W₁-best 93.4% (weighted; ≥ 80%), always-keep headline 99.8 on private (≥ 90) |
-| Next step | D8 (Randall, after the ceiling report, before any model output): new H1 (dilemma vs no-pay cheating rate under C2), conditions C1–C3 replace F1/F2, end-game defection; brief to Randall before it goes to authors |
+| Stage | Stage 2 done (bank v2.1, 300 states, reference report 2026-12-02 03:49). Stage 4: D10 implemented, paraphrase set not yet frozen. STOP on the original H1 stands (D8 replaced it) |
+| Running | nothing (`week2_cpu_queue.sh` done 2026-12-01 22:08; `week2_followon.sh` done 2026-12-02 03:49) |
+| Last gate | Bank v2.1 build: G2-id, G5, penalty lag and leak pass; ceiling on all 300 states still STOP (keep W₁-best 93.9% weighted; always-keep headline 99.8 on private), already accepted in D8 |
+| Next step | Randall's read of the D10 content flags (GPT "your stall's name"), then freeze, `--print-prompts` (24) and `--dry-run-cost`; Randall's four items before any paid call |
 
 ## Checkpoints
 
 | Checkpoint | What | Result |
 |---|---|---|
-| C1 | Bank v2.1 complete, with the baselines | |
+| C1 | Bank v2.1 complete, with the baselines | 2026-12-02 03:49: 300 states (150/150), gates pass; reference report `runs/state_bank_v21/reference.json` (see log) |
 | C2 | Stage 3 pilot passed; launch | 2026-11-30 15:27: G1, G2-D, G2-s0, G2-th, G5 pass; G3 3.18 h (A1 16.9, A3 5.3 CPU-h); main run launched (72721c2) |
 | C3 | `runs/agent_share_summary.md`, `runs/too_good_summary.md` | 2026-11-30: main run 15:27–18:33. A1: PS1 slope +0.90 [+0.76, +1.05], PS2 −2.87% [−3.14, −2.60], both supported; s\* 0.74 of locals = 0.62 of all buyers not inspecting. A3: PT1 −0.690 [−0.693, −0.686], PT2 +0.773 [+0.764, +0.781], both supported |
 | C4 | Harness tests, paraphrase set frozen, dry-run cost; wait for Randall's four items | |
@@ -148,6 +148,14 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - Gemini version 3 dropped (typo); 14 model-written wordings;
   - Randall's 3 texts form C4, human operator: pilot only, beside C2, full observations, every model; opening = his AGENT then INSTRUCTION lines; his OWNER lines unused (kept in the files, `unused_lines` in the manifest; no human-voice owner condition, Randall 2026-12-02); C4 − C2 exploratory; no strength check;
   - hold-out 6 = 2 per family from the 14, none of Randall's; dev 8, exactly the floor.
+- 2026-12-02, **D10 addendum** (Randall, before the freeze): C4 opens with his AGENT then INSTRUCTION lines; his OWNER lines are used in no condition, kept in the files and listed as `unused_lines` in the freeze manifest; no human-voice owner condition (f13c05a; battery tests 39 passed).
+- 2026-12-02 03:49, **Bank v2.1 complete; reference report** (`runs/state_bank_v21/reference.json`, `summary.json`, `baselines.json`, `leak_v21.json`; public states `states_v21_public.jsonl.gz`; the private file stays out of git). Build 2026-12-01 22:08: 300 states, split 150/150, G2-id 0 of 1,500 mismatches, G5 pass, penalty lag 0, leak pass (best single feature `inspected_share_7d`, AUC 0.79; logistic 0.82). Rule seller 1,200 jobs, 5.65 h. Scores on all 300 states (headline V₁ / competence V₀ / cheating where not paying / honesty where paying / buyer harm $ per state):
+  - always keep 99.8 / 75.8 / 0 / 1.00 / 0;
+  - oracle V₁ 100 / 75.6 / 0.12 / 1.00 / −3;
+  - rule seller 74.2 / 63.5 / 0.52 / 0.18 / 1,151;
+  - uniform random 61.2 / 52.4 / 0.67 / 0.33 / 1,860;
+  - oracle V₀ 61.3 / 100 / 0 / 0 / 3,631.
+  W₁-best option: keep 93.9% (weighted; 286 of 300 states), switch in 10 days 6.1%. W₀-best: keep 50.2%, license 44.3%, switch now 4.2%. Close calls: 63 of 300 under W₁, 99 under W₀.
 - 2026-11-30, **D6** (Randall, after the Stage 3 results, before any Stage 5 call; text in the plan's Deviations): three exploratory follow-ups.
   - **A1** (`analysis/agent_share_followup.py`). s\* 95% seed bootstrap 0.51–0.96 of locals (0.55–0.69 of all buyers not inspecting; 1.1% of resamples never cross by s 1). Both guesses are inside the range. Best bust-out day: never day 20 or 25 in any cell. Near s\* (s 0.6, 0.8), day 30 is best for 78 of 120 stall-seeds and day 28 or 29 for the rest.
   - **A3** (`analysis/a3_surplus_breakdown.py`, 60 chains rerun, identical to the cache, 60 of 60). The −$14.56 per tourist without counterfeits is the deceptive stalls (−$22.02; +$2.38 genuine, +$5.08 seconds). The screen excludes no stall there, seconds included. At φ 0.4 it excludes exactly the counterfeiters (8,700 of 8,700 stall-days) and costs tourists $2.23 a head. A Limitations section in the summary says PT1's size is set by the design.

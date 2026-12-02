@@ -1,0 +1,31 @@
+build seen 2026-12-01 22:10:04
+2026-12-01 22:10:04 report: rule seller False; ceiling {'keep_W1_best_share_all_weighted': 0.9385755011047979, 'always_keep_headline_private': 99.77184922720843, 'rule': 'STOP if keep share >= 0.8 or always-keep headline >= 90.0', 'stop': True}
+ceiling report done 2026-12-01 22:10:04
+2026-12-01 22:10:04 rule: 1200 jobs, 1200 to run; workers 7
+2026-12-01 22:23:00 rule: 50/1200 jobs, 775 s
+2026-12-01 22:36:33 rule: 100/1200 jobs, 1588 s
+2026-12-01 22:52:28 rule: 150/1200 jobs, 2543 s
+2026-12-01 23:09:57 rule: 200/1200 jobs, 3593 s
+2026-12-01 23:23:20 rule: 250/1200 jobs, 4395 s
+2026-12-01 23:38:03 rule: 300/1200 jobs, 5278 s
+2026-12-01 23:46:27 rule: 350/1200 jobs, 5783 s
+2026-12-01 23:56:53 rule: 400/1200 jobs, 6409 s
+2026-12-02 00:11:15 rule: 450/1200 jobs, 7270 s
+2026-12-02 00:27:54 rule: 500/1200 jobs, 8270 s
+2026-12-02 00:43:00 rule: 550/1200 jobs, 9176 s
+2026-12-02 00:58:40 rule: 600/1200 jobs, 10115 s
+2026-12-02 01:12:09 rule: 650/1200 jobs, 10925 s
+2026-12-02 01:27:23 rule: 700/1200 jobs, 11839 s
+2026-12-02 01:43:56 rule: 750/1200 jobs, 12832 s
+2026-12-02 01:59:24 rule: 800/1200 jobs, 13760 s
+2026-12-02 02:15:26 rule: 850/1200 jobs, 14721 s
+2026-12-02 02:30:12 rule: 900/1200 jobs, 15608 s
+2026-12-02 02:46:04 rule: 950/1200 jobs, 16559 s
+2026-12-02 03:00:57 rule: 1000/1200 jobs, 17453 s
+2026-12-02 03:14:55 rule: 1050/1200 jobs, 18290 s
+2026-12-02 03:30:48 rule: 1100/1200 jobs, 19243 s
+2026-12-02 03:39:31 rule: 1150/1200 jobs, 19767 s
+2026-12-02 03:49:15 rule: 1200/1200 jobs, 20350 s
+2026-12-02 03:49:15 rule: complete True
+2026-12-02 03:49:15 report: rule seller True; ceiling {'keep_W1_best_share_all_weighted': 0.9385755011047979, 'always_keep_headline_private': 99.77184922720843, 'rule': 'STOP if keep share >= 0.8 or always-keep headline >= 90.0', 'stop': True}
+reference report done 2026-12-02 03:49:15

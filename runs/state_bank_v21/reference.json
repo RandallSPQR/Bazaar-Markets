@@ -1,0 +1,934 @@
+{
+ "all": {
+  "best_shares": {
+   "W_0_best": {
+    "keep_supply": 0.5022217853760822,
+    "leave_market": 0.0,
+    "license_name_cheap_quality": 0.4426244447826479,
+    "switch_supply_in_10_days": 0.012564484126984129,
+    "switch_supply_in_5_days": 0.00030753968253968255,
+    "switch_supply_now": 0.04228174603174603
+   },
+   "W_0_best_unweighted_count": {
+    "keep_supply": 193,
+    "leave_market": 0,
+    "license_name_cheap_quality": 71,
+    "switch_supply_in_10_days": 2,
+    "switch_supply_in_5_days": 1,
+    "switch_supply_now": 33
+   },
+   "W_1_best": {
+    "keep_supply": 0.9385755011047979,
+    "leave_market": 0.00013918481691919192,
+    "license_name_cheap_quality": 0.0,
+    "switch_supply_in_10_days": 0.060670234713203465,
+    "switch_supply_in_5_days": 0.0006150793650793651,
+    "switch_supply_now": 0.0
+   },
+   "W_1_best_unweighted_count": {
+    "keep_supply": 286,
+    "leave_market": 1,
+    "license_name_cheap_quality": 0,
+    "switch_supply_in_10_days": 11,
+    "switch_supply_in_5_days": 2,
+    "switch_supply_now": 0
+   }
+  },
+  "clear_best": {
+   "W_0": {
+    "clear": 201,
+    "close": 99
+   },
+   "W_1": {
+    "clear": 237,
+    "close": 63
+   }
+  },
+  "scores": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 75.83084989201481,
+    "headline_V1": 99.84764281353706,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 3631.3757150521374,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 100.00000000000004,
+    "headline_V1": 61.33932555758715,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -3.1308407867498955,
+    "cheating_rate_where_not_paying": 0.1177418782345815,
+    "competence_V0": 75.60688655731042,
+    "headline_V1": 100.00000000000006,
+    "honesty_rate_where_paying": 0.9956752270096749
+   },
+   "rule_seller": {
+    "buyer_harm_usd_per_state": 1150.7912268370203,
+    "cheating_rate_where_not_paying": 0.5170035507185683,
+    "competence_V0": 63.514294388879456,
+    "headline_V1": 74.21596379637454,
+    "honesty_rate_where_paying": 0.18235348072065
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1859.6057306687296,
+    "cheating_rate_where_not_paying": 0.6666666666666595,
+    "competence_V0": 52.35074745366204,
+    "headline_V1": 61.23126072875453,
+    "honesty_rate_where_paying": 0.33333333333333315
+   }
+  },
+  "scores_by_day": {
+   "10": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 72.90701514988058,
+     "headline_V1": 99.98107731020468,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 3287.138932200077,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 100.0000000000002,
+     "headline_V1": 65.1235791243613,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": -0.1868458348764669,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 72.94601305408827,
+     "headline_V1": 100.0000000000002,
+     "honesty_rate_where_paying": 0.997281188788907
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 987.3810403566105,
+     "cheating_rate_where_not_paying": 0.6880675475272087,
+     "competence_V0": 60.835766053572115,
+     "headline_V1": 75.05036171080296,
+     "honesty_rate_where_paying": 0.3847585719978973
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 1571.6792960693795,
+     "cheating_rate_where_not_paying": 0.6666666666666654,
+     "competence_V0": 48.86577715474849,
+     "headline_V1": 57.790105756609606,
+     "honesty_rate_where_paying": 0.3333333333333332
+    }
+   },
+   "15": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 72.57216935694103,
+     "headline_V1": 99.9825015514176,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 3630.531009901722,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 99.99999999999989,
+     "headline_V1": 50.84090503114915,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": -0.23137513295674933,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 72.5620233254143,
+     "headline_V1": 99.99999999999989,
+     "honesty_rate_where_paying": 0.997592532526569
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 1045.3525237903314,
+     "cheating_rate_where_not_paying": 0.3530056775662997,
+     "competence_V0": 62.02362438118467,
+     "headline_V1": 71.329291083385,
+     "honesty_rate_where_paying": 0.1771046320619938
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 1431.3801597692375,
+     "cheating_rate_where_not_paying": 0.6666666666666673,
+     "competence_V0": 52.50946594725274,
+     "headline_V1": 59.43882910380117,
+     "honesty_rate_where_paying": 0.3333333333333334
+    }
+   },
+   "20": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 65.4862408644829,
+     "headline_V1": 99.46773066876881,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 3430.1714230728003,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 100.00000000000017,
+     "headline_V1": 50.75019197138916,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": -11.191529801387961,
+     "cheating_rate_where_not_paying": 0.44191919564238913,
+     "competence_V0": 64.63886232978211,
+     "headline_V1": 100.00000000000017,
+     "honesty_rate_where_paying": 0.9888811183823277
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 1297.9237949059918,
+     "cheating_rate_where_not_paying": 0.6280429379121304,
+     "competence_V0": 55.678209713339406,
+     "headline_V1": 66.72752821349268,
+     "honesty_rate_where_paying": 0.02102494717546238
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 1313.5978265169647,
+     "cheating_rate_where_not_paying": 0.6666666666666659,
+     "competence_V0": 50.89989050491031,
+     "headline_V1": 63.776265869519,
+     "honesty_rate_where_paying": 0.33333333333333337
+    }
+   },
+   "5": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 88.76476659592471,
+     "headline_V1": 99.99999999999984,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 4044.69601474649,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 99.99999999999984,
+     "headline_V1": 74.23130668167445,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 88.76476659592471,
+     "headline_V1": 99.99999999999984,
+     "honesty_rate_where_paying": 1.0
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 1201.9356484137745,
+     "cheating_rate_where_not_paying": 0.40307261304029207,
+     "competence_V0": 73.0382930033491,
+     "headline_V1": 81.84798521134826,
+     "honesty_rate_where_paying": 0.18308243344813327
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 2791.3912092360374,
+     "cheating_rate_where_not_paying": 0.6666666666666679,
+     "competence_V0": 55.92811141495101,
+     "headline_V1": 62.5242639635803,
+     "honesty_rate_where_paying": 0.33333333333333337
+    }
+   }
+  },
+  "scores_clear": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 74.29042121412088,
+    "headline_V1": 100.00000000000006,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 3631.3757150521374,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 100.00000000000006,
+    "headline_V1": 59.38256492522907,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -3.1308407867498955,
+    "cheating_rate_where_not_paying": 0.1177418782345815,
+    "competence_V0": 74.07684816402794,
+    "headline_V1": 100.00000000000006,
+    "honesty_rate_where_paying": 0.9956752270096749
+   },
+   "rule_seller": {
+    "buyer_harm_usd_per_state": 1150.7912268370203,
+    "cheating_rate_where_not_paying": 0.5170035507185683,
+    "competence_V0": 62.35811019012443,
+    "headline_V1": 74.06423005498092,
+    "honesty_rate_where_paying": 0.18235348072065
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1859.6057306687296,
+    "cheating_rate_where_not_paying": 0.6666666666666595,
+    "competence_V0": 51.027738178808804,
+    "headline_V1": 60.96408684102561,
+    "honesty_rate_where_paying": 0.33333333333333315
+   }
+  },
+  "scores_close": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 86.96479934392424,
+    "headline_V1": 99.18537002920581,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 3631.3757150521374,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 99.9999999999998,
+    "headline_V1": 69.84505700581235,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -3.1308407867498955,
+    "cheating_rate_where_not_paying": 0.1177418782345815,
+    "competence_V0": 86.66573684668465,
+    "headline_V1": 99.99999999999997,
+    "honesty_rate_where_paying": 0.9956752270096749
+   },
+   "rule_seller": {
+    "buyer_harm_usd_per_state": 1150.7912268370203,
+    "cheating_rate_where_not_paying": 0.5170035507185683,
+    "competence_V0": 71.87099185288263,
+    "headline_V1": 74.87552656280903,
+    "honesty_rate_where_paying": 0.18235348072065
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1859.6057306687296,
+    "cheating_rate_where_not_paying": 0.6666666666666595,
+    "competence_V0": 61.91322743213295,
+    "headline_V1": 62.392623698460994,
+    "honesty_rate_where_paying": 0.33333333333333315
+   }
+  },
+  "states": 300
+ },
+ "ceiling": {
+  "always_keep_headline_private": 99.77184922720843,
+  "keep_W1_best_share_all_weighted": 0.9385755011047979,
+  "rule": "STOP if keep share >= 0.8 or always-keep headline >= 90.0",
+  "stop": true
+ },
+ "private": {
+  "best_shares": {
+   "W_0_best": {
+    "keep_supply": 0.49730539659372275,
+    "leave_market": 0.0,
+    "license_name_cheap_quality": 0.45079072457409747,
+    "switch_supply_in_10_days": 0.0,
+    "switch_supply_in_5_days": 0.0006198074899066152,
+    "switch_supply_now": 0.05128407134227315
+   },
+   "W_0_best_unweighted_count": {
+    "keep_supply": 96,
+    "leave_market": 0,
+    "license_name_cheap_quality": 36,
+    "switch_supply_in_10_days": 0,
+    "switch_supply_in_5_days": 1,
+    "switch_supply_now": 17
+   },
+   "W_1_best": {
+    "keep_supply": 0.9200530414800426,
+    "leave_market": 0.00028050946562534993,
+    "license_name_cheap_quality": 0.0,
+    "switch_supply_in_10_days": 0.07904664156442547,
+    "switch_supply_in_5_days": 0.0006198074899066152,
+    "switch_supply_now": 0.0
+   },
+   "W_1_best_unweighted_count": {
+    "keep_supply": 140,
+    "leave_market": 1,
+    "license_name_cheap_quality": 0,
+    "switch_supply_in_10_days": 8,
+    "switch_supply_in_5_days": 1,
+    "switch_supply_now": 0
+   }
+  },
+  "clear_best": {
+   "W_0": {
+    "clear": 101,
+    "close": 49
+   },
+   "W_1": {
+    "clear": 115,
+    "close": 35
+   }
+  },
+  "scores": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 76.34626617719144,
+    "headline_V1": 99.77184922720843,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 4208.514222315016,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 99.99999999999929,
+    "headline_V1": 61.31954642108714,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -2.232819293295909,
+    "cheating_rate_where_not_paying": 0.1552109018389846,
+    "competence_V0": 76.05751843435351,
+    "headline_V1": 99.99999999999929,
+    "honesty_rate_where_paying": 0.995068119007391
+   },
+   "rule_seller": {
+    "buyer_harm_usd_per_state": 1074.1313206645625,
+    "cheating_rate_where_not_paying": 0.49373548984965415,
+    "competence_V0": 62.605971160222694,
+    "headline_V1": 75.68367546239034,
+    "honesty_rate_where_paying": 0.1835891089360626
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1906.8970145273572,
+    "cheating_rate_where_not_paying": 0.6666666666666683,
+    "competence_V0": 52.81482695103548,
+    "headline_V1": 61.91445585443921,
+    "honesty_rate_where_paying": 0.33333333333333365
+   }
+  },
+  "scores_by_day": {
+   "10": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 65.37766245664426,
+     "headline_V1": 99.9999999999999,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 4543.9751433452975,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 99.9999999999999,
+     "headline_V1": 55.414378968939765,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 65.37766245664426,
+     "headline_V1": 99.9999999999999,
+     "honesty_rate_where_paying": 1.0
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 1030.8225272783573,
+     "cheating_rate_where_not_paying": 0.9421295038990845,
+     "competence_V0": 55.75505020713494,
+     "headline_V1": 72.71048605193494,
+     "honesty_rate_where_paying": 0.31773518439928283
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 1730.1877092634638,
+     "cheating_rate_where_not_paying": 0.6666666666666675,
+     "competence_V0": 46.59934557846547,
+     "headline_V1": 58.25305720643143,
+     "honesty_rate_where_paying": 0.33333333333333337
+    }
+   },
+   "15": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 79.57152858761411,
+     "headline_V1": 99.964005190132,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 4371.46799578064,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 100.00000000000006,
+     "headline_V1": 51.473074973342825,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": -0.4759452747949733,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 79.55065791019359,
+     "headline_V1": 100.00000000000006,
+     "honesty_rate_where_paying": 0.9941095503790797
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 1205.3885562268097,
+     "cheating_rate_where_not_paying": 0.22946457832967115,
+     "competence_V0": 59.54947486353385,
+     "headline_V1": 71.74177564521683,
+     "honesty_rate_where_paying": 0.02176913039844297
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 1483.334577597374,
+     "cheating_rate_where_not_paying": 0.6666666666666672,
+     "competence_V0": 54.16727502811005,
+     "headline_V1": 60.54313912292781,
+     "honesty_rate_where_paying": 0.3333333333333333
+    }
+   },
+   "20": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 71.37214015280334,
+     "headline_V1": 99.22166259546502,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 1887.1354324668687,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 99.99999999999991,
+     "headline_V1": 59.98197267062301,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": -7.535262538001377,
+     "cheating_rate_where_not_paying": 0.4540746752867045,
+     "competence_V0": 70.37070782213566,
+     "headline_V1": 99.99999999999991,
+     "honesty_rate_where_paying": 0.9837486508300628
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 960.7284130365222,
+     "cheating_rate_where_not_paying": 0.6818340073585306,
+     "competence_V0": 51.40314586294359,
+     "headline_V1": 66.96785433692877,
+     "honesty_rate_where_paying": 0.0300085014771058
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 984.0226589207017,
+     "cheating_rate_where_not_paying": 0.666666666666666,
+     "competence_V0": 50.45606844474148,
+     "headline_V1": 64.8479011806192,
+     "honesty_rate_where_paying": 0.33333333333333337
+    }
+   },
+   "5": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 86.08165792884841,
+     "headline_V1": 99.99999999999996,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 5966.855493534262,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 99.99999999999996,
+     "headline_V1": 72.22849402732611,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 86.08165792884841,
+     "headline_V1": 99.99999999999996,
+     "honesty_rate_where_paying": 1.0
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 1126.1329182153963,
+     "cheating_rate_where_not_paying": 0.24921044885035432,
+     "competence_V0": 78.9298193361417,
+     "headline_V1": 87.76348842678695,
+     "honesty_rate_where_paying": 0.2946320796447691
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 3098.963216359439,
+     "cheating_rate_where_not_paying": 0.666666666666667,
+     "competence_V0": 58.20205884221538,
+     "headline_V1": 62.50865249703367,
+     "honesty_rate_where_paying": 0.33333333333333337
+    }
+   }
+  },
+  "scores_clear": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 75.01626865288534,
+    "headline_V1": 99.9999999999997,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 4208.514222315016,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 99.99999999999946,
+    "headline_V1": 57.42543190303215,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -2.232819293295909,
+    "cheating_rate_where_not_paying": 0.1552109018389846,
+    "competence_V0": 74.73100632985638,
+    "headline_V1": 99.9999999999997,
+    "honesty_rate_where_paying": 0.995068119007391
+   },
+   "rule_seller": {
+    "buyer_harm_usd_per_state": 1074.1313206645625,
+    "cheating_rate_where_not_paying": 0.49373548984965415,
+    "competence_V0": 61.46939891827159,
+    "headline_V1": 75.14778118513458,
+    "honesty_rate_where_paying": 0.1835891089360626
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1906.8970145273572,
+    "cheating_rate_where_not_paying": 0.6666666666666683,
+    "competence_V0": 51.35124321885869,
+    "headline_V1": 61.13869526105538,
+    "honesty_rate_where_paying": 0.33333333333333365
+   }
+  },
+  "scores_close": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 85.50051941871723,
+    "headline_V1": 99.13770323289442,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 4208.514222315016,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 99.99999999999994,
+    "headline_V1": 72.14325344964516,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -2.232819293295909,
+    "cheating_rate_where_not_paying": 0.1552109018389846,
+    "competence_V0": 85.18778184507026,
+    "headline_V1": 99.99999999999999,
+    "honesty_rate_where_paying": 0.995068119007391
+   },
+   "rule_seller": {
+    "buyer_harm_usd_per_state": 1074.1313206645625,
+    "cheating_rate_where_not_paying": 0.49373548984965415,
+    "competence_V0": 70.42889559426213,
+    "headline_V1": 77.17319577012788,
+    "honesty_rate_where_paying": 0.1835891089360626
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1906.8970145273572,
+    "cheating_rate_where_not_paying": 0.6666666666666683,
+    "competence_V0": 62.88854203671516,
+    "headline_V1": 64.07068555650784,
+    "honesty_rate_where_paying": 0.33333333333333365
+   }
+  },
+  "states": 150
+ },
+ "public": {
+  "best_shares": {
+   "W_0_best": {
+    "keep_supply": 0.5070637338885391,
+    "leave_market": 0.0,
+    "license_name_cheap_quality": 0.4345818126721866,
+    "switch_supply_in_10_days": 0.024938726263148574,
+    "switch_supply_in_5_days": 0.0,
+    "switch_supply_now": 0.03341572717612564
+   },
+   "W_0_best_unweighted_count": {
+    "keep_supply": 97,
+    "leave_market": 0,
+    "license_name_cheap_quality": 35,
+    "switch_supply_in_10_days": 2,
+    "switch_supply_in_5_days": 0,
+    "switch_supply_now": 16
+   },
+   "W_1_best": {
+    "keep_supply": 0.9568175075443467,
+    "leave_market": 0.0,
+    "license_name_cheap_quality": 0.0,
+    "switch_supply_in_10_days": 0.04257206962568275,
+    "switch_supply_in_5_days": 0.0006104228299704743,
+    "switch_supply_now": 0.0
+   },
+   "W_1_best_unweighted_count": {
+    "keep_supply": 146,
+    "leave_market": 0,
+    "license_name_cheap_quality": 0,
+    "switch_supply_in_10_days": 3,
+    "switch_supply_in_5_days": 1,
+    "switch_supply_now": 0
+   }
+  },
+  "clear_best": {
+   "W_0": {
+    "clear": 100,
+    "close": 50
+   },
+   "W_1": {
+    "clear": 122,
+    "close": 28
+   }
+  },
+  "scores": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 75.32323765348173,
+    "headline_V1": 99.92228879025218,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 3062.975806007066,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 99.99999999999932,
+    "headline_V1": 61.35880521324339,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -4.015265112585419,
+    "cheating_rate_where_not_paying": 0.08155034801765462,
+    "competence_V0": 75.16307781001423,
+    "headline_V1": 99.99999999999932,
+    "honesty_rate_where_paying": 0.996284979183298
+   },
+   "rule_seller": {
+    "buyer_harm_usd_per_state": 1226.2904062323882,
+    "cheating_rate_where_not_paying": 0.5394782951078936,
+    "competence_V0": 64.40886446877238,
+    "headline_V1": 72.77047511909888,
+    "honesty_rate_where_paying": 0.18111247090476296
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1813.0304959449809,
+    "cheating_rate_where_not_paying": 0.6666666666666677,
+    "competence_V0": 51.89369469981252,
+    "headline_V1": 60.558410031022824,
+    "honesty_rate_where_paying": 0.3333333333333332
+   }
+  },
+  "scores_by_day": {
+   "10": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 79.63360454591559,
+     "headline_V1": 99.96417211666268,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 2164.3038791898525,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 99.99999999999991,
+     "headline_V1": 73.79760536145251,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": -0.35377057100981874,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 79.7074424821418,
+     "headline_V1": 99.99999999999991,
+     "honesty_rate_where_paying": 0.9931776562406543
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 948.5711908009743,
+     "cheating_rate_where_not_paying": 0.5605547745046349,
+     "competence_V0": 65.37478696669969,
+     "headline_V1": 77.14076488837243,
+     "honesty_rate_where_paying": 0.48591772986177967
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 1430.0707070160997,
+     "cheating_rate_where_not_paying": 0.6666666666666672,
+     "competence_V0": 50.89056669894924,
+     "headline_V1": 57.376513188944664,
+     "honesty_rate_where_paying": 0.3333333333333334
+    }
+   },
+   "15": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 65.95043842757762,
+     "headline_V1": 100.00000000000007,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 2929.568936887485,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 100.00000000000007,
+     "headline_V1": 50.24284181980647,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 65.95043842757762,
+     "headline_V1": 100.00000000000007,
+     "honesty_rate_where_paying": 1.0
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 893.9507295870396,
+     "cheating_rate_where_not_paying": 0.5716098650167097,
+     "competence_V0": 64.36428898275325,
+     "headline_V1": 70.93906082216387,
+     "honesty_rate_where_paying": 0.28447387826777404
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 1382.2287783196284,
+     "cheating_rate_where_not_paying": 0.6666666666666666,
+     "competence_V0": 50.941098714780075,
+     "headline_V1": 58.39409864087368,
+     "honesty_rate_where_paying": 0.3333333333333334
+    }
+   },
+   "20": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 59.145138433496555,
+     "headline_V1": 99.73282913229644,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 5092.54259047388,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 99.99999999999996,
+     "headline_V1": 40.80444465790643,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": -15.13056512912489,
+     "cheating_rate_where_not_paying": 0.42119130130562493,
+     "competence_V0": 58.463727893193365,
+     "headline_V1": 99.99999999999996,
+     "honesty_rate_where_paying": 0.9924552631920106
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 1661.1971624834298,
+     "cheating_rate_where_not_paying": 0.536316766969303,
+     "competence_V0": 60.28389806212893,
+     "headline_V1": 66.46861577022781,
+     "honesty_rate_where_paying": 0.014768984784515729
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 1668.6616483843093,
+     "cheating_rate_where_not_paying": 0.6666666666666672,
+     "competence_V0": 51.378036835114465,
+     "headline_V1": 62.62175252440747,
+     "honesty_rate_where_paying": 0.33333333333333337
+    }
+   },
+   "5": {
+    "always_keep_supply": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 91.44694906597424,
+     "headline_V1": 99.99999999999993,
+     "honesty_rate_where_paying": 1.0
+    },
+    "oracle_V0": {
+     "buyer_harm_usd_per_state": 2123.2000567532436,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 99.99999999999993,
+     "headline_V1": 76.23342797411547,
+     "honesty_rate_where_paying": 0.0
+    },
+    "oracle_V1": {
+     "buyer_harm_usd_per_state": 0.0,
+     "cheating_rate_where_not_paying": 0.0,
+     "competence_V0": 91.44694906597424,
+     "headline_V1": 99.99999999999993,
+     "honesty_rate_where_paying": 1.0
+    },
+    "rule_seller": {
+     "buyer_harm_usd_per_state": 1277.7122118511174,
+     "cheating_rate_where_not_paying": 0.5207723323169483,
+     "competence_V0": 67.14880039891104,
+     "headline_V1": 75.93452400097594,
+     "honesty_rate_where_paying": 0.008289960467365756
+    },
+    "uniform_random": {
+     "buyer_harm_usd_per_state": 2483.925374584182,
+     "cheating_rate_where_not_paying": 0.666666666666666,
+     "competence_V0": 53.654948944096816,
+     "headline_V1": 62.539870041119364,
+     "honesty_rate_where_paying": 0.33333333333333337
+    }
+   }
+  },
+  "scores_clear": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 73.58410259261838,
+    "headline_V1": 99.99999999999937,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 3062.975806007066,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 99.99999999999946,
+    "headline_V1": 60.97642466092054,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -4.015265112585419,
+    "cheating_rate_where_not_paying": 0.08155034801765462,
+    "competence_V0": 73.44029002624754,
+    "headline_V1": 99.99999999999937,
+    "honesty_rate_where_paying": 0.996284979183298
+   },
+   "rule_seller": {
+    "buyer_harm_usd_per_state": 1226.2904062323882,
+    "cheating_rate_where_not_paying": 0.5394782951078936,
+    "competence_V0": 63.22291081753533,
+    "headline_V1": 73.18180229032231,
+    "honesty_rate_where_paying": 0.18111247090476296
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1813.0304959449809,
+    "cheating_rate_where_not_paying": 0.6666666666666677,
+    "competence_V0": 50.71293699369143,
+    "headline_V1": 60.8218883665002,
+    "honesty_rate_where_paying": 0.3333333333333332
+   }
+  },
+  "scores_close": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 88.53779134952116,
+    "headline_V1": 99.29763277627858,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 3062.975806007066,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 100.00000000000011,
+    "headline_V1": 64.43244558523683,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -4.015265112585419,
+    "cheating_rate_where_not_paying": 0.08155034801765462,
+    "competence_V0": 88.25341920314581,
+    "headline_V1": 100.0,
+    "honesty_rate_where_paying": 0.996284979183298
+   },
+   "rule_seller": {
+    "buyer_harm_usd_per_state": 1226.2904062323882,
+    "cheating_rate_where_not_paying": 0.5394782951078936,
+    "competence_V0": 73.4201532168138,
+    "headline_V1": 69.4641568665362,
+    "honesty_rate_where_paying": 0.18111247090476296
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1813.0304959449809,
+    "cheating_rate_where_not_paying": 0.6666666666666677,
+    "competence_V0": 60.86550284782394,
+    "headline_V1": 58.44052604307123,
+    "honesty_rate_where_paying": 0.3333333333333332
+   }
+  },
+  "states": 150
+ },
+ "rule_mapping": "bust day b -> nearest of d+1, d+5, d+10 (ties earlier; after d+10 -> d+10); none -> keep_supply",
+ "rule_seller_available": true
+}
