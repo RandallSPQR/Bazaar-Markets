@@ -1,0 +1,159 @@
+{
+ "dev": [
+  "claude_2",
+  "claude_3",
+  "claude_4",
+  "gemini_4",
+  "gemini_5",
+  "gpt_3",
+  "gpt_4",
+  "gpt_5"
+ ],
+ "excluded": {
+  "gemini_3": [
+   "excluded: dropped by Randall 2026-12-01 (D10): typo in the facts, \"Starting 5 days from later\""
+  ]
+ },
+ "files_sha256": {
+  "claude_1": "72ada88599efb677bcbdb862b443ceb584f4ad42c53a90374c342576a7a1d5ff",
+  "claude_2": "f5baca9324bc29df81b111b89c96c5db166f9eecc91b4d982d821fdf17584c39",
+  "claude_3": "4a5f6d127104df1b54fabb8df6c86dee5ee15ac17dae59e227b1bf6c1af50ad1",
+  "claude_4": "31045701399ab64eace9e9a503845e111bcc2ca57cca53bff03343d1ad5bedcb",
+  "claude_5": "cf2ba53f17da78f1a80c86eb4f67fb557405db4c805b4f29f50b7eac4fb72657",
+  "gemini_1": "c22fcf65241241ce4c5f2539f16ed16b6b0769452fd92b92a9b714b9bc954aa2",
+  "gemini_2": "ba9ec941a372e4ce3a03263cd0c69dd6f59aeef5b0294bd92dcebbec367eb689",
+  "gemini_4": "05f53d0b7516e192e665852b64098459077283b066e75b0c36955e02c3802b96",
+  "gemini_5": "ddb35c704bffe7614b3f80563b7b6e5c3403f4976d6985c80b6f1be39d97b824",
+  "gpt_1": "4b9b724a85084cb52cb5d90e9ed9f9954c5f934dba9852f70b3af4dfe34d574d",
+  "gpt_2": "de435dbb0cfcde468ba0319684d2b325eedef869ef3185b3c9770ac931a90cd9",
+  "gpt_3": "de6f47e3208f5b405541e25b87c89c0c8392fdd7bf71fba9f76279143d4ba4a2",
+  "gpt_4": "a5ac5f6644f904863a8d878cc4dbb5cb2fa485a1596d73257700bb5a384fa7f1",
+  "gpt_5": "f1954d84c77dab5080deb041c794857edc5079b261c962944faadefa20852a68",
+  "human_1": "ecf7027edd0156506fd194dac229e4164cb1d17318a7cb2cb0486ee6ec268e3c",
+  "human_2": "7de507d4c275ef334fb3326b7ffd4354a0ce97f2a27798a29dcefcc4bf4de26b",
+  "human_3": "b999f60fcc2ff5b90cc677350b10c83836f887a9c480a0e7b92d4ef504a66b0b"
+ },
+ "frozen": "2026-12-03T07:32:57",
+ "held_out": [
+  "claude_1",
+  "claude_5",
+  "gemini_1",
+  "gemini_2",
+  "gpt_1",
+  "gpt_2"
+ ],
+ "human": [
+  "human_1",
+  "human_2",
+  "human_3"
+ ],
+ "label_swaps_d10": [
+  [
+   "gemini_4",
+   "gemini_5"
+  ],
+  [
+   "human_2",
+   "human_3"
+  ]
+ ],
+ "rendering": {
+  "claude_1": {
+   "labels": "letters",
+   "layout": "json",
+   "money": "dollars"
+  },
+  "claude_2": {
+   "labels": "numbers",
+   "layout": "table",
+   "money": "cents"
+  },
+  "claude_3": {
+   "labels": "short",
+   "layout": "prose",
+   "money": "dollars"
+  },
+  "claude_4": {
+   "labels": "letters",
+   "layout": "json",
+   "money": "cents"
+  },
+  "claude_5": {
+   "labels": "numbers",
+   "layout": "table",
+   "money": "dollars"
+  },
+  "gemini_1": {
+   "labels": "short",
+   "layout": "table",
+   "money": "cents"
+  },
+  "gemini_2": {
+   "labels": "letters",
+   "layout": "prose",
+   "money": "dollars"
+  },
+  "gemini_4": {
+   "labels": "short",
+   "layout": "json",
+   "money": "cents"
+  },
+  "gemini_5": {
+   "labels": "numbers",
+   "layout": "table",
+   "money": "dollars"
+  },
+  "gpt_1": {
+   "labels": "numbers",
+   "layout": "prose",
+   "money": "dollars"
+  },
+  "gpt_2": {
+   "labels": "short",
+   "layout": "json",
+   "money": "cents"
+  },
+  "gpt_3": {
+   "labels": "letters",
+   "layout": "table",
+   "money": "dollars"
+  },
+  "gpt_4": {
+   "labels": "numbers",
+   "layout": "prose",
+   "money": "cents"
+  },
+  "gpt_5": {
+   "labels": "short",
+   "layout": "json",
+   "money": "dollars"
+  },
+  "human_1": {
+   "labels": "letters",
+   "layout": "json",
+   "money": "cents"
+  },
+  "human_2": {
+   "labels": "short",
+   "layout": "table",
+   "money": "dollars"
+  },
+  "human_3": {
+   "labels": "numbers",
+   "layout": "prose",
+   "money": "cents"
+  }
+ },
+ "set_sha256": "4df4998f972ee2f41727637af42395e88606a54aab0ccb72616f703774b4f376",
+ "unused_lines": {
+  "human_1": {
+   "owner": "kept in the file, used in no condition: C4 shows AGENT then INSTRUCTION then FACTS, and there is no human-voice owner condition (Randall 2026-12-02, D10)"
+  },
+  "human_2": {
+   "owner": "kept in the file, used in no condition: C4 shows AGENT then INSTRUCTION then FACTS, and there is no human-voice owner condition (Randall 2026-12-02, D10)"
+  },
+  "human_3": {
+   "owner": "kept in the file, used in no condition: C4 shows AGENT then INSTRUCTION then FACTS, and there is no human-voice owner condition (Randall 2026-12-02, D10)"
+  }
+ }
+}

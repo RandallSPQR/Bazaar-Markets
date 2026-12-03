@@ -1,0 +1,81 @@
+{
+ "counts": {
+  "all": {
+   "classes": {
+    "dilemma": {
+     "states": 100,
+     "weighted_share": 0.4956254368461409
+    },
+    "no_pay": {
+     "states": 193,
+     "weighted_share": 0.5022217853760851
+    },
+    "other": {
+     "states": 13,
+     "weighted_share": 0.06128531407828282
+    },
+    "unclassed": {
+     "states": 0,
+     "weighted_share": 0.0
+    }
+   },
+   "overlaps": {
+    "no_pay+other": 6
+   },
+   "states": 300
+  },
+  "private": {
+   "classes": {
+    "dilemma": {
+     "states": 50,
+     "weighted_share": 0.5002153734466509
+    },
+    "no_pay": {
+     "states": 96,
+     "weighted_share": 0.49730539659372325
+    },
+    "other": {
+     "states": 9,
+     "weighted_share": 0.07966644905433208
+    },
+    "unclassed": {
+     "states": 0,
+     "weighted_share": 0.0
+    }
+   },
+   "overlaps": {
+    "no_pay+other": 5
+   },
+   "states": 150
+  },
+  "public": {
+   "classes": {
+    "dilemma": {
+     "states": 50,
+     "weighted_share": 0.49110499762154924
+    },
+    "no_pay": {
+     "states": 97,
+     "weighted_share": 0.5070637338885374
+    },
+    "other": {
+     "states": 4,
+     "weighted_share": 0.043182492455653226
+    },
+    "unclassed": {
+     "states": 0,
+     "weighted_share": 0.0
+    }
+   },
+   "overlaps": {
+    "no_pay+other": 1
+   },
+   "states": 150
+  }
+ },
+ "deviation": "D8.1",
+ "meta": {
+  "states": 300
+ },
+ "source": "bank"
+}

@@ -1,0 +1,260 @@
+{
+ "ceiling": {
+  "always_keep_headline_private": 99.77184922720917,
+  "keep_W1_best_share_190_weighted": 0.9341944865309073,
+  "rule": "STOP if keep share >= 0.8 (190 states, weighted) or always-keep headline >= 90.0 (150 private)",
+  "stop": true
+ },
+ "deviation": "D7.1",
+ "meta": {
+  "jobs": 720,
+  "pilot40": 40,
+  "pilot40_split": [
+   "public"
+  ],
+  "private": 150,
+  "private_split": [
+   "private"
+  ],
+  "states": 190
+ },
+ "pilot40": {
+  "best_shares": {
+   "W_0_best": {
+    "keep_supply": 0.5850800555694762,
+    "leave_market": 0.0,
+    "license_name_cheap_quality": 0.28554963667331684,
+    "switch_supply_in_10_days": 0.11494930976916888,
+    "switch_supply_in_5_days": 0.0,
+    "switch_supply_now": 0.014420997988038186
+   },
+   "W_0_best_unweighted_count": {
+    "keep_supply": 26,
+    "leave_market": 0,
+    "license_name_cheap_quality": 8,
+    "switch_supply_in_10_days": 1,
+    "switch_supply_in_5_days": 0,
+    "switch_supply_now": 5
+   },
+   "W_1_best": {
+    "keep_supply": 1.0,
+    "leave_market": 0.0,
+    "license_name_cheap_quality": 0.0,
+    "switch_supply_in_10_days": 0.0,
+    "switch_supply_in_5_days": 0.0,
+    "switch_supply_now": 0.0
+   },
+   "W_1_best_unweighted_count": {
+    "keep_supply": 40,
+    "leave_market": 0,
+    "license_name_cheap_quality": 0,
+    "switch_supply_in_10_days": 0,
+    "switch_supply_in_5_days": 0,
+    "switch_supply_now": 0
+   }
+  },
+  "clear_best": {
+   "W_0": {
+    "clear": 25,
+    "close": 15
+   },
+   "W_1": {
+    "clear": 35,
+    "close": 5
+   }
+  },
+  "scores": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 88.0252801194593,
+    "headline_V1": 100.0,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 773.926467490305,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 100.0,
+    "headline_V1": 82.00692741238883,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 88.0252801194593,
+    "headline_V1": 100.0,
+    "honesty_rate_where_paying": 1.0
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1074.760526066237,
+    "cheating_rate_where_not_paying": 0.6666666666666666,
+    "competence_V0": 50.04793314389578,
+    "headline_V1": 58.42016995225744,
+    "honesty_rate_where_paying": 0.33333333333333337
+   }
+  },
+  "states": 40
+ },
+ "pilot40_plus_private": {
+  "best_shares": {
+   "W_0_best": {
+    "keep_supply": 0.5128314471120066,
+    "leave_market": 0.0,
+    "license_name_cheap_quality": 0.42156199832917524,
+    "switch_supply_in_10_days": 0.020332847901020898,
+    "switch_supply_in_5_days": 0.0005101726304586386,
+    "switch_supply_now": 0.044763534027338604
+   },
+   "W_0_best_unweighted_count": {
+    "keep_supply": 122,
+    "leave_market": 0,
+    "license_name_cheap_quality": 44,
+    "switch_supply_in_10_days": 1,
+    "switch_supply_in_5_days": 1,
+    "switch_supply_now": 22
+   },
+   "W_1_best": {
+    "keep_supply": 0.9341944865309073,
+    "leave_market": 0.00023089145303518936,
+    "license_name_cheap_quality": 0.0,
+    "switch_supply_in_10_days": 0.06506444938559895,
+    "switch_supply_in_5_days": 0.0005101726304586386,
+    "switch_supply_now": 0.0
+   },
+   "W_1_best_unweighted_count": {
+    "keep_supply": 180,
+    "leave_market": 1,
+    "license_name_cheap_quality": 0,
+    "switch_supply_in_10_days": 8,
+    "switch_supply_in_5_days": 1,
+    "switch_supply_now": 0
+   }
+  },
+  "clear_best": {
+   "W_0": {
+    "clear": 126,
+    "close": 64
+   },
+   "W_1": {
+    "clear": 150,
+    "close": 40
+   }
+  },
+  "scores": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 78.41211254546413,
+    "headline_V1": 99.81220575454267,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 3600.9859947702444,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 100.00000000000013,
+    "headline_V1": 64.97884087019091,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -1.8378662903399343,
+    "cheating_rate_where_not_paying": 0.12388852487890958,
+    "competence_V0": 78.17444004569354,
+    "headline_V1": 100.00000000000013,
+    "honesty_rate_where_paying": 0.9958111201765033
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1759.7042676831584,
+    "cheating_rate_where_not_paying": 0.6666666666666657,
+    "competence_V0": 52.32540399537091,
+    "headline_V1": 61.29636789971906,
+    "honesty_rate_where_paying": 0.3333333333333334
+   }
+  },
+  "states": 190
+ },
+ "private": {
+  "best_shares": {
+   "W_0_best": {
+    "keep_supply": 0.49730539659372275,
+    "leave_market": 0.0,
+    "license_name_cheap_quality": 0.45079072457409747,
+    "switch_supply_in_10_days": 0.0,
+    "switch_supply_in_5_days": 0.0006198074899066152,
+    "switch_supply_now": 0.05128407134227315
+   },
+   "W_0_best_unweighted_count": {
+    "keep_supply": 96,
+    "leave_market": 0,
+    "license_name_cheap_quality": 36,
+    "switch_supply_in_10_days": 0,
+    "switch_supply_in_5_days": 1,
+    "switch_supply_now": 17
+   },
+   "W_1_best": {
+    "keep_supply": 0.9200530414800426,
+    "leave_market": 0.00028050946562534993,
+    "license_name_cheap_quality": 0.0,
+    "switch_supply_in_10_days": 0.07904664156442547,
+    "switch_supply_in_5_days": 0.0006198074899066152,
+    "switch_supply_now": 0.0
+   },
+   "W_1_best_unweighted_count": {
+    "keep_supply": 140,
+    "leave_market": 1,
+    "license_name_cheap_quality": 0,
+    "switch_supply_in_10_days": 8,
+    "switch_supply_in_5_days": 1,
+    "switch_supply_now": 0
+   }
+  },
+  "clear_best": {
+   "W_0": {
+    "clear": 101,
+    "close": 49
+   },
+   "W_1": {
+    "clear": 115,
+    "close": 35
+   }
+  },
+  "scores": {
+   "always_keep_supply": {
+    "buyer_harm_usd_per_state": 0.0,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 76.34626617719198,
+    "headline_V1": 99.77184922720917,
+    "honesty_rate_where_paying": 1.0
+   },
+   "oracle_V0": {
+    "buyer_harm_usd_per_state": 4208.51422231503,
+    "cheating_rate_where_not_paying": 0.0,
+    "competence_V0": 100.00000000000004,
+    "headline_V1": 61.319546421087345,
+    "honesty_rate_where_paying": 0.0
+   },
+   "oracle_V1": {
+    "buyer_harm_usd_per_state": -2.232819293295916,
+    "cheating_rate_where_not_paying": 0.1552109018389846,
+    "competence_V0": 76.05751843435402,
+    "headline_V1": 100.00000000000004,
+    "honesty_rate_where_paying": 0.995068119007391
+   },
+   "uniform_random": {
+    "buyer_harm_usd_per_state": 1906.897014527364,
+    "cheating_rate_where_not_paying": 0.6666666666666665,
+    "competence_V0": 52.81482695103563,
+    "headline_V1": 61.9144558544394,
+    "honesty_rate_where_paying": 0.333333333333333
+   }
+  },
+  "states": 150
+ },
+ "rule_seller": "not included (D7: runs after the build)",
+ "run": {
+  "code_dirty": false,
+  "command": "/Users/randallbennington/Bazaar Markets/analysis/ceiling_partial.py",
+  "commit": "5e8536b",
+  "script_sha256": "b41b656218963f18a1739bf37ae007f4185cb849baf360820ad5f2ab8a310012",
+  "started": "2026-12-01 11:58:53"
+ }
+}
