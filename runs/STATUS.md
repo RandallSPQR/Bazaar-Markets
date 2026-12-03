@@ -6,8 +6,8 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 |---|---|
 | Stage | Stage 4: paraphrase set frozen 2026-12-03 (set_sha256 4df4998f…), prompt check printed (24, none flagged). Waiting for Randall's four items before any paid call |
 | Running | nothing (`week2_cpu_queue.sh` done 2026-12-01 22:08; `week2_followon.sh` done 2026-12-02 03:49) |
-| Last gate | Bank v2.1 build: G2-id, G5, penalty lag and leak pass; ceiling on all 300 states still STOP (keep W₁-best 93.9% weighted; always-keep headline 99.8 on private), already accepted in D8 |
-| Next step | Randall: the four keys (`newkey bazaar <VAR>`; see CLAUDE.md). Then the store gate, one smoke call per provider, and the quiz (5a) |
+| Last gate | 5a quiz floor, 2026-12-03: 8 of 8 dev wordings pass (floor 8), no STOP; all 17 wordings pass |
+| Next step | The pilot (5b): `--phase pilot --allow-spend`, 40 public states, quiz survivors; Sonnet, GPT and Gemini by batch, Muse live (D11) |
 
 ## Checkpoints
 
@@ -158,6 +158,13 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - revealed λ: utility in thousands of dollars, weighted by the sampling weights; undefined when β ≤ 0 or choices are separated;
   - C4 − C2 is unpaired (different wordings); the variance model fits the four preregistered cells only, C4 apart;
   - Not yet written: the IRT feasibility fit, the summary markdown writers (C5, C6) and cost per 100 states.
+- 2026-12-03, **Keys, smoke calls and the quiz (5a)**.
+  - Keys: the four set with `newkey`. The OpenAI key failed with 401 three times because `newkey`'s hidden prompt (macOS getpass) kept only the first 128 characters; OpenAI keys are longer. Re-saved whole from the clipboard; `~/bin/newkey` now reads the key itself and checks it back.
+  - Store gate pass at fd01087. One live quiz draw per model: all four valid; $0.02.
+  - Quiz (`runs/llm_battery_v1/quiz_records.jsonl`, `quiz_report.json`): 1,620 draws (405 per model: 17 wordings × their conditions × 9 public states × 3 tries, C4 on the human wordings), all valid on the first try. **Every draw scored 6 of 6**, every model, condition and question. All 17 wordings pass: dev 8 of 8 (floor 8), held out 6 of 6, human 3 of 3; no STOP.
+  - Reading (written after the results): the quiz did not discriminate at all, so it removes no wording and says only that every model reads the facts block correctly under every wording; q4 ("under whose name": "mine") was answered right under the agent conditions too.
+  - Traces at reasoning "low" (D11), share of draws with trace text: Sonnet 0 of 405 (adaptive thinking did not think on any quiz item), GPT 157 of 405 (39%; mean 41 reasoning tokens), Gemini 405 of 405 (mean 722), Muse 394 of 405 (mean 1,296). If Sonnet also does not think on the pilot's decisions, its reading note will have no traces.
+  - Mean tokens per draw in / out: Sonnet 1,720 / 175, GPT 1,245 / 139, Gemini 1,457 / 900, Muse 1,264 / 1,462. Cost: quiz $10.45 (Sonnet $2.10, GPT $1.57, Gemini $3.62, Muse $3.16), smoke $0.02.
 - 2026-12-03, **Paraphrase set frozen** (Randall: GPT's "your stall's name" / "your stall" kept as written; `prompts/battery_v1/manifest.json`, set_sha256 4df4998f…b4f376).
   - Held out: claude_1, claude_5, gemini_1, gemini_2, gpt_1, gpt_2. Dev (8): claude_2–4, gemini_4, gemini_5, gpt_3–5. C4: human_1–3, OWNER lines in `unused_lines`. Excluded: gemini_3. Label swaps (D10): gemini_4↔gemini_5, human_2↔human_3.
   - Prompt check (checkpoint C4, `runs/llm_battery_v1/prompt_check.md`): 24 prompts (2 per condition × layout, C1–C4), automatic checks flag none; public states only.

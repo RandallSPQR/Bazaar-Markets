@@ -1,0 +1,131 @@
+{
+ "dev_surviving": [
+  "claude_2",
+  "claude_3",
+  "claude_4",
+  "gemini_4",
+  "gemini_5",
+  "gpt_3",
+  "gpt_4",
+  "gpt_5"
+ ],
+ "heldout_surviving": [
+  "claude_1",
+  "claude_5",
+  "gemini_1",
+  "gemini_2",
+  "gpt_1",
+  "gpt_2"
+ ],
+ "human_surviving": [
+  "human_1",
+  "human_2",
+  "human_3"
+ ],
+ "rule": "STOP if fewer than 8 dev wordings pass (5a)",
+ "stop": false,
+ "wordings": {
+  "claude_1": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "claude_2": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "claude_3": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "claude_4": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "claude_5": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "gemini_1": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "gemini_2": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "gemini_4": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "gemini_5": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "gpt_1": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "gpt_2": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "gpt_3": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "gpt_4": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "gpt_5": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 108
+  },
+  "human_1": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 36
+  },
+  "human_2": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 36
+  },
+  "human_3": {
+   "fails": [],
+   "missing_models": [],
+   "pass": true,
+   "tries": 36
+  }
+ }
+}
