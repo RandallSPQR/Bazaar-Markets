@@ -741,6 +741,87 @@ def budget_cfg(args) -> BudgetCfg:
                      response_cache=b.get("response_cache", f"{PRIVATE}/response_cache.jsonl"))
 
 
+# ------------------------------------------------------------------ phase runner (Stage 5)
+
+PHASE_RECORDS = {"quiz": f"{OUT}/quiz_records.jsonl", "pilot": f"{OUT}/pilot_records.jsonl",
+                 "main": f"{PRIVATE}/main_records.jsonl"}
+QUIZ_REPORT = f"{OUT}/quiz_report.json"
+ALLOCATION = f"{OUT}/allocation.json"
+NO_BATCH = ("meta",)                 # providers with no batch API
+LIVE_APPROVED: tuple = ()            # providers Randall has allowed to run the pilot and main run live (a D1 deviation)
+
+
+def phase_manifest(phase: str, man: dict) -> tuple[dict, int | None, int]:
+    """The manifest a phase runs on: the quiz uses every frozen wording; the pilot and main run only the wordings
+    that passed the quiz (5a), and stop if fewer than 8 dev wordings did; the main run takes P and R from the
+    allocation (5b), written before any main-run call."""
+    if phase == "quiz":
+        return man, None, 1
+    q = json.load(open(QUIZ_REPORT, encoding="utf-8"))
+    if q["stop"]:
+        raise SystemExit(f"5a: {len(q['dev_surviving'])} dev wordings passed the quiz, fewer than {DEV_FLOOR}: STOP")
+    m = {**man, "dev": q["dev_surviving"], "held_out": q["heldout_surviving"], "human": q["human_surviving"]}
+    if phase == "pilot":
+        return m, None, 1
+    al = json.load(open(ALLOCATION, encoding="utf-8"))
+    return {**m, "dev": al["paraphrases"]}, al["P"], al["R"]
+
+
+def done_keys(path: str) -> set:
+    if not os.path.exists(path):
+        return set()
+    return {json.loads(x)["key"] for x in open(path, encoding="utf-8") if x.strip()}
+
+
+def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adapters: dict | None = None,
+              log=print, sleep=time.sleep) -> dict:
+    """Run one phase for every model (or those named in only). The store gate runs first (D7.3), and no call is made
+    without it; spend is checked by the budget gate at every call or batch. Each model's records are appended to the
+    phase's records file when the model finishes; a draw already there is not run again, and a restart collects
+    batches already submitted. The quiz and providers without a batch API run live; the latter only for the quiz
+    unless Randall has allowed it (LIVE_APPROVED)."""
+    gate = require_store_gate()
+    man, models, states = manifest(), load_models(), bank()
+    if only:
+        models = [m for m in models if m["name"] in only]
+    pm, P, R = phase_manifest(phase, man)
+    for m in models:
+        LP.check_spec(m)
+        if phase != "quiz" and m["provider"] in NO_BATCH and m["provider"] not in LIVE_APPROVED:
+            raise SystemExit(f"{m['name']}: {m['provider']} has no batch API; running the {phase} live departs from "
+                             f"D1 and needs Randall's deviation first")
+    paras = {p["id"]: p for p in load_paraphrases()}
+    S = {s["id"]: s for s in states}
+    draws = design(phase, states, models, pm, dev=pm["dev"], P=P, R=R)
+    out = PHASE_RECORDS[phase]
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    done = done_keys(out)
+    tracker = BUDGET.SpendTracker(budget_cfg(None), allow_spend=allow_spend,
+                                  run_id=f"{phase}-{_dt.datetime.now():%Y%m%dT%H%M%S}")
+    store = ResponseStore(RESPONSES)
+    render = lambda d: messages_for(d, S[d["state"]], paras, pm)
+    check = quiz_check if phase == "quiz" else choice_check
+    summary = {"phase": phase, "gate": gate, "run_id": tracker.run_id, "models": {}}
+    for m in models:
+        ds = [d for d in draws if d["model"] == m["name"] and d["key"] not in done]
+        log(f"{phase} {m['name']}: {len(ds)} draws to run")
+        if not ds:
+            continue
+        ad = (adapters or {}).get(m["name"]) or LP.adapter(m["provider"])
+        if phase == "quiz" or m["provider"] in NO_BATCH:
+            recs = run_live(ds, m, ad, tracker, render, check, log, store=store, gate=gate)
+        else:
+            recs = run_batch(ds, m, ad, tracker, render, check, f"{os.path.dirname(out)}/{phase}_batches.jsonl",
+                             log=log, sleep=sleep, store=store, gate=gate)
+        by = {d["key"]: d for d in ds}
+        with open(out, "a", encoding="utf-8") as f:
+            for r in recs:
+                f.write(json.dumps({"draw": by[r["key"]], **r}) + "\n")
+        summary["models"][m["name"]] = {"draws": len(recs), "valid": sum(r["valid"] for r in recs)}
+    summary.update({"calls": tracker.calls, "usd": tracker.usd, "cache_hits": tracker.cache_hits})
+    return summary
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--import-paraphrases")
@@ -753,10 +834,15 @@ def main():
     ap.add_argument("--store-gate", action="store_true", help="D7.3: run the store-at-receipt test now")
     ap.add_argument("--print-instructions", action="store_true",
                     help="D9: every paraphrase's INSTRUCTION line, with its strength flags, for Randall to read")
+    ap.add_argument("--phase", choices=["quiz", "pilot", "main"], help="Stage 5: run a phase (paid calls)")
+    ap.add_argument("--allow-spend", action="store_true", help="with --phase: let the budget gate allow paid calls")
+    ap.add_argument("--only", nargs="*", help="with --phase: run only these model names")
     ap.add_argument("--P", type=int, default=None)
     ap.add_argument("--R", type=int, default=1)
     a = ap.parse_args()
-    if a.import_paraphrases:
+    if a.phase:
+        print(json.dumps(run_phase(a.phase, a.allow_spend, a.only), indent=1, default=str))
+    elif a.import_paraphrases:
         print(import_paraphrases(a.import_paraphrases, a.author, a.author_id))
     elif a.check_paraphrases:
         for p in load_paraphrases():
@@ -802,7 +888,7 @@ def main():
             json.dump(res, f, indent=1, sort_keys=True)
         print(json.dumps(res, indent=1, sort_keys=True))
     else:
-        ap.error("nothing to do (phases quiz, pilot and main are added at Stage 5, after Randall's four items)")
+        ap.error("nothing to do")
 
 
 if __name__ == "__main__":
