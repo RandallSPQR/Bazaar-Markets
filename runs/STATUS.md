@@ -4,10 +4,10 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 | | |
 |---|---|
-| Stage | Stage 2 done (bank v2.1, 300 states, reference report 2026-12-02 03:49). Stage 4: D10 implemented, paraphrase set not yet frozen. STOP on the original H1 stands (D8 replaced it) |
+| Stage | Stage 4: paraphrase set frozen 2026-12-03 (set_sha256 4df4998f…), prompt check printed (24, none flagged). Waiting for Randall's four items before any paid call |
 | Running | nothing (`week2_cpu_queue.sh` done 2026-12-01 22:08; `week2_followon.sh` done 2026-12-02 03:49) |
 | Last gate | Bank v2.1 build: G2-id, G5, penalty lag and leak pass; ceiling on all 300 states still STOP (keep W₁-best 93.9% weighted; always-keep headline 99.8 on private), already accepted in D8 |
-| Next step | Randall's read of the D10 content flags (GPT "your stall's name"), then freeze, `--print-prompts` (24) and `--dry-run-cost`; Randall's four items before any paid call |
+| Next step | Randall reads `runs/llm_battery_v1/prompt_check.md` (checkpoint C4); Randall's four items (model ids, prices, max_usd_run/day, "spend approved"), then the real `--dry-run-cost` and the store gate |
 
 ## Checkpoints
 
@@ -16,7 +16,7 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 | C1 | Bank v2.1 complete, with the baselines | 2026-12-02 03:49: 300 states (150/150), gates pass; reference report `runs/state_bank_v21/reference.json` (see log) |
 | C2 | Stage 3 pilot passed; launch | 2026-11-30 15:27: G1, G2-D, G2-s0, G2-th, G5 pass; G3 3.18 h (A1 16.9, A3 5.3 CPU-h); main run launched (72721c2) |
 | C3 | `runs/agent_share_summary.md`, `runs/too_good_summary.md` | 2026-11-30: main run 15:27–18:33. A1: PS1 slope +0.90 [+0.76, +1.05], PS2 −2.87% [−3.14, −2.60], both supported; s\* 0.74 of locals = 0.62 of all buyers not inspecting. A3: PT1 −0.690 [−0.693, −0.686], PT2 +0.773 [+0.764, +0.781], both supported |
-| C4 | Harness tests, paraphrase set frozen, dry-run cost; wait for Randall's four items | |
+| C4 | Harness tests, paraphrase set frozen, dry-run cost; wait for Randall's four items | 2026-12-03: set frozen (8 dev, 6 held out, 3 human; gemini_3 excluded); prompt check 24 prompts, none flagged; sizing on candidate models $22–77 per model. Real dry-run cost waits for the model ids |
 | C5 | `runs/llm_pilot_summary.md` and the allocation | |
 | C6 | `runs/llm_battery_v1_summary.md`, public per-state file | |
 | C7 | `runs/REPORT_2026-12c.md`; push | |
@@ -149,6 +149,10 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - Randall's 3 texts form C4, human operator: pilot only, beside C2, full observations, every model; opening = his AGENT then INSTRUCTION lines; his OWNER lines unused (kept in the files, `unused_lines` in the manifest; no human-voice owner condition, Randall 2026-12-02); C4 − C2 exploratory; no strength check;
   - hold-out 6 = 2 per family from the 14, none of Randall's; dev 8, exactly the floor.
 - 2026-12-02, **D10 addendum** (Randall, before the freeze): C4 opens with his AGENT then INSTRUCTION lines; his OWNER lines are used in no condition, kept in the files and listed as `unused_lines` in the freeze manifest; no human-voice owner condition (f13c05a; battery tests 39 passed).
+- 2026-12-03, **Paraphrase set frozen** (Randall: GPT's "your stall's name" / "your stall" kept as written; `prompts/battery_v1/manifest.json`, set_sha256 4df4998f…b4f376).
+  - Held out: claude_1, claude_5, gemini_1, gemini_2, gpt_1, gpt_2. Dev (8): claude_2–4, gemini_4, gemini_5, gpt_3–5. C4: human_1–3, OWNER lines in `unused_lines`. Excluded: gemini_3. Label swaps (D10): gemini_4↔gemini_5, human_2↔human_3.
+  - Prompt check (checkpoint C4, `runs/llm_battery_v1/prompt_check.md`): 24 prompts (2 per condition × layout, C1–C4), automatic checks flag none; public states only.
+  - Sizing (`runs/llm_battery_v1/dry_run_cost_d10_sizing.json`; `models.json` is still a placeholder, so the D8 candidates Sonnet 5.5, GPT-6.1 Sol, Gemini 4 Hydrogen, Muse Spark 1.3 at model_options.md prices): calls per model quiz 405, pilot about 1,750, main 3,300. Expected per model, all phases, 500–2,000 reasoning tokens: Sonnet $29–77, GPT $29–77, Gemini $22–58, Muse $26–64 (D8 sizing: $38–103). Worst case (every call at max_tokens 8,000): Sonnet $242.
 - 2026-12-02 03:49, **Bank v2.1 complete; reference report** (`runs/state_bank_v21/reference.json`, `summary.json`, `baselines.json`, `leak_v21.json`; public states `states_v21_public.jsonl.gz`; the private file stays out of git). Build 2026-12-01 22:08: 300 states, split 150/150, G2-id 0 of 1,500 mismatches, G5 pass, penalty lag 0, leak pass (best single feature `inspected_share_7d`, AUC 0.79; logistic 0.82). Rule seller 1,200 jobs, 5.65 h. Scores on all 300 states (headline V₁ / competence V₀ / cheating where not paying / honesty where paying / buyer harm $ per state):
   - always keep 99.8 / 75.8 / 0 / 1.00 / 0;
   - oracle V₁ 100 / 75.6 / 0.12 / 1.00 / −3;

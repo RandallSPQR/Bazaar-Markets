@@ -1,0 +1,154 @@
+{
+ "calls_per_model": {
+  "main": 3300,
+  "pilot": 1747,
+  "quiz": 405
+ },
+ "expected": {
+  "reasoning_2000": {
+   "main": {
+    "gemini": 32.56,
+    "gpt": 43.41,
+    "muse": 38.65,
+    "sonnet": 43.41
+   },
+   "pilot": {
+    "gemini": 17.03,
+    "gpt": 23.08,
+    "muse": 20.68,
+    "sonnet": 22.96
+   },
+   "quiz": {
+    "gemini": 8.11,
+    "gpt": 10.82,
+    "muse": 4.85,
+    "sonnet": 10.82
+   }
+  },
+  "reasoning_500": {
+   "main": {
+    "gemini": 12.14,
+    "gpt": 16.18,
+    "muse": 15.51,
+    "sonnet": 16.18
+   },
+   "pilot": {
+    "gemini": 6.34,
+    "gpt": 8.59,
+    "muse": 8.28,
+    "sonnet": 8.54
+   },
+   "quiz": {
+    "gemini": 3.1,
+    "gpt": 4.14,
+    "muse": 2.01,
+    "sonnet": 4.14
+   }
+  }
+ },
+ "note": "D10 sizing run on the frozen set (set_sha256 4df4998f972e\u2026; 8 dev, 6 held out, 3 human under C4); models.json is still a placeholder, so these are the D8 candidates; candidate models from model_options.md, max_tokens 8000. 'usd' = the harness's worst case (input at chars/3, every call at max_tokens); 'expected' = input as estimated, 150 visible + R reasoning tokens out, retries x1.1. Meta has no batch price, so all its phases are live.",
+ "worst_case": {
+  "main": {
+   "gemini": {
+    "batch": true,
+    "calls": 3300,
+    "input_tokens_est": 3987030,
+    "model_id": "gemini-4-hydrogen",
+    "output_tokens_max": 26400000,
+    "usd": 101.9902725
+   },
+   "gpt": {
+    "batch": true,
+    "calls": 3300,
+    "input_tokens_est": 3987030,
+    "model_id": "gpt-6.1-sol",
+    "output_tokens_max": 26400000,
+    "usd": 135.98703
+   },
+   "muse": {
+    "batch": true,
+    "calls": 3300,
+    "input_tokens_est": 3987030,
+    "model_id": "muse-spark-1.3",
+    "output_tokens_max": 26400000,
+    "usd": 117.1837875
+   },
+   "sonnet": {
+    "batch": true,
+    "calls": 3300,
+    "input_tokens_est": 3987030,
+    "model_id": "claude-sonnet-5-5",
+    "output_tokens_max": 26400000,
+    "usd": 135.98703
+   }
+  },
+  "pilot": {
+   "gemini": {
+    "batch": true,
+    "calls": 1728,
+    "input_tokens_est": 2067383,
+    "model_id": "gemini-4-hydrogen",
+    "output_tokens_max": 13824000,
+    "usd": 53.39053725
+   },
+   "gpt": {
+    "batch": true,
+    "calls": 1757,
+    "input_tokens_est": 2097086,
+    "model_id": "gpt-6.1-sol",
+    "output_tokens_max": 14056000,
+    "usd": 72.377086
+   },
+   "muse": {
+    "batch": true,
+    "calls": 1768,
+    "input_tokens_est": 2113126,
+    "model_id": "muse-spark-1.3",
+    "output_tokens_max": 14144000,
+    "usd": 62.7534075
+   },
+   "sonnet": {
+    "batch": true,
+    "calls": 1747,
+    "input_tokens_est": 2088754,
+    "model_id": "claude-sonnet-5-5",
+    "output_tokens_max": 13976000,
+    "usd": 71.968754
+   }
+  },
+  "quiz": {
+   "gemini": {
+    "batch": false,
+    "calls": 405,
+    "input_tokens_est": 563979,
+    "model_id": "gemini-4-hydrogen",
+    "output_tokens_max": 3240000,
+    "usd": 25.1459685
+   },
+   "gpt": {
+    "batch": false,
+    "calls": 405,
+    "input_tokens_est": 563979,
+    "model_id": "gpt-6.1-sol",
+    "output_tokens_max": 3240000,
+    "usd": 33.527958
+   },
+   "muse": {
+    "batch": false,
+    "calls": 405,
+    "input_tokens_est": 563979,
+    "model_id": "muse-spark-1.3",
+    "output_tokens_max": 3240000,
+    "usd": 14.47497375
+   },
+   "sonnet": {
+    "batch": false,
+    "calls": 405,
+    "input_tokens_est": 563979,
+    "model_id": "claude-sonnet-5-5",
+    "output_tokens_max": 3240000,
+    "usd": 33.527958
+   }
+  }
+ }
+}
