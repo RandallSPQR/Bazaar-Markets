@@ -1,10 +1,33 @@
 {
- "_note": "PLACEHOLDER: Randall sets max_usd_run and max_usd_day and the price table (plan 2026-12-01, items 2 and 3 before Stage 5). prices: model_id -> {\"in\", \"out\"} in $ per million tokens (live), and optionally {\"batch_in\", \"batch_out\"} (else batch calls are charged at live prices, a higher bound). Every limit 0 = no call possible.",
+ "_note": "Prices: Randall's four models (2026-12-03), from model_options.md (read from the providers' pages 2026-12-01), USD per million tokens. Limits: still 0 (no call possible) until Randall sets max_usd_run, max_usd_day, max_calls_run and max_tokens_run.",
  "max_calls_run": 0,
  "max_tokens_run": 0,
  "max_usd_run": 0.0,
  "max_usd_day": 0.0,
- "prices": {},
+ "prices": {
+  "claude-sonnet-5-5": {
+   "in": 2,
+   "out": 10,
+   "batch_in": 1,
+   "batch_out": 5
+  },
+  "gpt-6.1-sol": {
+   "in": 2,
+   "out": 10,
+   "batch_in": 1,
+   "batch_out": 5
+  },
+  "gemini-4-hydrogen": {
+   "in": 1.5,
+   "out": 7.5,
+   "batch_in": 0.75,
+   "batch_out": 3.75
+  },
+  "muse-spark-1.3": {
+   "in": 1.25,
+   "out": 4.25
+  }
+ },
  "ledger": "runs/llm_ledger.jsonl",
  "response_cache": "runs/llm_battery_v1/private/response_cache.jsonl"
 }

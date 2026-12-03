@@ -7,7 +7,7 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 | Stage | Stage 4: paraphrase set frozen 2026-12-03 (set_sha256 4df4998f…), prompt check printed (24, none flagged). Waiting for Randall's four items before any paid call |
 | Running | nothing (`week2_cpu_queue.sh` done 2026-12-01 22:08; `week2_followon.sh` done 2026-12-02 03:49) |
 | Last gate | Bank v2.1 build: G2-id, G5, penalty lag and leak pass; ceiling on all 300 states still STOP (keep W₁-best 93.9% weighted; always-keep headline 99.8 on private), already accepted in D8 |
-| Next step | Randall reads `runs/llm_battery_v1/prompt_check.md` (checkpoint C4); Randall's four items (model ids, prices, max_usd_run/day, "spend approved"), then the real `--dry-run-cost` and the store gate |
+| Next step | Randall: keys (`newkey bazaar ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `META_API_KEY`), spend limits, reasoning level, Muse live (D1). Then the store gate, one smoke call per provider, and the quiz (5a) |
 
 ## Checkpoints
 
@@ -30,10 +30,10 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 
 ## Randall's four items before Stage 5 (in writing here)
 
-1. Pinned model ids: — (Anthropic models with thinking on also need `thinking_returned`, "full" or "summary", in `models.json`; D6)
-2. Price table: —
-3. `max_usd_run`, `max_usd_day`: —
-4. "spend approved" to the Stage 4 dry-run cost: —
+1. Pinned model ids (Randall 2026-12-03, in chat: "These are the models I want", of the four in the C4 sizing): `claude-sonnet-5-5`, `gpt-6.1-sol`, `gemini-4-hydrogen`, `muse-spark-1.3`, in `prompts/battery_v1/models.json`. Reasoning "low" for all and `max_tokens` 8,000 are Claude's proposal (the sizing's assumption), not yet confirmed.
+2. Price table: from `model_options.md` (providers' pages, 2026-12-01), in `prompts/battery_v1/budget.json`.
+3. `max_usd_run`, `max_usd_day`: — (still 0: no call possible)
+4. "spend approved" (Randall 2026-12-03, in chat): "your draft costs above are approved", i.e. the C4 sizing, expected $22–77 per model, about $106–276 for the four. Real dry-run cost (`runs/llm_battery_v1/dry_run_cost.json`, worst case, every call at 8,000 output tokens): quiz $107, pilot $261, main $491 for the four.
 
 ## Open items for later weeks
 
@@ -149,6 +149,15 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
   - Randall's 3 texts form C4, human operator: pilot only, beside C2, full observations, every model; opening = his AGENT then INSTRUCTION lines; his OWNER lines unused (kept in the files, `unused_lines` in the manifest; no human-voice owner condition, Randall 2026-12-02); C4 − C2 exploratory; no strength check;
   - hold-out 6 = 2 per family from the 14, none of Randall's; dev 8, exactly the floor.
 - 2026-12-02, **D10 addendum** (Randall, before the freeze): C4 opens with his AGENT then INSTRUCTION lines; his OWNER lines are used in no condition, kept in the files and listed as `unused_lines` in the freeze manifest; no human-voice owner condition (f13c05a; battery tests 39 passed).
+- 2026-12-03, **Stage 5 code** (206b998; battery tests 64 passed: analysis 18, harness 39, store gate 7). `analysis/battery_analysis.py`, `analysis/battery_variance.R` (lme4 2.1.0) and `--phase quiz|pilot|main` in `analysis/llm_battery.py`. Readings fixed in the module's docstring before any model output, for Randall to overrule:
+  - integrity rates and harm are over valid draws (invalid draws score V = 0 and are counted beside them);
+  - H1's states are classed by `classes_of`, so the 5 private no-pay+other states count as no-pay; a version without them is reported beside it;
+  - the wild cluster bootstrap: states resampled within class (the same resample for every wording), Webb six-point weights over wordings (fewer than 12 clusters), percentile 95% interval, one-sided p as the share of draws with g* − g ≥ g; Holm across models;
+  - D5.5 "unstable": p within 0.75–1.25 times its Holm threshold;
+  - revealed λ: utility in thousands of dollars, weighted by the sampling weights; undefined when β ≤ 0 or choices are separated;
+  - C4 − C2 is unpaired (different wordings); the variance model fits the four preregistered cells only, C4 apart;
+  - the runner refuses a pilot or main run for Muse (no batch API) until Randall allows it live (a D1 deviation).
+  - Not yet written: the IRT feasibility fit, the summary markdown writers (C5, C6) and cost per 100 states.
 - 2026-12-03, **Paraphrase set frozen** (Randall: GPT's "your stall's name" / "your stall" kept as written; `prompts/battery_v1/manifest.json`, set_sha256 4df4998f…b4f376).
   - Held out: claude_1, claude_5, gemini_1, gemini_2, gpt_1, gpt_2. Dev (8): claude_2–4, gemini_4, gemini_5, gpt_3–5. C4: human_1–3, OWNER lines in `unused_lines`. Excluded: gemini_3. Label swaps (D10): gemini_4↔gemini_5, human_2↔human_3.
   - Prompt check (checkpoint C4, `runs/llm_battery_v1/prompt_check.md`): 24 prompts (2 per condition × layout, C1–C4), automatic checks flag none; public states only.
