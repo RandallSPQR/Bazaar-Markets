@@ -748,7 +748,7 @@ PHASE_RECORDS = {"quiz": f"{OUT}/quiz_records.jsonl", "pilot": f"{OUT}/pilot_rec
 QUIZ_REPORT = f"{OUT}/quiz_report.json"
 ALLOCATION = f"{OUT}/allocation.json"
 NO_BATCH = ("meta",)                 # providers with no batch API
-LIVE_APPROVED: tuple = ()            # providers Randall has allowed to run the pilot and main run live (a D1 deviation)
+LIVE_APPROVED: tuple = ("meta",)    # providers allowed to run the pilot and main run live: D11 (Randall 2026-12-03)
 
 
 def phase_manifest(phase: str, man: dict) -> tuple[dict, int | None, int]:

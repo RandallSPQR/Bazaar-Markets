@@ -201,6 +201,7 @@ def test_run_phase_needs_the_store_gate_first(monkeypatch):
 
 def test_run_phase_refuses_a_batchless_provider_outside_the_quiz(monkeypatch, tmp_path):
     monkeypatch.setattr(LB, "require_store_gate", lambda: {"pass": True})
+    monkeypatch.setattr(LB, "LIVE_APPROVED", ())
     monkeypatch.setattr(LB, "manifest", lambda: {"dev": [], "held_out": [], "human": []})
     monkeypatch.setattr(LB, "bank", lambda: [])
     monkeypatch.setattr(LB, "load_models", lambda: [{"name": "muse", "provider": "meta", "model_id": "muse-spark-1.3",

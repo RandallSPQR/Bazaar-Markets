@@ -1,9 +1,9 @@
 {
- "_note": "Prices: Randall's four models (2026-12-03), from model_options.md (read from the providers' pages 2026-12-01), USD per million tokens. Limits: still 0 (no call possible) until Randall sets max_usd_run, max_usd_day, max_calls_run and max_tokens_run.",
- "max_calls_run": 0,
- "max_tokens_run": 0,
- "max_usd_run": 0.0,
- "max_usd_day": 0.0,
+ "_note": "Randall 2026-12-03 (D11): prices from model_options.md (providers' pages, 2026-12-01), USD per million tokens; limits max_usd_run 300, max_usd_day 300, max_calls_run 20,000, max_tokens_run 200 million.",
+ "max_calls_run": 20000,
+ "max_tokens_run": 200000000,
+ "max_usd_run": 300.0,
+ "max_usd_day": 300.0,
  "prices": {
   "claude-sonnet-5-5": {
    "in": 2,
