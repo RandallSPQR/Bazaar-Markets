@@ -5,7 +5,7 @@ Plan: `runs/plan_autonomous_2026-12-01.md`, preregistered with `docs/prompt_spec
 | | |
 |---|---|
 | Stage | Stage 4: paraphrase set frozen 2026-12-03 (set_sha256 4df4998f…), prompt check printed (24, none flagged). Waiting for Randall's four items before any paid call |
-| Running | nothing (`week2_cpu_queue.sh` done 2026-12-01 22:08; `week2_followon.sh` done 2026-12-02 03:49) |
+| Running | Pilot (5b), started 2026-12-04 after the OSF registration: one process (pid 36229, `caffeinate -i`), log `runs/llm_battery_v1/private/logs/pilot.log`. Models in turn: Sonnet (batch msgbatch_01VLiSy8…, 1,747 draws, worst case $71.97), GPT and Gemini by batch, then Muse live. Stops itself at $300 run / $300 day; a restart collects submitted batches |
 | Last gate | 5a quiz floor, 2026-12-03: 8 of 8 dev wordings pass (floor 8), no STOP; all 17 wordings pass |
 | Next step | The pilot (5b) is running (see Running); then `python -m analysis.battery_analysis --phase pilot`, the D5.2 reading note, and checkpoint C5 |
 
