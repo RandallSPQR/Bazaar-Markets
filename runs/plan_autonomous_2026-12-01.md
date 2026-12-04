@@ -404,3 +404,11 @@ CHECKPOINT C7. Push the result commits. No tag (tags are Randall's). Then stop.
   1. **Models:** `claude-sonnet-5-5`, `gpt-6.1-sol`, `gemini-4-hydrogen`, `muse-spark-1.3`, each with reasoning "low" (Anthropic, OpenAI and Meta `effort`, Gemini `thinking_level`), `max_tokens` 8,000, temperature null.
   2. **Muse runs live.** Meta has no batch API, so `muse-spark-1.3` runs the pilot and the main run live, not through a batch API as D1 sets; its spend is checked call by call. Its cost in the approved estimate was already priced live.
   3. **Spend:** the C4 sizing is approved (expected about $106–276 for the four models). Limits: `max_usd_run` $300, `max_usd_day` $300, `max_calls_run` 20,000, `max_tokens_run` 200 million.
+
+## Run record
+
+Dated facts about the runs, not changes to the design (changes go under Deviations).
+
+- **OSF registration (2026-12-04, Randall).** https://osf.io/hz5rk, submitted 2026-12-04 10:13 AM, embargoed until 2027-01-31. Registered before any choice was collected from any model; the quiz (5a) was the only paid phase run. Uploaded bundle: `runs/registration_2026-12-03.zip` (sha256 8bce92ad62bb6a1d2283eae8f1574978563f9d8603955a126801013526f6025c, commit 41c2fd4), 44 files copied byte for byte from fc9e0a9: this plan with D1–D11, the prompt spec, the author brief, the frozen paraphrase set (set_sha256 4df4998f972ee2f41727637af42395e88606a54aab0ccb72616f703774b4f376), models and spend limits, and the scoring and analysis code. No private-split state and no bank lottery is in it.
+- **Pilot (5b) started after the registration** (Randall 2026-12-04: Sonnet at reasoning "low", as set in D11).
+
