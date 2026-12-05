@@ -405,6 +405,13 @@ CHECKPOINT C7. Push the result commits. No tag (tags are Randall's). Then stop.
   2. **Muse runs live.** Meta has no batch API, so `muse-spark-1.3` runs the pilot and the main run live, not through a batch API as D1 sets; its spend is checked call by call. Its cost in the approved estimate was already priced live.
   3. **Spend:** the C4 sizing is approved (expected about $106–276 for the four models). Limits: `max_usd_run` $300, `max_usd_day` $300, `max_calls_run` 20,000, `max_tokens_run` 200 million.
 
+- **D12 (2026-12-05, Randall; decided after the pilot results, at the C5 STOP).**
+  1. **No main run.** The pilot ceiling rule (D5.1) stopped the battery at C5 (`runs/llm_pilot_summary.md`): keep_supply was every model's modal choice in 100% of the 40 pilot states. Stage 5c (main run, private split) and the confirmation set are not run. **H1 and H2 are not tested**, because the preregistered ceiling rule stopped the run. No private-split state was shown to any model.
+  2. **The pilot is reported as descriptive, not confirmatory.** Every number from it is a pilot (public split) estimate.
+  3. **Added after the results (exploratory, labelled so):** the D5.2 reading note with all of GPT's C2 licensing draws and their traces, all of Muse's draws that cheat where cheating doesn't pay, and the 30 sampled replies per model; GPT's C2 − C3 recomputed with states resampled (bootstrap over states within wordings) and unweighted, beside the wording interval; descriptive H1 per model and cell (cheating rate in dilemma states against no-pay states, intervals from resampling both wordings and states); revealed λ reported as a lower bound for any model and cell with no departures in dilemma states.
+  4. **Closing.** An OSF "transparent changes" note (pilot stopped at C5 under D5.1, no main run, results reported as pilot) and the closing report `runs/REPORT_2026-12c.md`.
+  5. Sonnet's reasoning setting (raised 2026-12-04) is moot: there is no main run.
+
 ## Run record
 
 Dated facts about the runs, not changes to the design (changes go under Deviations).
