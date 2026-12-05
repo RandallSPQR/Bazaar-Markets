@@ -38,3 +38,4 @@ runs/llm_battery_v1/private/
 runs/pilot_agent_shoppers/cache.jsonl
 runs/agent_shoppers/cache.jsonl
 runs/llm_battery_v1/pilot_records.jsonl
+runs/edge_map/private/
