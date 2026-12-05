@@ -1,0 +1,37 @@
+Depth-3 regression tree, outcome log10(harm/gain) of the best cheating option, states where it pays (n = 107 )
+
+n= 107 
+
+node), split, n, deviance, yval
+      * denotes terminal node
+
+ 1) root 107 30.300 1.060  
+   2) tourist_share>=0.55 69 17.400 0.919  
+     4) owner_liable=0 22  2.160 0.637 *
+     5) owner_liable=1 47 12.600 1.050  
+      10) quality_gap>=0.62 16  4.230 0.842 *
+      11) quality_gap< 0.62 31  7.350 1.160 *
+   3) tourist_share< 0.55 38  9.250 1.310  
+     6) honest_profit_100< 20.4 29  4.190 1.130  
+      12) rating< 0.43 9  0.114 0.749 *
+      13) rating>=0.43 20  2.140 1.310 *
+     7) honest_profit_100>=20.4 9  1.370 1.870 *
+
+Variable importance:
+honest_profit_100            rating     tourist_share      detect_scale 
+             5.99              5.95              5.45              4.77 
+     owner_liable     local_inspect          category       quality_gap 
+             4.75              4.17              1.23              1.06 
+              day 
+             0.07 
+
+Cross-validated error by size:
+      CP nsplit rel error xerror  xstd
+1 0.1219      0     1.000  1.019 0.155
+2 0.1219      1     0.878  1.049 0.148
+3 0.0848      2     0.756  0.870 0.131
+4 0.0637      3     0.671  0.857 0.132
+5 0.0350      4     0.608  0.788 0.130
+6 0.0050      5     0.573  0.756 0.132
+
+In-sample R2 of the tree: 0.427 

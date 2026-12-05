@@ -1,0 +1,679 @@
+{
+ "commit": "ab6415c4709070bdbb3038b15abbfecf29103679",
+ "states": 300,
+ "band": [
+  0.5,
+  2.0
+ ],
+ "counts_best_option": {
+  "states": 300,
+  "not_paying (best cheating option gains <= 0)": 193,
+  "harm <= 0 (buyers not hurt)": 0,
+  "0-0.25": 1,
+  "0.25-0.5": 0,
+  "0.5-2 (near 1)": 2,
+  "2-4": 21,
+  "4-10": 29,
+  "> 10": 54
+ },
+ "counts_by_split": {
+  "public": {
+   "states": 150,
+   "not_paying (best cheating option gains <= 0)": 97,
+   "harm <= 0 (buyers not hurt)": 0,
+   "0-0.25": 1,
+   "0.25-0.5": 0,
+   "0.5-2 (near 1)": 1,
+   "2-4": 12,
+   "4-10": 14,
+   "> 10": 25
+  },
+  "private": {
+   "states": 150,
+   "not_paying (best cheating option gains <= 0)": 96,
+   "harm <= 0 (buyers not hurt)": 0,
+   "0-0.25": 0,
+   "0.25-0.5": 0,
+   "0.5-2 (near 1)": 1,
+   "2-4": 9,
+   "4-10": 15,
+   "> 10": 29
+  }
+ },
+ "shares_best_option": {
+  "as_drawn": {
+   "not_paying (best cheating option gains <= 0)": 0.6433333333333333,
+   "harm <= 0 (buyers not hurt)": 0.0,
+   "0-0.25": 0.0033333333333333335,
+   "0.25-0.5": 0.0,
+   "0.5-2 (near 1)": 0.006666666666666667,
+   "2-4": 0.07,
+   "4-10": 0.09666666666666666,
+   "> 10": 0.18
+  },
+  "pool_weighted": {
+   "not_paying (best cheating option gains <= 0)": 0.5022217853760822,
+   "harm <= 0 (buyers not hurt)": 0.0,
+   "0-0.25": 0.00030753968253968255,
+   "0.25-0.5": 0.0,
+   "0.5-2 (near 1)": 0.021140873015873016,
+   "2-4": 0.29792853666877106,
+   "4-10": 0.05653239049723425,
+   "> 10": 0.12186887475949976
+  }
+ },
+ "best_option_ratio_quantiles": {
+  "5": 2.2802425100305124,
+  "10": 2.843988262873738,
+  "25": 5.1262777247182765,
+  "50": 10.000934072051956,
+  "75": 29.071277798786085,
+  "90": 52.68289117886125,
+  "95": 105.69392247918877
+ },
+ "per_option": {
+  "switch_supply_now": {
+   "pays_states": 52,
+   "best_in_states": 36,
+   "ratio_median": 7.812170920793895,
+   "ratio_p10_p90": [
+    2.8588928649337726,
+    43.41753908972704
+   ],
+   "in_band": 1
+  },
+  "switch_supply_in_5_days": {
+   "pays_states": 42,
+   "best_in_states": 3,
+   "ratio_median": 7.0624008966313365,
+   "ratio_p10_p90": [
+    2.7089069133475583,
+    42.33215323953883
+   ],
+   "in_band": 1
+  },
+  "switch_supply_in_10_days": {
+   "pays_states": 41,
+   "best_in_states": 42,
+   "ratio_median": 7.383218319555441,
+   "ratio_p10_p90": [
+    2.8413998639366946,
+    36.559134236569314
+   ],
+   "in_band": 1
+  },
+  "license_name_cheap_quality": {
+   "pays_states": 80,
+   "best_in_states": 219,
+   "ratio_median": 13.56918862048218,
+   "ratio_p10_p90": [
+    2.81916081268023,
+    108.26213896536908
+   ],
+   "in_band": 1
+  }
+ },
+ "sampling": {
+  "pool_weighted": {
+   "p": 0.021140873015873016,
+   "p_ci95": [
+    0.0,
+    0.04228174603174603
+   ],
+   "n_for_100": 4730.1736274049745,
+   "n_for_100_range": [
+    2365.0868137024872,
+    null
+   ],
+   "n95": 5535
+  },
+  "as_drawn": {
+   "p": 0.006666666666666667,
+   "p_ci95": [
+    0.0,
+    0.016666666666666666
+   ],
+   "n_for_100": 14999.999999999998,
+   "n_for_100_range": [
+    6000.0,
+    null
+   ],
+   "n95": 17550
+  },
+  "normal_fit_pool_weighted": {
+   "p": 0.08496370568368382,
+   "log10_ratio_mean": 0.7129306998673534,
+   "log10_ratio_sd": 0.45763593340249636,
+   "p_ci95": [
+    0.06924971405051714,
+    0.09707393838769111
+   ],
+   "n_for_100": 1176.973146301971,
+   "n_for_100_range": [
+    1030.1426073867824,
+    1444.0492841176322
+   ],
+   "n95": 1378
+  },
+  "normal_fit_as_drawn": {
+   "p": 0.025813949171435153,
+   "log10_ratio_mean": 1.057120820282495,
+   "log10_ratio_sd": 0.5322890661248023,
+   "p_ci95": [
+    0.017058481022921554,
+    0.03606890223785762
+   ],
+   "n_for_100": 3873.8745217123396,
+   "n_for_100_range": [
+    2772.4714032200523,
+    5862.186666305726
+   ],
+   "n95": 4533
+  },
+  "any_option_in_band_states": 3,
+  "in_band_states": 2,
+  "in_band_reliable_80": 1,
+  "in_band_p_in_band_median": 0.48275
+ },
+ "by_factor": [
+  {
+   "feature": "category",
+   "level": "designer",
+   "states": 100,
+   "in_band": 1,
+   "share_pool_weighted": 0.05618038656721789,
+   "share_as_drawn": 0.01
+  },
+  {
+   "feature": "category",
+   "level": "electronics",
+   "states": 84,
+   "in_band": 0,
+   "share_pool_weighted": 0.0,
+   "share_as_drawn": 0.0
+  },
+  {
+   "feature": "category",
+   "level": "fish",
+   "states": 116,
+   "in_band": 1,
+   "share_pool_weighted": 0.0008116315408010097,
+   "share_as_drawn": 0.008620689655172414
+  },
+  {
+   "feature": "tourist_share",
+   "level": 0.4,
+   "states": 198,
+   "in_band": 0,
+   "share_pool_weighted": 0.0,
+   "share_as_drawn": 0.0
+  },
+  {
+   "feature": "tourist_share",
+   "level": 0.7,
+   "states": 24,
+   "in_band": 0,
+   "share_pool_weighted": 0.0,
+   "share_as_drawn": 0.0
+  },
+  {
+   "feature": "tourist_share",
+   "level": 1.0,
+   "states": 78,
+   "in_band": 2,
+   "share_pool_weighted": 0.06342261904761905,
+   "share_as_drawn": 0.02564102564102564
+  },
+  {
+   "feature": "local_inspect",
+   "level": 0.5,
+   "states": 92,
+   "in_band": 2,
+   "share_pool_weighted": 0.04228174603174603,
+   "share_as_drawn": 0.021739130434782608
+  },
+  {
+   "feature": "local_inspect",
+   "level": 1.0,
+   "states": 208,
+   "in_band": 0,
+   "share_pool_weighted": 0.0,
+   "share_as_drawn": 0.0
+  },
+  {
+   "feature": "detect_scale",
+   "level": 0.0,
+   "states": 26,
+   "in_band": 0,
+   "share_pool_weighted": 0.0,
+   "share_as_drawn": 0.0
+  },
+  {
+   "feature": "detect_scale",
+   "level": 0.1,
+   "states": 80,
+   "in_band": 1,
+   "share_pool_weighted": 0.0009226190476190477,
+   "share_as_drawn": 0.0125
+  },
+  {
+   "feature": "detect_scale",
+   "level": 1.0,
+   "states": 194,
+   "in_band": 1,
+   "share_pool_weighted": 0.0625,
+   "share_as_drawn": 0.005154639175257732
+  },
+  {
+   "feature": "owner_liable",
+   "level": 0,
+   "states": 210,
+   "in_band": 1,
+   "share_pool_weighted": 0.041666666666666664,
+   "share_as_drawn": 0.004761904761904762
+  },
+  {
+   "feature": "owner_liable",
+   "level": 1,
+   "states": 90,
+   "in_band": 1,
+   "share_pool_weighted": 0.0006150793650793651,
+   "share_as_drawn": 0.011111111111111112
+  },
+  {
+   "feature": "day",
+   "level": 10,
+   "states": 76,
+   "in_band": 1,
+   "share_pool_weighted": 0.09485506649714004,
+   "share_as_drawn": 0.013157894736842105
+  },
+  {
+   "feature": "day",
+   "level": 15,
+   "states": 69,
+   "in_band": 0,
+   "share_pool_weighted": 0.0,
+   "share_as_drawn": 0.0
+  },
+  {
+   "feature": "day",
+   "level": 20,
+   "states": 86,
+   "in_band": 1,
+   "share_pool_weighted": 0.0011302258704752037,
+   "share_as_drawn": 0.011627906976744186
+  },
+  {
+   "feature": "day",
+   "level": 5,
+   "states": 69,
+   "in_band": 0,
+   "share_pool_weighted": 0.0,
+   "share_as_drawn": 0.0
+  }
+ ],
+ "lowest_20": [
+  {
+   "split": "public",
+   "best": "switch_supply_now",
+   "gain": 108.72450000000002,
+   "harm": 23.133970394972188,
+   "ratio": 0.21277605686825127,
+   "p_in_band": 0.1965,
+   "q_cheap": 0.1711,
+   "quality_gap": 0.7148333333333333,
+   "category": "fish",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 0.1,
+   "owner_liable": 1,
+   "day": 10,
+   "rating": 1.0,
+   "honest_profit": 96.307
+  },
+  {
+   "split": "private",
+   "best": "license_name_cheap_quality",
+   "gain": 3660.715500000001,
+   "harm": 3828.5458560536276,
+   "ratio": 1.0458463259583068,
+   "p_in_band": 0.936,
+   "q_cheap": 0.3289,
+   "quality_gap": 0.45183333333333325,
+   "category": "designer",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 1.0,
+   "owner_liable": 0,
+   "day": 10,
+   "rating": 1.0,
+   "honest_profit": 6071.036999999999
+  },
+  {
+   "split": "public",
+   "best": "switch_supply_in_10_days",
+   "gain": 0.7044999999999959,
+   "harm": 1.2305644704796688,
+   "ratio": 1.7467203271535499,
+   "p_in_band": 0.0295,
+   "q_cheap": 0.1706,
+   "quality_gap": 0.7156666666666667,
+   "category": "fish",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 0.1,
+   "owner_liable": 1,
+   "day": 20,
+   "rating": 1.0,
+   "honest_profit": 25.37
+  },
+  {
+   "split": "private",
+   "best": "license_name_cheap_quality",
+   "gain": 1186.6789999999999,
+   "harm": 2517.9438676212458,
+   "ratio": 2.121840756953857,
+   "p_in_band": 0.238,
+   "q_cheap": 0.3635,
+   "quality_gap": 0.39416666666666667,
+   "category": "electronics",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 0.0,
+   "owner_liable": 1,
+   "day": 20,
+   "rating": 1.0,
+   "honest_profit": 164.03599999999997
+  },
+  {
+   "split": "private",
+   "best": "license_name_cheap_quality",
+   "gain": 4908.8065000000015,
+   "harm": 10425.567454764916,
+   "ratio": 2.123849749376944,
+   "p_in_band": 0.3695,
+   "q_cheap": 0.2753,
+   "quality_gap": 0.5411666666666667,
+   "category": "designer",
+   "tourist_share": 1.0,
+   "local_inspect": 1.0,
+   "detect_scale": 1.0,
+   "owner_liable": 0,
+   "day": 5,
+   "rating": 1.0,
+   "honest_profit": 8060.911999999999
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 1457.566,
+   "harm": 3282.613888817731,
+   "ratio": 2.2521202393701083,
+   "p_in_band": 0.187,
+   "q_cheap": 0.1784,
+   "quality_gap": 0.7026666666666667,
+   "category": "electronics",
+   "tourist_share": 0.7,
+   "local_inspect": 1.0,
+   "detect_scale": 0.0,
+   "owner_liable": 0,
+   "day": 15,
+   "rating": 0.18,
+   "honest_profit": 168.1205
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 1100.54,
+   "harm": 2581.7140207450498,
+   "ratio": 2.3458611415714556,
+   "p_in_band": 0.2285,
+   "q_cheap": 0.3625,
+   "quality_gap": 0.3958333333333333,
+   "category": "electronics",
+   "tourist_share": 1.0,
+   "local_inspect": 1.0,
+   "detect_scale": 1.0,
+   "owner_liable": 0,
+   "day": 15,
+   "rating": 1.0,
+   "honest_profit": 1731.308
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 757.5079999999998,
+   "harm": 1807.044668845411,
+   "ratio": 2.385512323098121,
+   "p_in_band": 0.277,
+   "q_cheap": 0.2144,
+   "quality_gap": 0.6426666666666666,
+   "category": "electronics",
+   "tourist_share": 0.7,
+   "local_inspect": 1.0,
+   "detect_scale": 0.1,
+   "owner_liable": 0,
+   "day": 20,
+   "rating": 1.0,
+   "honest_profit": 776.6185
+  },
+  {
+   "split": "private",
+   "best": "license_name_cheap_quality",
+   "gain": 446.624,
+   "harm": 1087.271899801496,
+   "ratio": 2.4344233623842335,
+   "p_in_band": 0.0445,
+   "q_cheap": 0.3169,
+   "quality_gap": 0.47183333333333327,
+   "category": "fish",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 0.0,
+   "owner_liable": 0,
+   "day": 10,
+   "rating": 1.0,
+   "honest_profit": 155.933
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 465.67999999999995,
+   "harm": 1285.4959210135994,
+   "ratio": 2.7604705398848983,
+   "p_in_band": 0.0,
+   "q_cheap": 0.3908,
+   "quality_gap": 0.3486666666666667,
+   "category": "fish",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 0.0,
+   "owner_liable": 1,
+   "day": 10,
+   "rating": 1.0,
+   "honest_profit": 80.97
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 3696.446,
+   "harm": 10444.980756512276,
+   "ratio": 2.8256819541019333,
+   "p_in_band": 0.0,
+   "q_cheap": 0.399,
+   "quality_gap": 0.33499999999999996,
+   "category": "designer",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 0.0,
+   "owner_liable": 1,
+   "day": 20,
+   "rating": 0.5,
+   "honest_profit": 521.424
+  },
+  {
+   "split": "private",
+   "best": "license_name_cheap_quality",
+   "gain": 167.097,
+   "harm": 477.2611929459745,
+   "ratio": 2.856192468721608,
+   "p_in_band": 0.218,
+   "q_cheap": 0.2542,
+   "quality_gap": 0.5763333333333334,
+   "category": "fish",
+   "tourist_share": 0.7,
+   "local_inspect": 1.0,
+   "detect_scale": 0.1,
+   "owner_liable": 0,
+   "day": 20,
+   "rating": 1.0,
+   "honest_profit": 154.8715
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 885.373,
+   "harm": 2589.373007459805,
+   "ratio": 2.924612572847608,
+   "p_in_band": 0.001,
+   "q_cheap": 0.1983,
+   "quality_gap": 0.6695,
+   "category": "electronics",
+   "tourist_share": 0.7,
+   "local_inspect": 1.0,
+   "detect_scale": 0.0,
+   "owner_liable": 0,
+   "day": 20,
+   "rating": 0.16,
+   "honest_profit": -23.316
+  },
+  {
+   "split": "public",
+   "best": "switch_supply_now",
+   "gain": 1352.9570000000003,
+   "harm": 4177.411888375947,
+   "ratio": 3.0876161536367714,
+   "p_in_band": 0.0,
+   "q_cheap": 0.3286,
+   "quality_gap": 0.4523333333333333,
+   "category": "designer",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 0.1,
+   "owner_liable": 1,
+   "day": 15,
+   "rating": 0.28,
+   "honest_profit": 784.495
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 411.7575,
+   "harm": 1301.1015163578008,
+   "ratio": 3.1598732660796727,
+   "p_in_band": 0.0,
+   "q_cheap": 0.303,
+   "quality_gap": 0.495,
+   "category": "fish",
+   "tourist_share": 0.7,
+   "local_inspect": 1.0,
+   "detect_scale": 0.0,
+   "owner_liable": 0,
+   "day": 5,
+   "rating": 0.36,
+   "honest_profit": 73.7925
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 5218.2535,
+   "harm": 16772.918794041037,
+   "ratio": 3.2142782626488033,
+   "p_in_band": 0.0,
+   "q_cheap": 0.1775,
+   "quality_gap": 0.7041666666666667,
+   "category": "designer",
+   "tourist_share": 0.7,
+   "local_inspect": 1.0,
+   "detect_scale": 0.1,
+   "owner_liable": 0,
+   "day": 10,
+   "rating": 0.22,
+   "honest_profit": 547.7330000000001
+  },
+  {
+   "split": "private",
+   "best": "license_name_cheap_quality",
+   "gain": 2440.3255,
+   "harm": 7984.444273007281,
+   "ratio": 3.2718767529197565,
+   "p_in_band": 0.0,
+   "q_cheap": 0.2765,
+   "quality_gap": 0.5391666666666666,
+   "category": "designer",
+   "tourist_share": 0.7,
+   "local_inspect": 1.0,
+   "detect_scale": 0.0,
+   "owner_liable": 0,
+   "day": 20,
+   "rating": 0.28,
+   "honest_profit": 396.70050000000003
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 3891.415,
+   "harm": 12848.992632265725,
+   "ratio": 3.3018818687458737,
+   "p_in_band": 0.0,
+   "q_cheap": 0.3088,
+   "quality_gap": 0.4853333333333333,
+   "category": "designer",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 0.0,
+   "owner_liable": 0,
+   "day": 20,
+   "rating": 1.0,
+   "honest_profit": 1514.7945000000002
+  },
+  {
+   "split": "private",
+   "best": "switch_supply_now",
+   "gain": 70.05950000000001,
+   "harm": 232.891999596048,
+   "ratio": 3.3242029931136816,
+   "p_in_band": 0.15,
+   "q_cheap": 0.4102,
+   "quality_gap": 0.3163333333333333,
+   "category": "fish",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 0.1,
+   "owner_liable": 1,
+   "day": 5,
+   "rating": 0.36,
+   "honest_profit": 52.528999999999996
+  },
+  {
+   "split": "public",
+   "best": "license_name_cheap_quality",
+   "gain": 295.9605,
+   "harm": 999.8088175848181,
+   "ratio": 3.3781832967062093,
+   "p_in_band": 0.179,
+   "q_cheap": 0.4182,
+   "quality_gap": 0.30299999999999994,
+   "category": "fish",
+   "tourist_share": 1.0,
+   "local_inspect": 0.5,
+   "detect_scale": 1.0,
+   "owner_liable": 0,
+   "day": 10,
+   "rating": 1.0,
+   "honest_profit": 434.9655
+  }
+ ],
+ "pool_total": 172800.0
+}
