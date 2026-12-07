@@ -133,6 +133,15 @@ Best cheating option (by gain), count of states:
    - A rough screening cost from these timings: one K = 5 screen of one option set under one gap is about 6/16 of a calibration job, which runs every gap. That gives about 800 s at day 5 and 120 s at days 25–29, or roughly 500 screens in 10 h on 7 workers.
 5. **What I did not do.** No gap was retuned, the edge bank was not started, and the near-substitute profile is unchanged. A gap between medium and standard (for example cheap quality around 0.45–0.52), restricting the bank to days 20–29, or redefining harm by buyer need are design choices for Randall.
 
+## Limitations
+
+- **Reviews flag any goods below the claimed quality as dishonest, regardless of the gap.** So the rating loss from switching or licensing does not depend on how close the cheap goods are, and gain barely moved between gaps. Real buyers would probably rate a near-substitute as fine; this modelling choice makes switching costlier than it might be. Changing it is for 2027 (Randall, 2026-12-07).
+- Ten states per gap; the state-sampling interval is wide (above).
+
+## Decision after this report (Randall, 2026-12-07)
+
+The small gap is kept as a named stratum, "harmless misrepresentation" (cheating pays and buyer harm ≤ 0), rather than read as a failed target. An intermediate gap [0.45, 0.52] gets one preregistered calibration try at days 20–29. Edge bank v3 becomes a late-market bank (days 20–29) with three strata: harmless, near-tie and blatant. Deviation 1 in `runs/plan_week3_2026-12-07.md` has the details.
+
 ## Files
 
 - `runs/near_substitute_calibration/summary.json` (committed: aggregates and per-state rows, no stall ids), `gid.json`.
