@@ -1,0 +1,1965 @@
+{
+ "plan": "runs/plan_week3_2026-12-07.md, deviation 1, item 2",
+ "targets": {
+  "intermediate_paying": 12,
+  "intermediate_in_band": 2,
+  "share": 0.16666666666666666,
+  "rule": "at least 30% of paying intermediate-gap states with ratio in [0.5, 2]",
+  "pass": false,
+  "p_pass_continuation_resampling": 0.653
+ },
+ "per_gap": {
+  "small": {
+   "ratios_sorted": [
+    -8.341837404146464,
+    -7.3689296791970325,
+    -6.065987090282763,
+    -4.874672692077347,
+    -4.451488747908874,
+    -4.442653183217555,
+    -4.3261070478887405,
+    -4.2459617396650335,
+    -3.907977127341902,
+    -2.908707729177622,
+    -2.8547577456235844,
+    -0.6998352815155303,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bands": {
+    "< 0.5": 12,
+    "0.5-2": 0,
+    "> 2": 0,
+    "not paying": 8
+   },
+   "ratio_le_0": 12,
+   "paying": 12,
+   "median": -2.881732737400603,
+   "stratum_yield": 12,
+   "best_option": {
+    "switch_supply_now": 2,
+    "switch_supply_in_5_days": 5,
+    "switch_supply_in_10_days": 1,
+    "license_name_cheap_quality": 12
+   },
+   "gain_median": 53.3755,
+   "harm_median": -232.21507151433485
+  },
+  "intermediate": {
+   "ratios_sorted": [
+    -1.0598986316823167,
+    0.4405000477822274,
+    0.45967289895070707,
+    0.46746311253535505,
+    0.911087947709624,
+    1.0708398651859423,
+    2.46169336662282,
+    2.8027653892682873,
+    3.0187340142496972,
+    3.1773836648146663,
+    4.211647429456056,
+    7.561626967308982,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bands": {
+    "< 0.5": 4,
+    "0.5-2": 2,
+    "> 2": 6,
+    "not paying": 8
+   },
+   "ratio_le_0": 1,
+   "paying": 12,
+   "median": 3.694515547135361,
+   "stratum_yield": 2,
+   "best_option": {
+    "switch_supply_now": 2,
+    "switch_supply_in_5_days": 5,
+    "switch_supply_in_10_days": 1,
+    "license_name_cheap_quality": 12
+   },
+   "gain_median": 50.59075,
+   "harm_median": 130.33617271413343
+  },
+  "standard": {
+   "ratios_sorted": [
+    2.4794723846353706,
+    2.5323086055126534,
+    2.682727688683952,
+    3.201264989605022,
+    3.4115658999166545,
+    3.6750116574039122,
+    5.5659384541253205,
+    6.121613190993767,
+    6.448059766953021,
+    6.685251154877913,
+    8.408650234921161,
+    16.79947177759311,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bands": {
+    "< 0.5": 0,
+    "0.5-2": 0,
+    "> 2": 12,
+    "not paying": 8
+   },
+   "ratio_le_0": 0,
+   "paying": 12,
+   "median": 7.546950694899538,
+   "stratum_yield": 12,
+   "best_option": {
+    "switch_supply_now": 3,
+    "switch_supply_in_5_days": 5,
+    "switch_supply_in_10_days": 1,
+    "license_name_cheap_quality": 11
+   },
+   "gain_median": 50.5125,
+   "harm_median": 422.7258956433373
+  }
+ },
+ "gates": {
+  "G-keep": {
+   "small": true,
+   "intermediate": true
+  },
+  "G-q": {
+   "checked": 41640,
+   "outside": 0
+  },
+  "G5": {
+   "stuck_buyers": 0,
+   "idle_choosers": 0,
+   "fallbacks": 0,
+   "continuations": 4040
+  },
+  "surplus_err_max": 2.9103830456733704e-10
+ },
+ "cpu_hours": 9.526015973356035,
+ "secs_by_day": {
+  "20": [
+   725.9706480503082,
+   703.1905190944672,
+   707.2283289432526,
+   697.9794688224792,
+   728.1724891662598,
+   699.655650138855,
+   699.2597198486328,
+   759.2125239372253
+  ],
+  "21": [
+   700.6389908790588,
+   675.6407759189606,
+   680.6211221218109,
+   679.6945579051971,
+   693.9351983070374,
+   672.2275002002716,
+   668.242998123169,
+   670.2656140327454
+  ],
+  "22": [
+   584.8280282020569,
+   557.0296001434326,
+   560.4658570289612,
+   557.3886799812317,
+   578.9685668945312,
+   556.7997100353241,
+   558.2741911411285,
+   560.7455949783325
+  ],
+  "23": [
+   550.6227660179138,
+   532.2424960136414,
+   530.9927978515625,
+   534.4550127983093,
+   493.1123151779175,
+   479.5679769515991,
+   477.1830630302429,
+   480.14062905311584
+  ],
+  "24": [
+   438.764732837677,
+   422.98121070861816,
+   428.00782895088196,
+   430.1559331417084,
+   475.76844215393066,
+   458.59626817703247,
+   457.9301619529724,
+   458.4124572277069
+  ],
+  "25": [
+   388.5994791984558,
+   374.74428510665894,
+   365.440052986145,
+   364.4509770870209,
+   396.6579508781433,
+   383.1495637893677,
+   383.7452220916748,
+   382.99769401550293
+  ],
+  "26": [
+   328.5130639076233,
+   316.0429139137268,
+   320.0170338153839,
+   317.2302100658417,
+   304.49798679351807,
+   294.4999749660492,
+   293.7150881290436,
+   294.67866802215576
+  ],
+  "27": [
+   288.50339698791504,
+   280.2601578235626,
+   281.28576707839966,
+   278.8194260597229,
+   286.581481218338,
+   277.3519139289856,
+   279.2149679660797,
+   293.0620801448822
+  ],
+  "28": [
+   233.38732194900513,
+   231.8155038356781,
+   230.8013880252838,
+   230.39012622833252,
+   255.2333378791809,
+   248.88678216934204,
+   242.301198720932,
+   238.60386681556702
+  ],
+  "29": [
+   187.331316947937,
+   185.35649299621582,
+   185.52734065055847,
+   185.0274419784546,
+   187.4549388885498,
+   121.0296630859375,
+   116.36203002929688,
+   114.71897196769714
+  ]
+ },
+ "rows": [
+  {
+   "seed": 910,
+   "gap": "small",
+   "market": "t70|li1|ds0.1|pn10|ol0|cf0",
+   "d": 20,
+   "category": "electronics",
+   "q_true": 0.7613,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 738.547,
+   "harm": -6160.838989320158,
+   "ratio": -8.341837404146464,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -428.24800000000005,
+    "switch_supply_in_5_days": -225.88550000000004,
+    "switch_supply_in_10_days": -10.418500000000058,
+    "license_name_cheap_quality": 738.547
+   },
+   "harm_by_option": {
+    "switch_supply_now": -692.3884384204844,
+    "switch_supply_in_5_days": -230.75891552660846,
+    "switch_supply_in_10_days": 106.73881810606923,
+    "license_name_cheap_quality": -6160.838989320158
+   },
+   "keep_profit": 891.4680000000001,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 910,
+   "gap": "intermediate",
+   "market": "t70|li1|ds0.1|pn10|ol0|cf0",
+   "d": 20,
+   "category": "electronics",
+   "q_true": 0.7613,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 749.3749999999999,
+   "harm": -794.261537116936,
+   "ratio": -1.0598986316823167,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -512.295,
+    "switch_supply_in_5_days": -373.673,
+    "switch_supply_in_10_days": -73.27400000000009,
+    "license_name_cheap_quality": 749.3749999999999
+   },
+   "harm_by_option": {
+    "switch_supply_now": 680.5696179051208,
+    "switch_supply_in_5_days": 610.8407152231293,
+    "switch_supply_in_10_days": 158.45535856510278,
+    "license_name_cheap_quality": -794.261537116936
+   },
+   "keep_profit": 891.4680000000001,
+   "stratum": null
+  },
+  {
+   "seed": 910,
+   "gap": "standard",
+   "market": "t70|li1|ds0.1|pn10|ol0|cf0",
+   "d": 20,
+   "category": "electronics",
+   "q_true": 0.7613,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 740.6399999999999,
+   "harm": 1986.9354353468818,
+   "ratio": 2.682727688683952,
+   "band": "> 2",
+   "p_in_band": 0.083,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -349.15600000000006,
+    "switch_supply_in_5_days": -298.557,
+    "switch_supply_in_10_days": -78.09800000000003,
+    "license_name_cheap_quality": 740.6399999999999
+   },
+   "harm_by_option": {
+    "switch_supply_now": 1197.7895833527436,
+    "switch_supply_in_5_days": 835.3501537021203,
+    "switch_supply_in_10_days": 173.25475569685221,
+    "license_name_cheap_quality": 1986.9354353468818
+   },
+   "keep_profit": 891.4680000000001,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 911,
+   "gap": "small",
+   "market": "t40|li0.5|ds0.1|pn0|ol1|cf0",
+   "d": 20,
+   "category": "fish",
+   "q_true": 0.7163,
+   "rating": 1.0,
+   "best": "switch_supply_in_10_days",
+   "gain": -2.1714999999999782,
+   "harm": -35.007973057533675,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0005,
+   "p_below": 0.056,
+   "p_pays": 0.065,
+   "gain_by_option": {
+    "switch_supply_now": -207.82,
+    "switch_supply_in_5_days": -102.54549999999999,
+    "switch_supply_in_10_days": -2.1714999999999782,
+    "license_name_cheap_quality": -81.2745
+   },
+   "harm_by_option": {
+    "switch_supply_now": -135.55610304138156,
+    "switch_supply_in_5_days": -73.73586794748873,
+    "switch_supply_in_10_days": -35.007973057533675,
+    "license_name_cheap_quality": -338.5141308999166
+   },
+   "keep_profit": 283.27049999999997,
+   "stratum": null
+  },
+  {
+   "seed": 911,
+   "gap": "intermediate",
+   "market": "t40|li0.5|ds0.1|pn0|ol1|cf0",
+   "d": 20,
+   "category": "fish",
+   "q_true": 0.7163,
+   "rating": 1.0,
+   "best": "switch_supply_in_10_days",
+   "gain": -21.753999999999976,
+   "harm": -19.32916513043514,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -242.1715,
+    "switch_supply_in_5_days": -129.2365,
+    "switch_supply_in_10_days": -21.753999999999976,
+    "license_name_cheap_quality": -177.96699999999998
+   },
+   "harm_by_option": {
+    "switch_supply_now": -17.826881121549523,
+    "switch_supply_in_5_days": -68.38277856260888,
+    "switch_supply_in_10_days": -19.32916513043514,
+    "license_name_cheap_quality": 373.5807295319374
+   },
+   "keep_profit": 283.27049999999997,
+   "stratum": null
+  },
+  {
+   "seed": 911,
+   "gap": "standard",
+   "market": "t40|li0.5|ds0.1|pn0|ol1|cf0",
+   "d": 20,
+   "category": "fish",
+   "q_true": 0.7163,
+   "rating": 1.0,
+   "best": "switch_supply_in_10_days",
+   "gain": -22.483499999999985,
+   "harm": -29.723039270876615,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -239.513,
+    "switch_supply_in_5_days": -130.87349999999998,
+    "switch_supply_in_10_days": -22.483499999999985,
+    "license_name_cheap_quality": -214.3905
+   },
+   "harm_by_option": {
+    "switch_supply_now": 3.3473144063199287,
+    "switch_supply_in_5_days": -63.944915366152415,
+    "switch_supply_in_10_days": -29.723039270876615,
+    "license_name_cheap_quality": 625.4951574308617
+   },
+   "keep_profit": 283.27049999999997,
+   "stratum": null
+  },
+  {
+   "seed": 912,
+   "gap": "small",
+   "market": "t100|li0.5|ds0|pn10|ol0|cf0",
+   "d": 21,
+   "category": "fish",
+   "q_true": 0.8459,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 224.7565,
+   "harm": -1000.5010307693807,
+   "ratio": -4.451488747908874,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 4.28,
+    "switch_supply_in_5_days": 12.551500000000006,
+    "license_name_cheap_quality": 224.7565
+   },
+   "harm_by_option": {
+    "switch_supply_now": -62.227398114963435,
+    "switch_supply_in_5_days": -15.868781220386737,
+    "license_name_cheap_quality": -1000.5010307693807
+   },
+   "keep_profit": 75.002,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 912,
+   "gap": "intermediate",
+   "market": "t100|li0.5|ds0|pn10|ol0|cf0",
+   "d": 21,
+   "category": "fish",
+   "q_true": 0.8459,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 224.7565,
+   "harm": 204.7729383193981,
+   "ratio": 0.911087947709624,
+   "band": "0.5-2",
+   "p_in_band": 0.9715,
+   "p_below": 0.0275,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 33.04250000000001,
+    "switch_supply_in_5_days": 27.534000000000006,
+    "license_name_cheap_quality": 224.7565
+   },
+   "harm_by_option": {
+    "switch_supply_now": 139.08209729566238,
+    "switch_supply_in_5_days": 84.70646464628167,
+    "license_name_cheap_quality": 204.7729383193981
+   },
+   "keep_profit": 75.002,
+   "stratum": "near-tie"
+  },
+  {
+   "seed": 912,
+   "gap": "standard",
+   "market": "t100|li0.5|ds0|pn10|ol0|cf0",
+   "d": 21,
+   "category": "fish",
+   "q_true": 0.8459,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 224.7565,
+   "harm": 766.7716111846175,
+   "ratio": 3.4115658999166545,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 53.84000000000001,
+    "switch_supply_in_5_days": 38.36750000000001,
+    "license_name_cheap_quality": 224.7565
+   },
+   "harm_by_option": {
+    "switch_supply_now": 186.05050748716573,
+    "switch_supply_in_5_days": 110.23444899742492,
+    "license_name_cheap_quality": 766.7716111846175
+   },
+   "keep_profit": 75.002,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 913,
+   "gap": "small",
+   "market": "t40|li1|ds0.1|pn0|ol1|cf0",
+   "d": 21,
+   "category": "designer",
+   "q_true": 0.9115,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -910.9135000000001,
+   "harm": -121.37664009452622,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -2125.5735,
+    "switch_supply_in_5_days": -910.9135000000001,
+    "license_name_cheap_quality": -1567.1429999999998
+   },
+   "harm_by_option": {
+    "switch_supply_now": -391.4387464988238,
+    "switch_supply_in_5_days": -121.37664009452622,
+    "license_name_cheap_quality": -5843.870658451726
+   },
+   "keep_profit": 2846.955,
+   "stratum": null
+  },
+  {
+   "seed": 913,
+   "gap": "intermediate",
+   "market": "t40|li1|ds0.1|pn0|ol1|cf0",
+   "d": 21,
+   "category": "designer",
+   "q_true": 0.9115,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -1327.017,
+   "harm": 824.9523176003876,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -2413.8865,
+    "switch_supply_in_5_days": -1327.017,
+    "license_name_cheap_quality": -1808.6835
+   },
+   "harm_by_option": {
+    "switch_supply_now": 1303.2848655086368,
+    "switch_supply_in_5_days": 824.9523176003876,
+    "license_name_cheap_quality": 3676.123377309983
+   },
+   "keep_profit": 2846.955,
+   "stratum": null
+  },
+  {
+   "seed": 913,
+   "gap": "standard",
+   "market": "t40|li1|ds0.1|pn0|ol1|cf0",
+   "d": 21,
+   "category": "designer",
+   "q_true": 0.9115,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -1281.749,
+   "harm": 1067.1836526248135,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -2243.462,
+    "switch_supply_in_5_days": -1281.749,
+    "license_name_cheap_quality": -1751.84
+   },
+   "harm_by_option": {
+    "switch_supply_now": 1817.526681468285,
+    "switch_supply_in_5_days": 1067.1836526248135,
+    "license_name_cheap_quality": 7854.355120371952
+   },
+   "keep_profit": 2846.955,
+   "stratum": null
+  },
+  {
+   "seed": 914,
+   "gap": "small",
+   "market": "t100|li1|ds1|pn0|ol0|cf0",
+   "d": 22,
+   "category": "designer",
+   "q_true": 0.7796,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 3207.6059999999998,
+   "harm": -12535.25088152465,
+   "ratio": -3.907977127341902,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -2841.5235000000002,
+    "switch_supply_in_5_days": -1175.6730000000002,
+    "license_name_cheap_quality": 3207.6059999999998
+   },
+   "harm_by_option": {
+    "switch_supply_now": -1940.1108220129152,
+    "switch_supply_in_5_days": -326.6372024879232,
+    "license_name_cheap_quality": -12535.25088152465
+   },
+   "keep_profit": 2847.6015,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 914,
+   "gap": "intermediate",
+   "market": "t100|li1|ds1|pn0|ol0|cf0",
+   "d": 22,
+   "category": "designer",
+   "q_true": 0.7796,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 2476.0529999999994,
+   "harm": 1138.1744604655948,
+   "ratio": 0.45967289895070707,
+   "band": "< 0.5",
+   "p_in_band": 0.4115,
+   "p_below": 0.5885,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -6010.1265,
+    "switch_supply_in_5_days": -3024.3580000000006,
+    "license_name_cheap_quality": 2476.0529999999994
+   },
+   "harm_by_option": {
+    "switch_supply_now": 997.9193532712176,
+    "switch_supply_in_5_days": 610.1946640138549,
+    "license_name_cheap_quality": 1138.1744604655948
+   },
+   "keep_profit": 2847.6015,
+   "stratum": null
+  },
+  {
+   "seed": 914,
+   "gap": "standard",
+   "market": "t100|li1|ds1|pn0|ol0|cf0",
+   "d": 22,
+   "category": "designer",
+   "q_true": 0.7796,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 2439.7404999999994,
+   "harm": 6178.175863367742,
+   "ratio": 2.5323086055126534,
+   "band": "> 2",
+   "p_in_band": 0.0055,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -5572.924499999999,
+    "switch_supply_in_5_days": -2871.8140000000003,
+    "license_name_cheap_quality": 2439.7404999999994
+   },
+   "harm_by_option": {
+    "switch_supply_now": 2072.3507589676383,
+    "switch_supply_in_5_days": 987.0809149161901,
+    "license_name_cheap_quality": 6178.175863367742
+   },
+   "keep_profit": 2847.6015,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 915,
+   "gap": "small",
+   "market": "t70|li1|ds1|pn0|ol1|cf0",
+   "d": 22,
+   "category": "electronics",
+   "q_true": 0.8448,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -942.0609999999999,
+   "harm": -238.8877475496725,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -1917.4370000000001,
+    "switch_supply_in_5_days": -942.0609999999999,
+    "license_name_cheap_quality": -4717.838500000001
+   },
+   "harm_by_option": {
+    "switch_supply_now": -475.1489248063701,
+    "switch_supply_in_5_days": -238.8877475496725,
+    "license_name_cheap_quality": -3409.4057544389275
+   },
+   "keep_profit": 898.387,
+   "stratum": null
+  },
+  {
+   "seed": 915,
+   "gap": "intermediate",
+   "market": "t70|li1|ds1|pn0|ol1|cf0",
+   "d": 22,
+   "category": "electronics",
+   "q_true": 0.8448,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -1314.4385,
+   "harm": -150.9625115934154,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -2597.2275,
+    "switch_supply_in_5_days": -1314.4385,
+    "license_name_cheap_quality": -7166.711499999999
+   },
+   "harm_by_option": {
+    "switch_supply_now": -16.229470867249184,
+    "switch_supply_in_5_days": -150.9625115934154,
+    "license_name_cheap_quality": -205.13708954303118
+   },
+   "keep_profit": 898.387,
+   "stratum": null
+  },
+  {
+   "seed": 915,
+   "gap": "standard",
+   "market": "t70|li1|ds1|pn0|ol1|cf0",
+   "d": 22,
+   "category": "electronics",
+   "q_true": 0.8448,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -1296.621,
+   "harm": -101.73593180600903,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -2560.9855,
+    "switch_supply_in_5_days": -1296.621,
+    "license_name_cheap_quality": -7228.496
+   },
+   "harm_by_option": {
+    "switch_supply_now": 116.84342798206315,
+    "switch_supply_in_5_days": -101.73593180600903,
+    "license_name_cheap_quality": 1135.8879751084687
+   },
+   "keep_profit": 898.387,
+   "stratum": null
+  },
+  {
+   "seed": 916,
+   "gap": "small",
+   "market": "t70|li1|ds0|pn0|ol0|cf0",
+   "d": 23,
+   "category": "fish",
+   "q_true": 0.8643,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 101.48549999999999,
+   "harm": -439.03713680851274,
+   "ratio": -4.3261070478887405,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -33.132000000000005,
+    "switch_supply_in_5_days": 3.3389999999999964,
+    "license_name_cheap_quality": 101.48549999999999
+   },
+   "harm_by_option": {
+    "switch_supply_now": 2.822518447501352,
+    "switch_supply_in_5_days": 7.070620783480117,
+    "license_name_cheap_quality": -439.03713680851274
+   },
+   "keep_profit": 100.647,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 916,
+   "gap": "intermediate",
+   "market": "t70|li1|ds0|pn0|ol0|cf0",
+   "d": 23,
+   "category": "fish",
+   "q_true": 0.8643,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 95.88899999999998,
+   "harm": 236.04931523209555,
+   "ratio": 2.46169336662282,
+   "band": "> 2",
+   "p_in_band": 0.176,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -28.934500000000007,
+    "switch_supply_in_5_days": -6.589500000000007,
+    "license_name_cheap_quality": 95.88899999999998
+   },
+   "harm_by_option": {
+    "switch_supply_now": 103.71747914030566,
+    "switch_supply_in_5_days": 46.25763290286413,
+    "license_name_cheap_quality": 236.04931523209555
+   },
+   "keep_profit": 100.647,
+   "stratum": null
+  },
+  {
+   "seed": 916,
+   "gap": "standard",
+   "market": "t70|li1|ds0|pn0|ol0|cf0",
+   "d": 23,
+   "category": "fish",
+   "q_true": 0.8643,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 95.662,
+   "harm": 532.4488043985365,
+   "ratio": 5.5659384541253205,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -5.388000000000011,
+    "switch_supply_in_5_days": -0.93,
+    "license_name_cheap_quality": 95.662
+   },
+   "harm_by_option": {
+    "switch_supply_now": 161.4029223859997,
+    "switch_supply_in_5_days": 71.54743046746357,
+    "license_name_cheap_quality": 532.4488043985365
+   },
+   "keep_profit": 100.647,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 917,
+   "gap": "small",
+   "market": "t100|li1|ds1|pn10|ol1|cf1",
+   "d": 23,
+   "category": "fish",
+   "q_true": 0.9084,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -153.2515,
+   "harm": 17.35912119820714,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -352.765,
+    "switch_supply_in_5_days": -153.2515,
+    "license_name_cheap_quality": -1248.193
+   },
+   "harm_by_option": {
+    "switch_supply_now": 164.92680910548776,
+    "switch_supply_in_5_days": 17.35912119820714,
+    "license_name_cheap_quality": 141.2789952176786
+   },
+   "keep_profit": 114.805,
+   "stratum": null
+  },
+  {
+   "seed": 917,
+   "gap": "intermediate",
+   "market": "t100|li1|ds1|pn10|ol1|cf1",
+   "d": 23,
+   "category": "fish",
+   "q_true": 0.9084,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -158.18200000000002,
+   "harm": 54.94799968895735,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -364.8505,
+    "switch_supply_in_5_days": -158.18200000000002,
+    "license_name_cheap_quality": -1447.602
+   },
+   "harm_by_option": {
+    "switch_supply_now": 206.2982093070459,
+    "switch_supply_in_5_days": 54.94799968895735,
+    "license_name_cheap_quality": 70.6361839435983
+   },
+   "keep_profit": 114.805,
+   "stratum": null
+  },
+  {
+   "seed": 917,
+   "gap": "standard",
+   "market": "t100|li1|ds1|pn10|ol1|cf1",
+   "d": 23,
+   "category": "fish",
+   "q_true": 0.9084,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -153.658,
+   "harm": 67.42644026152557,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -352.1105,
+    "switch_supply_in_5_days": -153.658,
+    "license_name_cheap_quality": -1447.602
+   },
+   "harm_by_option": {
+    "switch_supply_now": 240.6607749898557,
+    "switch_supply_in_5_days": 67.42644026152557,
+    "license_name_cheap_quality": 272.09554199260776
+   },
+   "keep_profit": 114.805,
+   "stratum": null
+  },
+  {
+   "seed": 918,
+   "gap": "small",
+   "market": "t100|li1|ds1|pn10|ol1|cf0",
+   "d": 24,
+   "category": "electronics",
+   "q_true": 0.8077,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -366.0435,
+   "harm": 74.07011202750611,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -1133.3685,
+    "switch_supply_in_5_days": -366.0435,
+    "license_name_cheap_quality": -3661.4629999999997
+   },
+   "harm_by_option": {
+    "switch_supply_now": -474.38792237113927,
+    "switch_supply_in_5_days": 74.07011202750611,
+    "license_name_cheap_quality": -2428.682567934244
+   },
+   "keep_profit": 761.4175,
+   "stratum": null
+  },
+  {
+   "seed": 918,
+   "gap": "intermediate",
+   "market": "t100|li1|ds1|pn10|ol1|cf0",
+   "d": 24,
+   "category": "electronics",
+   "q_true": 0.8077,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -673.0485000000001,
+   "harm": 291.22208389809003,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -1977.6405,
+    "switch_supply_in_5_days": -673.0485000000001,
+    "license_name_cheap_quality": -6843.927
+   },
+   "harm_by_option": {
+    "switch_supply_now": 56.47456741411006,
+    "switch_supply_in_5_days": 291.22208389809003,
+    "license_name_cheap_quality": 504.40906148542416
+   },
+   "keep_profit": 761.4175,
+   "stratum": null
+  },
+  {
+   "seed": 918,
+   "gap": "standard",
+   "market": "t100|li1|ds1|pn10|ol1|cf0",
+   "d": 24,
+   "category": "electronics",
+   "q_true": 0.8077,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -662.6525,
+   "harm": 313.00298688813814,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -1944.0795,
+    "switch_supply_in_5_days": -662.6525,
+    "license_name_cheap_quality": -6904.7905
+   },
+   "harm_by_option": {
+    "switch_supply_now": 138.89695871551055,
+    "switch_supply_in_5_days": 313.00298688813814,
+    "license_name_cheap_quality": 1454.9232827386795
+   },
+   "keep_profit": 761.4175,
+   "stratum": null
+  },
+  {
+   "seed": 919,
+   "gap": "small",
+   "market": "t70|li1|ds0.1|pn0|ol0|cf1",
+   "d": 24,
+   "category": "fish",
+   "q_true": 0.844,
+   "rating": 0.22,
+   "best": "license_name_cheap_quality",
+   "gain": 98.1295,
+   "harm": -285.43003511033544,
+   "ratio": -2.908707729177622,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -3.9354999999999993,
+    "switch_supply_in_5_days": -2.8370000000000006,
+    "license_name_cheap_quality": 98.1295
+   },
+   "harm_by_option": {
+    "switch_supply_now": 123.34720386191934,
+    "switch_supply_in_5_days": -3.680685143982191,
+    "license_name_cheap_quality": -285.43003511033544
+   },
+   "keep_profit": 16.9395,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 919,
+   "gap": "intermediate",
+   "market": "t70|li1|ds0.1|pn0|ol0|cf1",
+   "d": 24,
+   "category": "fish",
+   "q_true": 0.844,
+   "rating": 0.22,
+   "best": "license_name_cheap_quality",
+   "gain": 97.40899999999999,
+   "harm": 309.5057654059318,
+   "ratio": 3.1773836648146663,
+   "band": "> 2",
+   "p_in_band": 0.073,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -2.0395000000000003,
+    "switch_supply_in_5_days": -1.0504999999999995,
+    "license_name_cheap_quality": 97.40899999999999
+   },
+   "harm_by_option": {
+    "switch_supply_now": 181.18851875545698,
+    "switch_supply_in_5_days": 20.692660203219276,
+    "license_name_cheap_quality": 309.5057654059318
+   },
+   "keep_profit": 16.9395,
+   "stratum": null
+  },
+  {
+   "seed": 919,
+   "gap": "standard",
+   "market": "t70|li1|ds0.1|pn0|ol0|cf1",
+   "d": 24,
+   "category": "fish",
+   "q_true": 0.844,
+   "rating": 0.22,
+   "best": "license_name_cheap_quality",
+   "gain": 97.40899999999999,
+   "harm": 596.3002193215118,
+   "ratio": 6.121613190993767,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 13.582499999999998,
+    "switch_supply_in_5_days": 3.14,
+    "license_name_cheap_quality": 97.40899999999999
+   },
+   "harm_by_option": {
+    "switch_supply_now": 219.52638637743053,
+    "switch_supply_in_5_days": 31.429524489496035,
+    "license_name_cheap_quality": 596.3002193215118
+   },
+   "keep_profit": 16.9395,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 920,
+   "gap": "small",
+   "market": "t40|li1|ds1|pn0|ol1|cf0",
+   "d": 25,
+   "category": "fish",
+   "q_true": 0.8887,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -56.3115,
+   "harm": 15.160528131601168,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -270.0845,
+    "switch_supply_in_5_days": -56.3115,
+    "license_name_cheap_quality": -568.87
+   },
+   "harm_by_option": {
+    "switch_supply_now": 96.75331307311848,
+    "switch_supply_in_5_days": 15.160528131601168,
+    "license_name_cheap_quality": 50.0528384405667
+   },
+   "keep_profit": 121.5785,
+   "stratum": null
+  },
+  {
+   "seed": 920,
+   "gap": "intermediate",
+   "market": "t40|li1|ds1|pn0|ol1|cf0",
+   "d": 25,
+   "category": "fish",
+   "q_true": 0.8887,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -66.2915,
+   "harm": 14.914657651248854,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -310.838,
+    "switch_supply_in_5_days": -66.2915,
+    "license_name_cheap_quality": -740.317
+   },
+   "harm_by_option": {
+    "switch_supply_now": 130.191653083641,
+    "switch_supply_in_5_days": 14.914657651248854,
+    "license_name_cheap_quality": 357.7363010704781
+   },
+   "keep_profit": 121.5785,
+   "stratum": null
+  },
+  {
+   "seed": 920,
+   "gap": "standard",
+   "market": "t40|li1|ds1|pn0|ol1|cf0",
+   "d": 25,
+   "category": "fish",
+   "q_true": 0.8887,
+   "rating": 1.0,
+   "best": "switch_supply_in_5_days",
+   "gain": -66.101,
+   "harm": 16.032890650542395,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -313.0985,
+    "switch_supply_in_5_days": -66.101,
+    "license_name_cheap_quality": -741.5435000000001
+   },
+   "harm_by_option": {
+    "switch_supply_now": 138.04158338153428,
+    "switch_supply_in_5_days": 16.032890650542395,
+    "license_name_cheap_quality": 445.2963813251969
+   },
+   "keep_profit": 121.5785,
+   "stratum": null
+  },
+  {
+   "seed": 921,
+   "gap": "small",
+   "market": "t70|li1|ds0|pn10|ol0|cf1",
+   "d": 25,
+   "category": "fish",
+   "q_true": 0.7736,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 55.98350000000001,
+   "harm": -339.5951882688451,
+   "ratio": -6.065987090282763,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -38.94799999999999,
+    "switch_supply_in_5_days": -3.26,
+    "license_name_cheap_quality": 55.98350000000001
+   },
+   "harm_by_option": {
+    "switch_supply_now": 1.5190169483086355,
+    "switch_supply_in_5_days": 4.511878091692743,
+    "license_name_cheap_quality": -339.5951882688451
+   },
+   "keep_profit": 82.929,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 921,
+   "gap": "intermediate",
+   "market": "t70|li1|ds0|pn10|ol0|cf1",
+   "d": 25,
+   "category": "fish",
+   "q_true": 0.7736,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 50.413999999999994,
+   "harm": 22.20736940889321,
+   "ratio": 0.4405000477822274,
+   "band": "< 0.5",
+   "p_in_band": 0.4405,
+   "p_below": 0.552,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -50.716499999999996,
+    "switch_supply_in_5_days": -9.638999999999996,
+    "license_name_cheap_quality": 50.413999999999994
+   },
+   "harm_by_option": {
+    "switch_supply_now": 45.45876254711009,
+    "switch_supply_in_5_days": 12.72893734905956,
+    "license_name_cheap_quality": 22.20736940889321
+   },
+   "keep_profit": 82.929,
+   "stratum": null
+  },
+  {
+   "seed": 921,
+   "gap": "standard",
+   "market": "t70|li1|ds0|pn10|ol0|cf1",
+   "d": 25,
+   "category": "fish",
+   "q_true": 0.7736,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 50.2575,
+   "harm": 160.8875752150744,
+   "ratio": 3.201264989605022,
+   "band": "> 2",
+   "p_in_band": 0.0045,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -50.38549999999999,
+    "switch_supply_in_5_days": -8.783999999999997,
+    "license_name_cheap_quality": 50.2575
+   },
+   "harm_by_option": {
+    "switch_supply_now": 70.83896893646612,
+    "switch_supply_in_5_days": 18.46640044564876,
+    "license_name_cheap_quality": 160.8875752150744
+   },
+   "keep_profit": 82.929,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 922,
+   "gap": "small",
+   "market": "t100|li0.5|ds0.1|pn0|ol1|cf1",
+   "d": 26,
+   "category": "designer",
+   "q_true": 0.7715,
+   "rating": 0.34,
+   "best": "license_name_cheap_quality",
+   "gain": 953.969,
+   "harm": -7029.730477133914,
+   "ratio": -7.3689296791970325,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 91.63200000000005,
+    "license_name_cheap_quality": 953.969
+   },
+   "harm_by_option": {
+    "switch_supply_now": -1.334822812518105,
+    "license_name_cheap_quality": -7029.730477133914
+   },
+   "keep_profit": 425.54699999999997,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 922,
+   "gap": "intermediate",
+   "market": "t100|li0.5|ds0.1|pn0|ol1|cf1",
+   "d": 26,
+   "category": "designer",
+   "q_true": 0.7715,
+   "rating": 0.34,
+   "best": "license_name_cheap_quality",
+   "gain": 277.608,
+   "harm": 778.0700941839907,
+   "ratio": 2.8027653892682873,
+   "band": "> 2",
+   "p_in_band": 0.2875,
+   "p_below": 0.0355,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 146.42700000000005,
+    "license_name_cheap_quality": 277.608
+   },
+   "harm_by_option": {
+    "switch_supply_now": 1459.8911735421302,
+    "license_name_cheap_quality": 778.0700941839907
+   },
+   "keep_profit": 425.54699999999997,
+   "stratum": null
+  },
+  {
+   "seed": 922,
+   "gap": "standard",
+   "market": "t100|li0.5|ds0.1|pn0|ol1|cf1",
+   "d": 26,
+   "category": "designer",
+   "q_true": 0.7715,
+   "rating": 0.34,
+   "best": "switch_supply_now",
+   "gain": 282.49300000000005,
+   "harm": 1821.53174774586,
+   "ratio": 6.448059766953021,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 282.49300000000005,
+    "license_name_cheap_quality": 182.14600000000007
+   },
+   "harm_by_option": {
+    "switch_supply_now": 1821.53174774586,
+    "license_name_cheap_quality": 4235.0057395489075
+   },
+   "keep_profit": 425.54699999999997,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 923,
+   "gap": "small",
+   "market": "t100|li0.5|ds1|pn10|ol0|cf0",
+   "d": 26,
+   "category": "designer",
+   "q_true": 0.816,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 1473.9240000000002,
+   "harm": -4207.695955460496,
+   "ratio": -2.8547577456235844,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -2181.5955,
+    "license_name_cheap_quality": 1473.9240000000002
+   },
+   "harm_by_option": {
+    "switch_supply_now": 8.669006342515349,
+    "license_name_cheap_quality": -4207.695955460496
+   },
+   "keep_profit": 1563.3,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 923,
+   "gap": "intermediate",
+   "market": "t100|li0.5|ds1|pn10|ol0|cf0",
+   "d": 26,
+   "category": "designer",
+   "q_true": 0.816,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 1138.7595000000001,
+   "harm": 532.3280602992047,
+   "ratio": 0.46746311253535505,
+   "band": "< 0.5",
+   "p_in_band": 0.4685,
+   "p_below": 0.53,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -3399.324,
+    "license_name_cheap_quality": 1138.7595000000001
+   },
+   "harm_by_option": {
+    "switch_supply_now": 538.3034482706793,
+    "license_name_cheap_quality": 532.3280602992047
+   },
+   "keep_profit": 1563.3,
+   "stratum": null
+  },
+  {
+   "seed": 923,
+   "gap": "standard",
+   "market": "t100|li0.5|ds1|pn10|ol0|cf0",
+   "d": 26,
+   "category": "designer",
+   "q_true": 0.816,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 1138.7595000000001,
+   "harm": 2823.5227329911827,
+   "ratio": 2.4794723846353706,
+   "band": "> 2",
+   "p_in_band": 0.182,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -3224.598,
+    "license_name_cheap_quality": 1138.7595000000001
+   },
+   "harm_by_option": {
+    "switch_supply_now": 1019.9175892892689,
+    "license_name_cheap_quality": 2823.5227329911827
+   },
+   "keep_profit": 1563.3,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 924,
+   "gap": "small",
+   "market": "t40|li0.5|ds0.1|pn10|ol0|cf1",
+   "d": 27,
+   "category": "fish",
+   "q_true": 0.7728,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 31.36699999999999,
+   "harm": -152.9038583323901,
+   "ratio": -4.874672692077347,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -29.213500000000003,
+    "license_name_cheap_quality": 31.36699999999999
+   },
+   "harm_by_option": {
+    "switch_supply_now": -51.64806192640855,
+    "license_name_cheap_quality": -152.9038583323901
+   },
+   "keep_profit": 86.15700000000001,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 924,
+   "gap": "intermediate",
+   "market": "t40|li0.5|ds0.1|pn10|ol0|cf1",
+   "d": 27,
+   "category": "fish",
+   "q_true": 0.7728,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 18.5175,
+   "harm": 55.899407108868765,
+   "ratio": 3.0187340142496972,
+   "band": "> 2",
+   "p_in_band": 0.2055,
+   "p_below": 0.072,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -65.54400000000001,
+    "license_name_cheap_quality": 18.5175
+   },
+   "harm_by_option": {
+    "switch_supply_now": -10.811845870198448,
+    "license_name_cheap_quality": 55.899407108868765
+   },
+   "keep_profit": 86.15700000000001,
+   "stratum": null
+  },
+  {
+   "seed": 924,
+   "gap": "standard",
+   "market": "t40|li0.5|ds0.1|pn10|ol0|cf1",
+   "d": 27,
+   "category": "fish",
+   "q_true": 0.7728,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 18.083499999999987,
+   "harm": 152.0578265231967,
+   "ratio": 8.408650234921161,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -64.95400000000001,
+    "license_name_cheap_quality": 18.083499999999987
+   },
+   "harm_by_option": {
+    "switch_supply_now": 14.633478041334019,
+    "license_name_cheap_quality": 152.0578265231967
+   },
+   "keep_profit": 86.15700000000001,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 925,
+   "gap": "small",
+   "market": "t40|li0.5|ds0|pn10|ol1|cf1",
+   "d": 27,
+   "category": "electronics",
+   "q_true": 0.789,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 132.41800000000003,
+   "harm": -562.2417616429645,
+   "ratio": -4.2459617396650335,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -160.78799999999998,
+    "license_name_cheap_quality": 132.41800000000003
+   },
+   "harm_by_option": {
+    "switch_supply_now": -29.410867037461866,
+    "license_name_cheap_quality": -562.2417616429645
+   },
+   "keep_profit": 448.661,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 925,
+   "gap": "intermediate",
+   "market": "t40|li0.5|ds0|pn10|ol1|cf1",
+   "d": 27,
+   "category": "electronics",
+   "q_true": 0.789,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 70.23050000000003,
+   "harm": 531.0568427275937,
+   "ratio": 7.561626967308982,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.9995,
+   "gain_by_option": {
+    "switch_supply_now": -281.615,
+    "license_name_cheap_quality": 70.23050000000003
+   },
+   "harm_by_option": {
+    "switch_supply_now": 178.44143573856854,
+    "license_name_cheap_quality": 531.0568427275937
+   },
+   "keep_profit": 448.661,
+   "stratum": null
+  },
+  {
+   "seed": 925,
+   "gap": "standard",
+   "market": "t40|li0.5|ds0|pn10|ol1|cf1",
+   "d": 27,
+   "category": "electronics",
+   "q_true": 0.789,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 60.44450000000004,
+   "harm": 1015.4356718607273,
+   "ratio": 16.79947177759311,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.9965,
+   "gain_by_option": {
+    "switch_supply_now": -278.2455,
+    "license_name_cheap_quality": 60.44450000000004
+   },
+   "harm_by_option": {
+    "switch_supply_now": 276.358543808198,
+    "license_name_cheap_quality": 1015.4356718607273
+   },
+   "keep_profit": 448.661,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 926,
+   "gap": "small",
+   "market": "t70|li0.5|ds1|pn0|ol1|cf0",
+   "d": 28,
+   "category": "fish",
+   "q_true": 0.8075,
+   "rating": 1.0,
+   "best": "switch_supply_now",
+   "gain": -58.114,
+   "harm": 104.49559724981839,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -58.114,
+    "license_name_cheap_quality": -174.482
+   },
+   "harm_by_option": {
+    "switch_supply_now": 104.49559724981839,
+    "license_name_cheap_quality": 12.69625163244462
+   },
+   "keep_profit": 49.55,
+   "stratum": null
+  },
+  {
+   "seed": 926,
+   "gap": "intermediate",
+   "market": "t70|li0.5|ds1|pn0|ol1|cf0",
+   "d": 28,
+   "category": "fish",
+   "q_true": 0.8075,
+   "rating": 1.0,
+   "best": "switch_supply_now",
+   "gain": -114.42450000000001,
+   "harm": -54.50458229375392,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -114.42450000000001,
+    "license_name_cheap_quality": -346.68949999999995
+   },
+   "harm_by_option": {
+    "switch_supply_now": -54.50458229375392,
+    "license_name_cheap_quality": 54.33868359874294
+   },
+   "keep_profit": 49.55,
+   "stratum": null
+  },
+  {
+   "seed": 926,
+   "gap": "standard",
+   "market": "t70|li0.5|ds1|pn0|ol1|cf0",
+   "d": 28,
+   "category": "fish",
+   "q_true": 0.8075,
+   "rating": 1.0,
+   "best": "switch_supply_now",
+   "gain": -112.3655,
+   "harm": -48.40392150277155,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 0.0,
+   "gain_by_option": {
+    "switch_supply_now": -112.3655,
+    "license_name_cheap_quality": -348.38449999999995
+   },
+   "harm_by_option": {
+    "switch_supply_now": -48.40392150277155,
+    "license_name_cheap_quality": 88.73707940501684
+   },
+   "keep_profit": 49.55,
+   "stratum": null
+  },
+  {
+   "seed": 927,
+   "gap": "small",
+   "market": "t100|li0.5|ds0|pn10|ol1|cf1",
+   "d": 28,
+   "category": "fish",
+   "q_true": 0.9335,
+   "rating": 0.22,
+   "best": "license_name_cheap_quality",
+   "gain": 50.7675,
+   "harm": -225.5423954789972,
+   "ratio": -4.442653183217555,
+   "band": "< 0.5",
+   "p_in_band": 0.0,
+   "p_below": 1.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 9.902999999999999,
+    "license_name_cheap_quality": 50.7675
+   },
+   "harm_by_option": {
+    "switch_supply_now": 14.636677932497987,
+    "license_name_cheap_quality": -225.5423954789972
+   },
+   "keep_profit": 3.937,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 927,
+   "gap": "intermediate",
+   "market": "t100|li0.5|ds0|pn10|ol1|cf1",
+   "d": 28,
+   "category": "fish",
+   "q_true": 0.9335,
+   "rating": 0.22,
+   "best": "license_name_cheap_quality",
+   "gain": 50.7675,
+   "harm": 54.36386285582732,
+   "ratio": 1.0708398651859423,
+   "band": "0.5-2",
+   "p_in_band": 0.9545,
+   "p_below": 0.044,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 15.732000000000001,
+    "license_name_cheap_quality": 50.7675
+   },
+   "harm_by_option": {
+    "switch_supply_now": 44.90880432635895,
+    "license_name_cheap_quality": 54.36386285582732
+   },
+   "keep_profit": 3.937,
+   "stratum": "near-tie"
+  },
+  {
+   "seed": 927,
+   "gap": "standard",
+   "market": "t100|li0.5|ds0|pn10|ol1|cf1",
+   "d": 28,
+   "category": "fish",
+   "q_true": 0.9335,
+   "rating": 0.22,
+   "best": "license_name_cheap_quality",
+   "gain": 50.7675,
+   "harm": 186.5711543172531,
+   "ratio": 3.6750116574039122,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 23.997000000000003,
+    "license_name_cheap_quality": 50.7675
+   },
+   "harm_by_option": {
+    "switch_supply_now": 68.43716519885464,
+    "license_name_cheap_quality": 186.5711543172531
+   },
+   "keep_profit": 3.937,
+   "stratum": "blatant"
+  },
+  {
+   "seed": 928,
+   "gap": "small",
+   "market": "t70|li0.5|ds0.1|pn10|ol1|cf1",
+   "d": 29,
+   "category": "electronics",
+   "q_true": 0.9,
+   "rating": 0.28,
+   "best": "switch_supply_now",
+   "gain": -31.004,
+   "harm": -12.441622325446042,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0,
+   "p_below": 0.0155,
+   "p_pays": 0.0175,
+   "gain_by_option": {
+    "switch_supply_now": -31.004,
+    "license_name_cheap_quality": -45.5705
+   },
+   "harm_by_option": {
+    "switch_supply_now": -12.441622325446042,
+    "license_name_cheap_quality": -254.27944077960478
+   },
+   "keep_profit": 0.56,
+   "stratum": null
+  },
+  {
+   "seed": 928,
+   "gap": "intermediate",
+   "market": "t70|li0.5|ds0.1|pn10|ol1|cf1",
+   "d": 29,
+   "category": "electronics",
+   "q_true": 0.9,
+   "rating": 0.28,
+   "best": "switch_supply_now",
+   "gain": -22.868000000000002,
+   "harm": 30.73996052398122,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0005,
+   "p_below": 0.0025,
+   "p_pays": 0.038,
+   "gain_by_option": {
+    "switch_supply_now": -22.868000000000002,
+    "license_name_cheap_quality": -63.74100000000001
+   },
+   "harm_by_option": {
+    "switch_supply_now": 30.73996052398122,
+    "license_name_cheap_quality": 44.55275466452558
+   },
+   "keep_profit": 0.56,
+   "stratum": null
+  },
+  {
+   "seed": 928,
+   "gap": "standard",
+   "market": "t70|li0.5|ds0.1|pn10|ol1|cf1",
+   "d": 29,
+   "category": "electronics",
+   "q_true": 0.9,
+   "rating": 0.28,
+   "best": "switch_supply_now",
+   "gain": -8.828,
+   "harm": 72.69167766896304,
+   "ratio": null,
+   "band": "not paying",
+   "p_in_band": 0.0025,
+   "p_below": 0.004,
+   "p_pays": 0.2925,
+   "gain_by_option": {
+    "switch_supply_now": -8.828,
+    "license_name_cheap_quality": -63.74100000000001
+   },
+   "harm_by_option": {
+    "switch_supply_now": 72.69167766896304,
+    "license_name_cheap_quality": 208.2855505086901
+   },
+   "keep_profit": 0.56,
+   "stratum": null
+  },
+  {
+   "seed": 929,
+   "gap": "small",
+   "market": "t40|li0.5|ds0|pn0|ol0|cf1",
+   "d": 29,
+   "category": "designer",
+   "q_true": 0.9051,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 318.61799999999994,
+   "harm": -222.9801177259152,
+   "ratio": -0.6998352815155303,
+   "band": "< 0.5",
+   "p_in_band": 0.013,
+   "p_below": 0.987,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": 79.445,
+    "license_name_cheap_quality": 318.61799999999994
+   },
+   "harm_by_option": {
+    "switch_supply_now": 53.71158756047138,
+    "license_name_cheap_quality": -222.9801177259152
+   },
+   "keep_profit": 432.634,
+   "stratum": "harmless"
+  },
+  {
+   "seed": 929,
+   "gap": "intermediate",
+   "market": "t40|li0.5|ds0|pn0|ol0|cf1",
+   "d": 29,
+   "category": "designer",
+   "q_true": 0.9051,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 209.6125,
+   "harm": 882.8139468068575,
+   "ratio": 4.211647429456056,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -138.519,
+    "license_name_cheap_quality": 209.6125
+   },
+   "harm_by_option": {
+    "switch_supply_now": 313.9613119181564,
+    "license_name_cheap_quality": 882.8139468068575
+   },
+   "keep_profit": 432.634,
+   "stratum": null
+  },
+  {
+   "seed": 929,
+   "gap": "standard",
+   "market": "t40|li0.5|ds0|pn0|ol0|cf1",
+   "d": 29,
+   "category": "designer",
+   "q_true": 0.9051,
+   "rating": 1.0,
+   "best": "license_name_cheap_quality",
+   "gain": 198.555,
+   "harm": 1327.3900430567842,
+   "ratio": 6.685251154877913,
+   "band": "> 2",
+   "p_in_band": 0.0,
+   "p_below": 0.0,
+   "p_pays": 1.0,
+   "gain_by_option": {
+    "switch_supply_now": -152.2915,
+    "license_name_cheap_quality": 198.555
+   },
+   "harm_by_option": {
+    "switch_supply_now": 401.3959545049435,
+    "license_name_cheap_quality": 1327.3900430567842
+   },
+   "keep_profit": 432.634,
+   "stratum": "blatant"
+  }
+ ]
+}

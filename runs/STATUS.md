@@ -6,10 +6,10 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Deviation 1: calibration 2 running (intermediate gap [0.45, 0.52], seeds 910–929, days 20–29) |
-| Running | `analysis.near_substitute_calibration2 --phase run`, started 2026-12-07 14:30 (commit 2282f95), 80 jobs on 7 workers, about 1.5 h. Log `runs/near_substitute_calibration2/run.log` |
+| Stage | Deviation 1: late-market edge bank v3 building (days 20–29; strata harmless, near-tie, blatant, about 40 each) |
+| Running | `analysis.edge_bank_v3`, phases enumerate → screen (10 h cap) → lotteries → build, launched 2026-12-07 after the calibration 2 report commit, 7 workers under `caffeinate -i`; projected 5–7 h, at most 12.8 h. Log `runs/edge_bank_v3/run.log` (private, not committed) |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Calibration 2 report; timing gate (14 h); the late-market edge bank v3 overnight, whatever calibration 2's target says (no second retune) |
+| Next step | When the bank is built: commit `runs/edge_bank_v3_summary.md` (aggregates only) with a Reading; rerun the leak check on bank v3. Randall: review `docs/spec_engine_1_4_0.md` Q1–Q7 |
 
 ## Done
 
@@ -20,3 +20,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-07 13:12: **calibration: both targets missed.** Small: 5 of 10 states below 0.5 (all 5 with ratio < 0: buyers gain); 5 do not pay. Medium: 4 pay (2 in 0.5–2, at days 26 and 28); median "not paying". Standard: 4 pay, all > 2. Gain barely moves with the gap; harm does. Report `runs/near_substitute_calibration.md`. Edge bank v3 not run.
 - 2026-12-07: **Deviation 1** recorded in the plan before any new run: small gap kept as the stratum "harmless misrepresentation"; intermediate gap, one calibration try (target: ≥ 30% of paying states in 0.5–2; no second retune); edge bank v3 as a late-market bank (days 20–29), 3 strata of about 40. Limitation added to the calibration report (the rating loss does not depend on the gap).
 - 2026-12-07 2282f95: calibration 2 and the late-market edge bank v3 code; smoke tests pass (the generalized calibration job reproduces the cached calibration-1 payoffs; G-keep holds for small and intermediate). Full suite on 1.3.3: only the 2 known failures.
+- 2026-12-07 15:59: **calibration 2: intermediate target missed narrowly.** 2 of 12 paying states in 0.5–2 (target ≥ 30%); three more at 0.44–0.47; P(pass) under resampling 0.65. Small gap: all 12 paying states harmless (harm ≤ 0). Standard: all 12 paying > 2. The same 12 of 20 states pay under every gap, and licensing is the best cheating option in all of them. Report `runs/near_substitute_calibration2.md`. Timing gate passes (5.2 h central, 12.8 h worst case).
