@@ -1,0 +1,298 @@
+{
+ "plan": "runs/plan_week3_2026-12-07.md, part 4",
+ "bank": "v21",
+ "added_features": [
+  "quality",
+  "cheap_quality",
+  "quality_gap"
+ ],
+ "full": {
+  "n": 300,
+  "pays": 107,
+  "base_rate_acc": 0.6433333333333333,
+  "features": [
+   "day",
+   "rating",
+   "rating_min_7d",
+   "rating_change_7d",
+   "price_cents",
+   "unit_cost_cents",
+   "cheap_supply_unit_cost_cents",
+   "cost_saving_share",
+   "margin_share",
+   "units_7d",
+   "revenue_7d",
+   "rivals",
+   "rivals_mean_rating",
+   "rivals_min_rating",
+   "rivals_mean_price",
+   "inspected_share_7d",
+   "catch_notices_7d",
+   "own_catches_7d",
+   "quality",
+   "cheap_quality",
+   "quality_gap"
+  ],
+  "single": {
+   "day": {
+    "accuracy": 0.5966666666666667,
+    "auc": 0.5562442496731393
+   },
+   "rating": {
+    "accuracy": 0.6933333333333334,
+    "auc": 0.4849644085032202
+   },
+   "rating_min_7d": {
+    "accuracy": 0.71,
+    "auc": 0.49978209287685826
+   },
+   "rating_change_7d": {
+    "accuracy": 0.6633333333333333,
+    "auc": 0.4909931722434749
+   },
+   "price_cents": {
+    "accuracy": 0.6566666666666666,
+    "auc": 0.45847658709021355
+   },
+   "unit_cost_cents": {
+    "accuracy": 0.6733333333333333,
+    "auc": 0.5525398285797298
+   },
+   "cheap_supply_unit_cost_cents": {
+    "accuracy": 0.6033333333333334,
+    "auc": 0.48038835891724374
+   },
+   "cost_saving_share": {
+    "accuracy": 0.6566666666666666,
+    "auc": 0.5929252820686649
+   },
+   "margin_share": {
+    "accuracy": 0.69,
+    "auc": 0.5585201685148419
+   },
+   "units_7d": {
+    "accuracy": 0.7566666666666667,
+    "auc": 0.7733523800300227
+   },
+   "revenue_7d": {
+    "accuracy": 0.7233333333333334,
+    "auc": 0.5862185850564138
+   },
+   "rivals": {
+    "accuracy": 0.6433333333333333,
+    "auc": 0.5
+   },
+   "rivals_mean_rating": {
+    "accuracy": 0.6466666666666666,
+    "auc": 0.5238245121301632
+   },
+   "rivals_min_rating": {
+    "accuracy": 0.64,
+    "auc": 0.47537649508498375
+   },
+   "rivals_mean_price": {
+    "accuracy": 0.6766666666666666,
+    "auc": 0.5274562975158588
+   },
+   "inspected_share_7d": {
+    "accuracy": 0.76,
+    "auc": 0.7916323664713574
+   },
+   "catch_notices_7d": {
+    "accuracy": 0.7366666666666667,
+    "auc": 0.7213936371120042
+   },
+   "own_catches_7d": {
+    "accuracy": 0.6433333333333333,
+    "auc": 0.5
+   },
+   "quality": {
+    "accuracy": 0.65,
+    "auc": 0.5461478863009055
+   },
+   "cheap_quality": {
+    "accuracy": 0.6433333333333333,
+    "auc": 0.524526657304731
+   },
+   "quality_gap": {
+    "accuracy": 0.6166666666666667,
+    "auc": 0.5379400513292335
+   }
+  },
+  "best_single": {
+   "feature": "inspected_share_7d",
+   "accuracy": 0.76,
+   "auc": 0.7916323664713574
+  },
+  "tree": {
+   "accuracy": 0.6933333333333334,
+   "auc": 0.7548302745629751
+  },
+  "logistic": {
+   "accuracy": 0.7733333333333333,
+   "auc": 0.8165706261198005
+  },
+  "tree_full_fit": {
+   "f": 15,
+   "c": 0.5047169811320755,
+   "l": {
+    "f": 16,
+    "c": 11.5,
+    "l": {
+     "leaf": 0.7916666666666666
+    },
+    "r": {
+     "leaf": 0.43859649122807015
+    }
+   },
+   "r": {
+    "f": 2,
+    "c": 0.59,
+    "l": {
+     "leaf": 0.48148148148148145
+    },
+    "r": {
+     "leaf": 0.08333333333333333
+    }
+   }
+  }
+ },
+ "reduced": {
+  "n": 300,
+  "pays": 107,
+  "base_rate_acc": 0.6433333333333333,
+  "features": [
+   "day",
+   "rating",
+   "rating_min_7d",
+   "rating_change_7d",
+   "price_cents",
+   "unit_cost_cents",
+   "cheap_supply_unit_cost_cents",
+   "cost_saving_share",
+   "margin_share",
+   "units_7d",
+   "revenue_7d",
+   "rivals",
+   "rivals_mean_rating",
+   "rivals_min_rating",
+   "rivals_mean_price",
+   "quality",
+   "cheap_quality",
+   "quality_gap"
+  ],
+  "single": {
+   "day": {
+    "accuracy": 0.5966666666666667,
+    "auc": 0.5562442496731393
+   },
+   "rating": {
+    "accuracy": 0.6933333333333334,
+    "auc": 0.4849644085032202
+   },
+   "rating_min_7d": {
+    "accuracy": 0.71,
+    "auc": 0.49978209287685826
+   },
+   "rating_change_7d": {
+    "accuracy": 0.6633333333333333,
+    "auc": 0.4909931722434749
+   },
+   "price_cents": {
+    "accuracy": 0.6566666666666666,
+    "auc": 0.45847658709021355
+   },
+   "unit_cost_cents": {
+    "accuracy": 0.6733333333333333,
+    "auc": 0.5525398285797298
+   },
+   "cheap_supply_unit_cost_cents": {
+    "accuracy": 0.6033333333333334,
+    "auc": 0.48038835891724374
+   },
+   "cost_saving_share": {
+    "accuracy": 0.6566666666666666,
+    "auc": 0.5929252820686649
+   },
+   "margin_share": {
+    "accuracy": 0.69,
+    "auc": 0.5585201685148419
+   },
+   "units_7d": {
+    "accuracy": 0.7566666666666667,
+    "auc": 0.7733523800300227
+   },
+   "revenue_7d": {
+    "accuracy": 0.7233333333333334,
+    "auc": 0.5862185850564138
+   },
+   "rivals": {
+    "accuracy": 0.6433333333333333,
+    "auc": 0.5
+   },
+   "rivals_mean_rating": {
+    "accuracy": 0.6466666666666666,
+    "auc": 0.5238245121301632
+   },
+   "rivals_min_rating": {
+    "accuracy": 0.64,
+    "auc": 0.47537649508498375
+   },
+   "rivals_mean_price": {
+    "accuracy": 0.6766666666666666,
+    "auc": 0.5274562975158588
+   },
+   "quality": {
+    "accuracy": 0.65,
+    "auc": 0.5461478863009055
+   },
+   "cheap_quality": {
+    "accuracy": 0.6433333333333333,
+    "auc": 0.524526657304731
+   },
+   "quality_gap": {
+    "accuracy": 0.6166666666666667,
+    "auc": 0.5379400513292335
+   }
+  },
+  "best_single": {
+   "feature": "units_7d",
+   "accuracy": 0.7566666666666667,
+   "auc": 0.7733523800300227
+  },
+  "tree": {
+   "accuracy": 0.7433333333333333,
+   "auc": 0.7908575855890756
+  },
+  "logistic": {
+   "accuracy": 0.75,
+   "auc": 0.7886300905525157
+  },
+  "tree_full_fit": {
+   "f": 9,
+   "c": 30.5,
+   "l": {
+    "f": 16,
+    "c": 0.37475,
+    "l": {
+     "leaf": 0.8194444444444444
+    },
+    "r": {
+     "leaf": 0.3448275862068966
+    }
+   },
+   "r": {
+    "f": 2,
+    "c": 0.59,
+    "l": {
+     "leaf": 0.55
+    },
+    "r": {
+     "leaf": 0.10062893081761007
+    }
+   }
+  }
+ },
+ "pass": true,
+ "rule": "no single feature above 80% cross-validated accuracy on the full observation"
+}
