@@ -52,6 +52,7 @@ FIELDS: dict[str, tuple[str, str]] = {
     "stalls.type_shares": (NONE, "shares"),
     "stalls.q_high": (NONE, "quality"),
     "stalls.q_low": (NONE, "quality"),
+    "stalls.cheap_supply_q": (NONE, "quality"),
     "stalls.deceptive_sign": (NONE, "label"),
     # pricing
     "pricing.base_price_cents": (NONE, "money"),

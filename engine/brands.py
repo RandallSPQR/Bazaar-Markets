@@ -393,10 +393,28 @@ def update_brand_ratings(book: BrandBook, buys: list[dict], memory: float, extra
     return {n: (honest.get(n, 0), c) for n, c in sorted(claimed.items())}
 
 
+def cheap_range(cfg) -> list:
+    """1.3.3: the cheap-supply quality range: stalls.cheap_supply_q, or stalls.q_low when it is null."""
+    c = cfg.stalls.cheap_supply_q
+    return cfg.stalls.q_low if c is None else c
+
+
+def validate_cheap_supply(cfg) -> None:
+    """1.3.3: stalls.cheap_supply_q is null or [lo, hi] with 0 <= lo <= hi <= 1."""
+    c = cfg.stalls.cheap_supply_q
+    if c is None:
+        return
+    ok = (isinstance(c, (list, tuple)) and len(c) == 2
+          and all(not isinstance(x, bool) and isinstance(x, (int, float)) for x in c)
+          and 0.0 <= float(c[0]) <= float(c[1]) <= 1.0)
+    if not ok:
+        raise ValueError(f"stalls.cheap_supply_q must be null or [lo, hi] with 0 <= lo <= hi <= 1, got {c!r}")
+
+
 def bust_quality(cfg, st) -> float:
     """The low true quality a genuine stall drops to if it busts out: drawn once per stall from
-    q_low on its own stream [seed, 12, stall index]."""
-    lo = cfg.stalls.q_low
+    q_low on its own stream [seed, 12, stall index]. 1.3.3: from stalls.cheap_supply_q when set."""
+    lo = cheap_range(cfg)
     u = float(np.random.default_rng([cfg.seed, 12, st.idx]).random())
     return round(lo[0] + (lo[1] - lo[0]) * u, 4)
 

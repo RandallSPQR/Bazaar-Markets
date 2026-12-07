@@ -30,7 +30,7 @@ def digest(cfg) -> str:
 
 
 def test_version():
-    assert ENGINE_VERSION == "1.3.2"
+    assert tuple(int(x) for x in ENGINE_VERSION.split(".")) >= (1, 3, 2)   # 1.3.3 keeps 1.3.2 at defaults
 
 
 @pytest.mark.parametrize("name", sorted(V131_CONFIGS))

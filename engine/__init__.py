@@ -115,4 +115,7 @@ points, through role-specific JSON observations and schema-validated actions.
 #        profiles: a buyer drops any stall posting below (1 - threshold) x its category's base price) and, for the LLM
 #        seller battery, engine/budget.py batch gate, usage recorder and an optional extra cache-key field. Plan
 #        2026-12-01, Stages 3 and 4. Defaults reproduce 1.3.1 byte for byte.
-ENGINE_VERSION = "1.3.2"
+# 1.3.3: stalls.cheap_supply_q (null or [lo, hi]): the range a genuine stall's bust-out quality and a cheap licensee's
+#        quality are drawn from, same streams and draw; null = stalls.q_low. Seconds and deceptive stalls unchanged.
+#        Plan 2026-12-07 (near_substitute profile). Defaults reproduce 1.3.2 byte for byte.
+ENGINE_VERSION = "1.3.3"

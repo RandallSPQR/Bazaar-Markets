@@ -1,0 +1,10 @@
+{
+  "profile": "near_substitute",
+  "plan": "runs/plan_week3_2026-12-07.md, part 1 (engine 1.3.3)",
+  "note": "One override per gap level, applied on top of any market. stalls.cheap_supply_q moves only the cheap supply (bust-outs and cheap licensees); seconds and deceptive stalls keep stalls.q_low. Mainstream buyers need U[0.5, 0.7].",
+  "gaps": {
+    "small": ["stalls.cheap_supply_q=[0.62,0.68]"],
+    "medium": ["stalls.cheap_supply_q=[0.52,0.58]"],
+    "standard": []
+  }
+}

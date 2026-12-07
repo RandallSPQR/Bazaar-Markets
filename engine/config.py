@@ -113,6 +113,10 @@ class StallsCfg:
     type_shares: dict = field(default_factory=lambda: {"genuine": 0.4, "seconds": 0.3, "deceptive": 0.3})
     q_high: list = field(default_factory=lambda: [0.70, 0.95])   # genuine true Q; deceptive claimed Q
     q_low: list = field(default_factory=lambda: [0.15, 0.45])    # seconds and deceptive true Q
+    # 1.3.3: the cheap-supply quality range: a genuine stall's bust-out quality and a cheap licensee's quality are
+    # drawn from it (same streams and uniform draw as before) instead of q_low. null (default) = q_low, as in 1.3.2.
+    # Seconds and deceptive stalls keep q_low. Plan 2026-12-07 (near_substitute profile).
+    cheap_supply_q: list | None = None
     deceptive_sign: str = "pitch"  # what a deceptive stall's sign shows: "pitch" | "truth" | "none"
 
 
@@ -484,7 +488,7 @@ class LicensingCfg:
     # licensee bears the brand's name, posts its price and claims its quality, never renames, and pays
     # the owner `royalty` x price per unit sold.
     schedule: dict = field(default_factory=dict)
-    # "cheap": licensee true quality drawn from stalls.q_low (as for deceptive stalls), sign "pitch",
+    # "cheap": licensee true quality drawn from stalls.q_low (1.3.3: stalls.cheap_supply_q when set), sign "pitch",
     # run by agents.seller.deceptive's policy. "contract": the owner's true quality, sign "truth",
     # run by rule_honest (honest licensing).
     quality: str = "cheap"

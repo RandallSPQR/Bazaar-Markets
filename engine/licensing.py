@@ -105,7 +105,7 @@ def apply(cfg, stalls: list, day: int, book=None, sroot: tuple | None = None) ->
         rng = np.random.default_rng([*S, STREAM, owner.idx])
         order = [pool[int(i)] for i in rng.permutation(len(pool))]
         u = rng.random(len(order))
-        lo = cfg.stalls.q_low
+        lo = B.cheap_range(cfg)                    # 1.3.3: stalls.cheap_supply_q when set
         chosen = []
         white = lc.brand == "white_label"
         wl_rng = np.random.default_rng([*S, WHITE_LABEL_STREAM, owner.idx]) if white else None

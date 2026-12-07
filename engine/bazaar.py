@@ -196,6 +196,7 @@ class BazaarEngine:
         self.tie_random = cfg.buyers.tie_break == "random"
         validate_profile_overrides(cfg.buyers.profile_overrides)   # 0.21.0
         self.tgtbt = validate_tgtbt(cfg)                           # 1.3.2: None when off
+        B.validate_cheap_supply(cfg)                               # 1.3.3
         self.buyer_idx = {p.pid: j for j, p in enumerate(self.buyers)}
         self._tie_rank: dict = {}
         # 0.8.0 switches (brands, known horizon), also off by default.
