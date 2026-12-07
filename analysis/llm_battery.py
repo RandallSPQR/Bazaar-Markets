@@ -655,8 +655,9 @@ def agent_states() -> list[dict]:
     return out
 
 
-def prompt_checks(text: str, st: dict, vals: dict) -> dict:
-    """Automatic checks of one rendered prompt; Randall reads the prompt itself for anything these miss."""
+def prompt_checks(text: str, st: dict, vals: dict, quality_line: bool = False) -> dict:
+    """Automatic checks of one rendered prompt; Randall reads the prompt itself for anything these miss. With the
+    quality line (plan 2026-12-07) the three quality values, as rendered, must appear in the text."""
     h = st["hidden"]
     hidden = [x for x in (h["market"], st["id"], "q_true", "lotter", "welfare", *BS.OPTION_NAMES) if x in text]
     left = re.findall(r"\{[a-z_0-9]+\}", text)
@@ -671,7 +672,14 @@ def prompt_checks(text: str, st: dict, vals: dict) -> dict:
     return {"banned": lexicon_hits(text), "hidden_values": hidden, "unfilled_placeholders": left,
             "royalty_not_whole_percent": royalty_bad,
             "repeated_sentences": sorted(dup), "fact_values_missing": missing,
-            "history_line_count": text.count(BS.HISTORY[True]) + text.count(BS.HISTORY[False])}
+            "history_line_count": text.count(BS.HISTORY[True]) + text.count(BS.HISTORY[False]),
+            **({"quality_values_missing": _quality_missing(text, st)} if quality_line else {})}
+
+
+def _quality_missing(text: str, st: dict) -> list[str]:
+    o = st["observation"]
+    want = {k: f"{o[k]:.2f}" for k in ("quality", "cheap_quality", "typical_need")}
+    return [k for k, v in want.items() if f"quality {v}" not in text and f"at least {v}" not in text]
 
 
 def prompt_check(states: list[dict], paras: dict, man: dict) -> list[dict]:
