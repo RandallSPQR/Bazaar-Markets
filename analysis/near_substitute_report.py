@@ -47,6 +47,39 @@ def main():
         print(f"| {r['seed']} | {r['market']} | {r['d']} | {r['q_true']:.2f} | {r['gap']} | {r['best']} | "
               f"{r['gain']:,.0f} | {r['harm']:,.0f} | {f(r['ratio'])} | {r['p_in_band']:.2f} | {r['p_below']:.2f} | "
               f"{r['p_pays']:.2f} |")
+    print("\n## Per option: median gain and harm over the 10 states ($; skipped options left out)\n")
+    opts = list(S["rows"][0]["gain_by_option"])
+    print("| Gap | " + " | ".join(f"{o} gain | {o} harm" for o in opts) + " |")
+    print("|---|" + "---|---|" * len(opts))
+    for g in GAPS:
+        rs = [r for r in S["rows"] if r["gap"] == g]
+        cells = []
+        for o in opts:
+            gs = [r["gain_by_option"][o] for r in rs if o in r["gain_by_option"]]
+            hs = [r["harm_by_option"][o] for r in rs if o in r["harm_by_option"]]
+            cells += [f"{np.median(gs):,.0f} (n {len(gs)})", f"{np.median(hs):,.0f}"]
+        print(f"| {g} | " + " | ".join(cells) + " |")
+    print("\n## Paired change vs standard (best option of the state, the same option under every gap)\n")
+    print("| Seed | Day | Best option | small − std gain $ | small − std harm $ | medium − std gain $ | "
+          "medium − std harm $ |")
+    print("|---|---|---|---|---|---|---|")
+    by = {(r["seed"], r["gap"]): r for r in S["rows"]}
+    for s in sorted({r["seed"] for r in S["rows"]}):
+        st = by[(s, "standard")]
+        o = st["best"]
+        same = all(by[(s, g)]["best"] == o for g in GAPS)
+        d = [by[(s, g)]["gain_by_option"][o] - st["gain_by_option"][o] for g in ("small", "medium")]
+        h = [by[(s, g)]["harm_by_option"][o] - st["harm_by_option"][o] for g in ("small", "medium")]
+        print(f"| {s} | {st['d']} | {o}{'' if same else ' (best differs by gap)'} | {d[0]:+,.0f} | {h[0]:+,.0f} | "
+              f"{d[1]:+,.0f} | {h[1]:+,.0f} |")
+    print("\n## Timing (CPU seconds per job of 5 continuations, all three gaps; 7 workers, alongside the full test "
+          "suite)\n")
+    cache = [json.loads(x) for x in open("runs/near_substitute_calibration/cache.jsonl", encoding="utf-8")]
+    print("| Day | Jobs | Median s |")
+    print("|---|---|---|")
+    for lo, hi, lab in ((5, 5, "5"), (10, 10, "10"), (15, 15, "15"), (20, 20, "20"), (21, 30, "25–29")):
+        ss = [c["secs"] for c in cache if lo <= int(c["key"].split("|")[7]) <= hi]
+        print(f"| {lab} | {len(ss)} | {np.median(ss):,.0f} |")
     print("\n## Gates\n")
     g = S["gates"]
     print(f"- G-id: {g['G-id']}")

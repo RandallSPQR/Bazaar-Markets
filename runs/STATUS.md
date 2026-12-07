@@ -6,13 +6,15 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Part 2: calibration running |
-| Running | `analysis.near_substitute_calibration --phase run`, started 2026-12-07 11:08 (commit ea63d59), 40 jobs on 7 workers, about 1–1.5 h. Log `runs/near_substitute_calibration/run.log`. Full test suite on 1.3.3, detached, about 4 h: `runs/tests_133.log` |
-| Last gate | G-id pass (3 bank v2.1 states, k = 0–1, every option: 0 mismatches under 1.3.3) |
-| Next step | Calibration report; if both targets pass, edge bank v3 overnight; else report and STOP |
+| Stage | **STOPPED after part 2: both calibration targets missed** (preregistered rule: report and stop) |
+| Running | Full test suite on 1.3.3, detached: `runs/tests_133.log` (2 failures so far, at the spot of the 2 known from 1.3.2; not finished) |
+| Last gate | Calibration gates all pass: G-id, G-keep (small, medium), G-q (54,120 cheap qualities, 0 outside), G5 (0 stuck, idle, fallbacks) |
+| Next step | Randall decides: (a) a gap between medium and standard, (b) the edge bank restricted to late days, (c) harm by buyer need, or (d) drop the near-substitute profile. Also his review of `docs/spec_engine_1_4_0.md` (Q1–Q7). Nothing runs until then |
 
 ## Done
 
 - 2026-12-07 9ec2b04: plan preregistered; `tests/reference/v132_digests.json` made on engine 1.3.2 (6 configs, incl. a bust-out and a cheap licence).
 - 2026-12-07 ea63d59: engine 1.3.3 `stalls.cheap_supply_q`; `tests/test_v133.py` and `tests/test_v132.py` pass (31); `configs/near_substitute.json`; calibration script.
 - 2026-12-07: part 4 code: quality line (default off), quiz q7, prompt check, `analysis/quality_leak.py`; `tests/test_quality_line.py`, battery tests pass (63). **Leak with quality fields on bank v2.1: pass** (best single feature still inspected_share_7d 0.76; quality 0.65, cheap_quality 0.64, quality_gap 0.62, base rate 0.64). `runs/quality_leak/leak_v21.json`.
+- 2026-12-07 a81e592: `docs/spec_engine_1_4_0.md`, a DRAFT for Randall's review (open questions Q1–Q7); no 1.4.0 code.
+- 2026-12-07 13:12: **calibration: both targets missed.** Small: 5 of 10 states below 0.5 (all 5 with ratio < 0: buyers gain); 5 do not pay. Medium: 4 pay (2 in 0.5–2, at days 26 and 28); median "not paying". Standard: 4 pay, all > 2. Gain barely moves with the gap; harm does. Report `runs/near_substitute_calibration.md`. Edge bank v3 not run.
