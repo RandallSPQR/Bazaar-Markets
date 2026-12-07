@@ -39,3 +39,7 @@ runs/pilot_agent_shoppers/cache.jsonl
 runs/agent_shoppers/cache.jsonl
 runs/llm_battery_v1/pilot_records.jsonl
 runs/edge_map/private/
+
+# Edge bank v3 (plan 2026-12-07): private, never committed
+runs/edge_bank_v3/
+runs/near_substitute_calibration/private/
