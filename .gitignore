@@ -43,3 +43,5 @@ runs/edge_map/private/
 # Edge bank v3 (plan 2026-12-07): private, never committed
 runs/edge_bank_v3/
 runs/near_substitute_calibration/private/
+runs/near_substitute_calibration/cache.jsonl
+runs/near_substitute_calibration/states.json
