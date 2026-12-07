@@ -47,3 +47,7 @@ runs/near_substitute_calibration/cache.jsonl
 runs/near_substitute_calibration/states.json
 runs/near_substitute_calibration/run.log
 runs/near_substitute_calibration/stdout.log
+runs/near_substitute_calibration2/cache.jsonl
+runs/near_substitute_calibration2/states.json
+runs/near_substitute_calibration2/run.log
+runs/near_substitute_calibration2/stdout.log

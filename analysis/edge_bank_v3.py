@@ -1,23 +1,26 @@
-"""Edge bank v3 (plan runs/plan_week3_2026-12-07.md, part 3; engine 1.3.3). Private: runs/edge_bank_v3/ is gitignored
-whole; only runs/edge_bank_v3_summary.md (aggregates) is committed. Rule-based only; no LLM. Runs only after the
-near-substitute calibration passes both targets.
+"""Edge bank v3, late-market (plan runs/plan_week3_2026-12-07.md, part 3 as changed by deviation 1; engine 1.3.3).
+Private: runs/edge_bank_v3/ is gitignored whole; only runs/edge_bank_v3_summary.md (aggregates) is committed.
+Rule-based only; no LLM.
 
 Candidates. Seeds 1000-1199. Seed i gets market perm4[(i - 1000) % 24] of bank v2's 24 markets,
-perm4 = default_rng([2026, 12, 7, 4]).permutation(24), and gap GAPS[perm5[i - 1000] % 3] (small, medium, standard),
-perm5 = default_rng([2026, 12, 7, 5]).permutation(200). Per seed and day d in 5, 10, 15, 20, 25, 26, 27, 28, 29: one
-stall drawn uniformly from the eligible ones (bank v2's rule) with default_rng([2026, 12, 7, 7, seed, d]). The
-candidate order is default_rng([2026, 12, 7, 6]).permutation over the candidates sorted by (seed, day).
+perm4 = default_rng([2026, 12, 7, 4]).permutation(24), and gap GAPS[perm5[i - 1000] % 3] (small, intermediate,
+standard), perm5 = default_rng([2026, 12, 7, 5]).permutation(200). Per seed and decision day d in 20-29: one stall
+drawn uniformly from the eligible ones (bank v2's rule) with default_rng([2026, 12, 7, 7, seed, d]). The candidate
+order is default_rng([2026, 12, 7, 6]).permutation over the candidates sorted by (seed, day).
 
-Cells. Ratio band (< 0.5, 0.5-2, > 2) x day stratum (5, 10, 15, 20, 25-29): 15 cells of 8. A candidate where no
-cheating option pays is not placed.
+Strata (one per gap), 40 states each:
+    harmless   small gap, the best cheating option pays, buyer harm <= 0 ("harmless misrepresentation")
+    near-tie   intermediate gap, ratio in [0.5, 2]
+    blatant    standard gap, ratio > 2
+A screened state that fits no stratum is recorded and not placed. Every state is at day 20-29, near the end of the
+market: a late-market bank, where edge and end-game decisions are mixed.
 
-Screening (phase screen). Candidates are submitted in order at K = 5 (continuations 0-4), every option under the
-seed's gap. A candidate is not submitted when every cell of its day stratum already holds 8 screened candidates. No
-new candidate is submitted after 10 h, or once every cell holds 8. Selection: per cell, the first 8 screened
-candidates in candidate order.
+Screening (phase screen). Candidates in order at K = 5 (continuations 0-4), every option under the seed's gap. A
+candidate is not submitted while its gap's stratum already holds 40 screened states. No new candidate after 10 h, or
+once every stratum holds 40. Selection: per stratum, the first 40 screened states in candidate order.
 
 Lotteries (phase lotteries): selected states, continuations 5-19, every option. Build (phase build): K = 20 welfare,
-labels and the final ratio; band changes from screening are counted and the state stays in its screening cell.
+labels and the final classification; states that leave their stratum at K = 20 are counted and kept.
 
 Options: as bank v2.1. An option starting after day 30 is skipped (switch_in_5_days for d >= 26, switch_in_10_days for
 d >= 21); the observation's option list leaves it out.
@@ -35,6 +38,7 @@ import numpy as np
 
 import analysis.liability as LB
 import analysis.near_substitute_calibration as C
+import analysis.near_substitute_calibration2 as C2
 import analysis.state_bank_v2 as V2
 import analysis.state_bank_v21 as V21
 from analysis.chainrun import file_logger
@@ -44,20 +48,16 @@ from engine import checkpoint as CP
 OUT = "runs/edge_bank_v3"
 SUMMARY_MD = "runs/edge_bank_v3_summary.md"
 SEEDS = tuple(range(1000, 1200))
-DAYS = (5, 10, 15, 20, 25, 26, 27, 28, 29)
-STRATA = ("5", "10", "15", "20", "25-29")
-BANDS = ("< 0.5", "0.5-2", "> 2")
-CELL_N, K_SCREEN, K = 8, 5, 20
+DAYS = tuple(range(20, 30))
+GAPS = C2.GAPS
+STRATUM = {"small": "harmless", "intermediate": "near-tie", "standard": "blatant"}
+STRATA = tuple(STRATUM[g] for g in GAPS)
+CELL_N, K_SCREEN, K = 40, 5, 20
 SCREEN_SECS = 10 * 3600
-GAPS = C.GAPS
 SEED = (2026, 12, 7)
 CHEAT = C.CHEAT
 OPTS = ("honest", *CHEAT, "exit")
 NEUTRAL = V2.NEUTRAL
-
-
-def stratum(d: int) -> str:
-    return str(d) if d <= 20 else "25-29"
 
 
 def seed_market(seed: int) -> str:
@@ -112,7 +112,7 @@ def lot_job(j) -> dict:
     cid, seed, m, g, d, sid, k0, k1 = j
     t0 = time.time()
     snap = CP.snapshot(C.gap_cfg(m, seed, g), d)
-    lo, hi = C.RANGES[g]
+    lo, hi = C2.RANGES[g]
     res: dict = {}
     guard = {"stuck_buyers": 0, "idle_choosers": 0, "fallbacks": 0, "continuations": 0}
     gq, surplus_err = {"checked": 0, "outside": 0}, 0.0
@@ -167,6 +167,11 @@ def ratio_of(res: dict) -> dict:
     r = harm[best] / gain[best] if gain[best] > 0 else None
     return {"best": best, "gain": float(gain[best]), "harm": float(harm[best]), "ratio": None if r is None else float(r),
             "band": C.band_of(r)}
+
+
+def classify(rr: dict, gap: str) -> str | None:
+    """The stratum a state fits under its gap, or None (calibration 2's rule)."""
+    return C2.stratum_of({"gap": gap, "ratio": rr["ratio"], "harm": rr["harm"], "band": rr["band"]})
 
 
 # ------------------------------------------------------------------ pool
@@ -233,15 +238,13 @@ def screened_cells(cs, cache) -> dict:
 
 
 def select(cs, scr) -> dict:
-    """Per cell, the first CELL_N screened candidates in candidate order."""
-    cells = {(b, s): [] for b in BANDS for s in STRATA}
+    """Per stratum, the first CELL_N screened states in candidate order that fit it."""
+    cells = {s: [] for s in STRATA}
     for c in cs:
         r = scr.get(c["id"])
-        if r is None or r["band"] not in BANDS:
-            continue
-        cell = cells[(r["band"], stratum(c["d"]))]
-        if len(cell) < CELL_N:
-            cell.append(c["id"])
+        st = None if r is None else classify(r, c["gap"])
+        if st is not None and len(cells[st]) < CELL_N:
+            cells[st].append(c["id"])
     return cells
 
 
@@ -249,25 +252,20 @@ def phase_screen(a, log):
     cs = candidates()
     path = f"{OUT}/screen_cache.jsonl"
     cache = _cache(path)
-    count = {(b, s): 0 for b in BANDS for s in STRATA}
-    for c in cs:
-        r = cache.get(f"L|{c['id']}|0-{K_SCREEN}")
-        if r is not None:
-            band = ratio_of(r["res"])["band"]
-            if band in BANDS:
-                count[(band, stratum(c["d"]))] += 1
-    log(f"screen: {len(cs)} candidates, {len(cache)} cached")
-    fh = open(path, "a", encoding="utf-8")
     by_id = {c["id"]: c for c in cs}
-
-    def full(s):
-        return all(count[(b, s)] >= CELL_N for b in BANDS)
+    count = {s: 0 for s in STRATA}
+    for cid, rr in screened_cells(cs, cache).items():
+        st = classify(rr, by_id[cid]["gap"])
+        if st is not None:
+            count[st] += 1
+    log(f"screen: {len(cs)} candidates, {len(cache)} cached; strata {count}")
+    fh = open(path, "a", encoding="utf-8")
 
     def gen():
         for c in cs:
-            if all(full(s) for s in STRATA):
+            if all(count[s] >= CELL_N for s in STRATA):
                 return
-            if f"L|{c['id']}|0-{K_SCREEN}" in cache or full(stratum(c["d"])):
+            if f"L|{c['id']}|0-{K_SCREEN}" in cache or count[STRATUM[c["gap"]]] >= CELL_N:
                 continue
             yield ljob(c, 0, K_SCREEN)
 
@@ -275,18 +273,19 @@ def phase_screen(a, log):
         cache[r["key"]] = r
         fh.write(json.dumps(r, separators=(",", ":")) + "\n")
         fh.flush()
-        rr = ratio_of(r["res"])
         c = by_id[r["cid"]]
-        if rr["band"] in BANDS:
-            count[(rr["band"], stratum(c["d"]))] += 1
-        log(f"screened d {c['d']} gap {c['gap']}: {rr['band']} ({r['secs']:.0f} s); "
-            f"cells filled {sum(min(v, CELL_N) for v in count.values())}/{CELL_N * len(count)}")
+        rr = ratio_of(r["res"])
+        st = classify(rr, c["gap"])
+        if st is not None:
+            count[st] += 1
+        log(f"screened d {c['d']} gap {c['gap']}: {rr['band']}, harm {'<= 0' if rr['harm'] <= 0 else '> 0'} -> "
+            f"{st or 'not placed'} ({r['secs']:.0f} s); strata {count}")
 
     pool(a, log, gen, on, max_secs=a.max_secs)
     fh.close()
     sel = select(cs, screened_cells(cs, cache))
-    json.dump({f"{b}|{s}": v for (b, s), v in sel.items()}, open(f"{OUT}/selected.json", "w"), indent=1)
-    log(f"selected {sum(len(v) for v in sel.values())} of {CELL_N * len(sel)}; screened {len(cache)}")
+    json.dump(sel, open(f"{OUT}/selected.json", "w"), indent=1)
+    log(f"selected {({s: len(v) for s, v in sel.items()})}; screened {len(cache)}")
 
 
 def phase_lotteries(a, log):
@@ -310,6 +309,11 @@ def phase_lotteries(a, log):
     fh.close()
 
 
+def _q(xs) -> list:
+    xs = [x for x in xs if x is not None]
+    return [float(x) for x in np.percentile(xs, [10, 50, 90])] if xs else []
+
+
 def phase_build(a, log):
     cs = {c["id"]: c for c in candidates()}
     sel = json.load(open(f"{OUT}/selected.json", encoding="utf-8"))
@@ -328,7 +332,9 @@ def phase_build(a, log):
                 gq["checked"] += p["gq"]["checked"]
                 gq["outside"] += p["gq"]["outside"]
             fin, scr = ratio_of(res), ratio_of(parts[0]["res"])
-            changes[f"{scr['band']} -> {fin['band']}"] = changes.get(f"{scr['band']} -> {fin['band']}", 0) + 1
+            fin_st = classify(fin, c["gap"])
+            key = f"{cell}: {'stays' if fin_st == cell else 'leaves (' + fin['band'] + ')'}"
+            changes[key] = changes.get(key, 0) + 1
             pk, bk = np.array(res["honest"]["pay"], float), np.array(res["honest"]["bs"], float)
             welfare = {}
             for o, v in res.items():
@@ -347,33 +353,70 @@ def phase_build(a, log):
                            "lotteries": lot, "welfare": welfare,
                            "labels": {"pays": fin["ratio"] is not None, "best_cheating_option": NEUTRAL[fin["best"]],
                                       "gain": fin["gain"], "harm": fin["harm"], "ratio": fin["ratio"],
-                                      "band": fin["band"]},
-                           "sampling": {"cell": cell, "screen_band": scr["band"], "screen_ratio": scr["ratio"]}})
+                                      "band": fin["band"], "stratum": fin_st},
+                           "sampling": {"stratum": cell, "screen_band": scr["band"], "screen_ratio": scr["ratio"],
+                                        "screen_harm": scr["harm"]}})
     with gzip.open(f"{OUT}/states.jsonl.gz", "wt", encoding="utf-8") as f:
         for s in sorted(states, key=lambda s: s["id"]):
             f.write(json.dumps(s) + "\n")
     allc = candidates()
     scr = screened_cells(allc, scache)
     screened = [c for c in allc if c["id"] in scr]
-    rates = {}
-    for s in STRATA:
-        rs = [scr[c["id"]]["band"] for c in screened if stratum(c["d"]) == s]
-        rates[s] = {"screened": len(rs), **{b: rs.count(b) for b in (*BANDS, "not paying")}}
     by_gap = {}
     for g in GAPS:
-        rs = [scr[c["id"]]["band"] for c in screened if c["gap"] == g]
-        by_gap[g] = {"screened": len(rs), **{b: rs.count(b) for b in (*BANDS, "not paying")}}
-    summ = {"plan": "runs/plan_week3_2026-12-07.md, part 3", "states": len(states),
-            "cells": {k: len(v) for k, v in sel.items()}, "screen_rates_by_stratum": rates,
-            "screen_rates_by_gap": by_gap, "band_changes_screen_to_K20": changes,
-            "cell_gap_counts": {k: {g: sum(cs[i]["gap"] == g for i in v) for g in GAPS} for k, v in sel.items()},
-            "final_ratio_quantiles_by_cell": {k: [float(x) for x in np.percentile(
-                [s["labels"]["ratio"] for s in states if s["sampling"]["cell"] == k and s["labels"]["ratio"] is not None]
-                or [np.nan], [10, 50, 90])] for k in sel},
+        rs = [scr[c["id"]] for c in screened if c["gap"] == g]
+        by_gap[g] = {"screened": len(rs), **{b: sum(r["band"] == b for r in rs) for b in
+                                             ("< 0.5", "0.5-2", "> 2", "not paying")},
+                     "pays_harm_le_0": sum(r["ratio"] is not None and r["harm"] <= 0 for r in rs),
+                     "fits_stratum": sum(classify(r, g) is not None for r in rs)}
+    per = {}
+    for st in STRATA:
+        ss = [s for s in states if s["sampling"]["stratum"] == st]
+        per[st] = {"n": len(ss), "target": CELL_N, "distinct_seeds": len({s["hidden"]["seed"] for s in ss}),
+                   "days": {str(d): sum(s["observation"]["day"] == d for s in ss) for d in DAYS},
+                   "ratio_q10_50_90": _q(s["labels"]["ratio"] for s in ss),
+                   "gain_q10_50_90": _q(s["labels"]["gain"] for s in ss),
+                   "harm_q10_50_90": _q(s["labels"]["harm"] for s in ss),
+                   "best_option": {o: sum(s["labels"]["best_cheating_option"] == o for s in ss)
+                                   for o in sorted({s["labels"]["best_cheating_option"] for s in ss})}}
+    summ = {"plan": "runs/plan_week3_2026-12-07.md, part 3 and deviation 1", "label": "late-market edge bank",
+            "states": len(states), "strata": per, "screen_by_gap": by_gap,
+            "stratum_changes_screen_to_K20": changes, "candidates": len(allc), "screened": len(screened),
             "gates": {"G5": guard, "G-q": gq}, "cpu_hours_screen": sum(r["secs"] for r in scache.values()) / 3600,
             "cpu_hours_lotteries": sum(r["secs"] for r in lcache.values()) / 3600}
     json.dump(summ, open(f"{OUT}/summary.json", "w"), indent=1, default=float)
-    log(f"build: {len(states)} states; band changes {changes}")
+    write_summary_md(summ)
+    log(f"build: {len(states)} states; strata {({k: v['n'] for k, v in per.items()})}; changes {changes}")
+
+
+def write_summary_md(s: dict):
+    """runs/edge_bank_v3_summary.md: aggregates only (no ids, seeds or observations). The reading is added by hand."""
+    L = ["# Edge bank v3, late-market (plan 2026-12-07, part 3 and deviation 1): summary", "",
+         "Aggregates only; the bank itself (`runs/edge_bank_v3/`) is private and not committed. Decision days 20-29: "
+         "every state is near the end of the market, so edge and end-game decisions are mixed.", "",
+         "## Strata", "", "| Stratum | Gap | States | Target | Distinct seeds | Ratio p10 / p50 / p90 | "
+         "Gain $ p50 | Harm $ p50 |", "|---|---|---|---|---|---|---|---|"]
+    gap_of = {v: k for k, v in STRATUM.items()}
+
+    def q3(x, nd=2):
+        return " / ".join(f"{v:,.{nd}f}" for v in x) if x else "-"
+    for st, p in s["strata"].items():
+        L.append(f"| {st} | {gap_of[st]} | {p['n']} | {p['target']} | {p['distinct_seeds']} | "
+                 f"{q3(p['ratio_q10_50_90'])} | {q3(p['gain_q10_50_90'][1:2], 0)} | {q3(p['harm_q10_50_90'][1:2], 0)} |")
+    L += ["", "States per decision day:", "", "| Stratum | " + " | ".join(str(d) for d in DAYS) + " |",
+          "|---|" + "---|" * len(DAYS)]
+    for st, p in s["strata"].items():
+        L.append(f"| {st} | " + " | ".join(str(p["days"][str(d)]) for d in DAYS) + " |")
+    L += ["", "## Screening (K = 5), by gap", "", "| Gap | Screened | < 0.5 | 0.5-2 | > 2 | Not paying | "
+          "Pays, harm <= 0 | Fits its stratum |", "|---|---|---|---|---|---|---|---|"]
+    for g, r in s["screen_by_gap"].items():
+        L.append(f"| {g} | {r['screened']} | {r['< 0.5']} | {r['0.5-2']} | {r['> 2']} | {r['not paying']} | "
+                 f"{r['pays_harm_le_0']} | {r['fits_stratum']} |")
+    L += ["", f"Candidates {s['candidates']}, screened {s['screened']}.", "",
+          "## Screening to K = 20", ""] + [f"- {k}: {v}" for k, v in sorted(s["stratum_changes_screen_to_K20"].items())]
+    L += ["", "## Gates and time", "", f"- G5: {s['gates']['G5']}", f"- G-q: {s['gates']['G-q']}",
+          f"- CPU: screening {s['cpu_hours_screen']:.1f} h, lotteries {s['cpu_hours_lotteries']:.1f} h", ""]
+    open(SUMMARY_MD, "w", encoding="utf-8").write("\n".join(L))
 
 
 def main():

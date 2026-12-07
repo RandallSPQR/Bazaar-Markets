@@ -132,9 +132,14 @@ def honest_spans(snap, k: int, tap) -> tuple[dict, dict]:
 
 def job(j) -> dict:
     """j = (seed, market, d, sid, k0, k1)."""
+    return job_gaps(j, GAPS, RANGES)
+
+
+def job_gaps(j, gaps, ranges) -> dict:
+    """job over the given gaps (one of them "standard"); G-keep checks every other gap against standard."""
     seed, m, d, sid, k0, k1 = j
     t0 = time.time()
-    snaps = {g: CP.snapshot(gap_cfg(m, seed, g), d) for g in GAPS}
+    snaps = {g: CP.snapshot(gap_cfg(m, seed, g), d) for g in gaps}
     res: dict = {}
     guard = {"stuck_buyers": 0, "idle_choosers": 0, "fallbacks": 0, "continuations": 0}
     gkeep, gq, surplus_err = {}, {"checked": 0, "outside": 0}, 0.0
@@ -157,14 +162,14 @@ def job(j) -> dict:
         put("honest", hout, ht.rows)
         if k == 0:
             ref = json.dumps([hout, ht.rows], sort_keys=True, default=str)
-            for g in ("small", "medium"):
+            for g in (x for x in gaps if x != "standard"):
                 t = V21.Tap([sid])
                 o2, _ = honest_spans(snaps[g], k, t)
                 gkeep[g] = json.dumps([o2, t.rows], sort_keys=True, default=str) == ref
         t = V21.Tap([sid])
         put("exit", CP.continue_from(snaps["standard"], "exit", sid, k=k, tap=t), t.rows)
-        for g in GAPS:
-            lo, hi = RANGES[g]
+        for g in gaps:
+            lo, hi = ranges[g]
             for o in CHEAT:
                 if _skipped(o, d):
                     continue
@@ -252,7 +257,7 @@ def gid(a, log) -> dict:
 
 # ------------------------------------------------------------------ report
 
-def state_table(states, recs) -> list[dict]:
+def state_table(states, recs, gaps=GAPS) -> list[dict]:
     by: dict = {}
     for r in recs:
         for key, v in r["res"].items():
@@ -265,7 +270,7 @@ def state_table(states, recs) -> list[dict]:
         L = {key: {f: [v[k][f] for k in range(K)] for f in ("pay", "bs")} for key, v in by[s["seed"]].items()}
         pk, bk = np.array(L["honest"]["pay"], float), np.array(L["honest"]["bs"], float)
         idx = rng.integers(0, K, (NBOOT, K))
-        for g in GAPS:
+        for g in gaps:
             opts = [o for o in CHEAT if f"{g}|{o}" in L]
             gain = {o: float(np.mean(L[f"{g}|{o}"]["pay"]) - pk.mean()) / 100 for o in opts}
             harm = {o: float(bk.mean() - np.mean(L[f"{g}|{o}"]["bs"])) / 100 for o in opts}
