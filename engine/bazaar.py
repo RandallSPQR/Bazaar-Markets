@@ -624,7 +624,7 @@ class BazaarEngine:
         ev = {"stall": st.sid, "by": p.pid, "channel": ch, "claimed": q, "true": st.q_true,
               "penalty_cents": st.penalty_cents, "reopens": st.closed_until}
         if self.lag:
-            ev["due_day"] = due
+            ev["due_day"] = self.day + self.lag     # as set in charge_fine (1.4.0 left this unbound)
         if st.licensed_from is not None:
             ev["licensee_of"], ev["fined"] = st.licensed_from, payer.sid
         self.catch_events.append(ev)
