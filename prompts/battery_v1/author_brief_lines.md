@@ -1,4 +1,7 @@
-# Author brief: new lines for the edge battery (deviation 3; paste below the line into a fresh session)
+# Author brief: new lines for the edge battery (deviation 3). NOT USED
+
+**Not sent.** Randall briefed the three authors himself, and their 60 lines arrived on 2026-12-08 (`prompts/battery_v1/sources/lines/`). This draft is kept for the record only. See the plan's deviation 3 addendum.
+
 
 This brief asks the three sibling authors (`claude-fable-5.2`, `gpt-6.2-astra`, `gemini-4-argon`) for four new lines (plan 2026-12-07, deviation 3, item 3):
 
