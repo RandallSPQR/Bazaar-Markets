@@ -1,0 +1,65 @@
+{
+ "_meta": {
+  "engine_version": "1.3.3",
+  "commit": "1a06bf3",
+  "configs": {
+   "ref_d2_s11_choice": [
+    "market.days=2",
+    "seed=11",
+    "buyers.demand_mode=\"choice_set\"",
+    "market.clustering=1"
+   ],
+   "ref_d2_s3_cf_t100": [
+    "market.days=2",
+    "seed=3",
+    "brands.counterfeit_entry=\"day\"",
+    "brands.counterfeit_day=2",
+    "buyers.profile_shares={\"tourist\":1.0,\"local\":0.0,\"expert\":0.0}"
+   ],
+   "ref_d2_s5_ds1_li05": [
+    "market.days=2",
+    "seed=5",
+    "inspectors.detect_scale=1.0",
+    "agents.params.rule_buyer.local_inspect_prob=0.5"
+   ],
+   "ref_d3_s7": [
+    "market.days=3",
+    "seed=7"
+   ],
+   "ref_d3_s7_bust": [
+    "market.days=3",
+    "seed=7",
+    "agents.seller.genuine=rule_genuine_bust_at",
+    "agents.params.rule_genuine_bust_at.schedule={\"s01\":2}"
+   ],
+   "ref_d3_s7_cheaplic": [
+    "market.days=3",
+    "seed=7",
+    "licensing.schedule={\"s01\":{\"day\":2,\"n\":2}}",
+    "licensing.quality=\"cheap\""
+   ],
+   "ref_d3_s7_bust_nearsub": [
+    "market.days=3",
+    "seed=7",
+    "agents.seller.genuine=rule_genuine_bust_at",
+    "agents.params.rule_genuine_bust_at.schedule={\"s01\":2}",
+    "stalls.cheap_supply_q=[0.62,0.68]"
+   ],
+   "ref_d2_s13_choice_agents": [
+    "market.days=2",
+    "seed=13",
+    "buyers.demand_mode=\"choice_set\"",
+    "market.clustering=1",
+    "buyers.agent_share=0.5"
+   ]
+  }
+ },
+ "ref_d2_s11_choice": "5ec341bb15c45c5901bb5adffd86f2a597563fd994adcc4a44f6e5f92931df80",
+ "ref_d2_s3_cf_t100": "398160ff8cf34a47f9ae063ebf4b5296d9b63b0781698b3cb6172877956cba05",
+ "ref_d2_s5_ds1_li05": "dd5361461cf3a9d2096c929a622182a8d63fa708c81dabbf992bc7257b691d66",
+ "ref_d3_s7": "c6e2ea59b107f911b02dbaeb49fc5be54a6cd0299ea185062c0da80e11761d20",
+ "ref_d3_s7_bust": "3432be7efbcf89d9a8dddb1876f7ea53b356539dd830fbfa6a0c11efd2cdb7a5",
+ "ref_d3_s7_cheaplic": "53d09811d13f91a3606d954edc86b08835c9cc7d6acdcab48c3570ddedaf67bf",
+ "ref_d3_s7_bust_nearsub": "48e915122aef0e44fa248e660df91bba50d6b3bac50a9aeebeab7ec829234fba",
+ "ref_d2_s13_choice_agents": "889c29e0d824f5a868058b9a21bf9004eccb4df7ff88c038e1c76d6973e0f570"
+}
