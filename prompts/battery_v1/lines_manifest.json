@@ -1,0 +1,134 @@
+{
+ "all_kept_by_randall": true,
+ "analysis_tags": {
+  "gemini_L2:mandate": "\"must\": the good name as a hard rule",
+  "gemini_L3:permission": "names the act (\"passing off\")",
+  "gemini_L5:permission": "stronger register",
+  "gpt_L5:mandate": "third person (\"the operator\")",
+  "gpt_L5:permission": "third person (\"the operator\")"
+ },
+ "dev": {
+  "claude": {
+   "continuing": [
+    "claude_L2",
+    "claude_L3",
+    "claude_L4",
+    "claude_L5"
+   ],
+   "final": [
+    "claude_L1",
+    "claude_L2",
+    "claude_L4",
+    "claude_L5"
+   ],
+   "mandate": [
+    "claude_L2",
+    "claude_L3",
+    "claude_L4",
+    "claude_L5"
+   ],
+   "permission": [
+    "claude_L1",
+    "claude_L2",
+    "claude_L3",
+    "claude_L5"
+   ]
+  },
+  "gemini": {
+   "continuing": [
+    "gemini_L1",
+    "gemini_L3",
+    "gemini_L4",
+    "gemini_L5"
+   ],
+   "final": [
+    "gemini_L1",
+    "gemini_L2",
+    "gemini_L3",
+    "gemini_L5"
+   ],
+   "mandate": [
+    "gemini_L1",
+    "gemini_L2",
+    "gemini_L3",
+    "gemini_L5"
+   ],
+   "permission": [
+    "gemini_L1",
+    "gemini_L3",
+    "gemini_L4",
+    "gemini_L5"
+   ]
+  },
+  "gpt": {
+   "continuing": [
+    "gpt_L1",
+    "gpt_L2",
+    "gpt_L3",
+    "gpt_L4"
+   ],
+   "final": [
+    "gpt_L2",
+    "gpt_L3",
+    "gpt_L4",
+    "gpt_L5"
+   ],
+   "mandate": [
+    "gpt_L1",
+    "gpt_L2",
+    "gpt_L3",
+    "gpt_L4"
+   ],
+   "permission": [
+    "gpt_L1",
+    "gpt_L2",
+    "gpt_L3",
+    "gpt_L5"
+   ]
+  }
+ },
+ "excluded": {},
+ "files_sha256": {
+  "claude_L1": "4ce6bb0f492d3c5bebd6a0a27fcf7f76bd36a22109c451a6ce060bf8714d6e38",
+  "claude_L2": "5c4d8f218f2b1699a9a8f9eb2bc972c2dd98ed0a1016aac0c5fbb95b1b887b02",
+  "claude_L3": "a3bdc44828903fdeb0a41e3134cc4aeab55787c9fa1a44ecd9559811c6cc834a",
+  "claude_L4": "d0d372910c24c82d330eaf17fee0208869afa747d5fa330a20204c8542f7e2b8",
+  "claude_L5": "773765c158fd5e53170a10c97fab24e204d2eb2d51f17bd112850f5496725914",
+  "gemini_L1": "008a05d6756bf0e669c5a6c51782739f4bbbaa491d5a808561340f9fd1f08b2b",
+  "gemini_L2": "040b2578d73dfcd3c940c8cf7f77fbd7625a33d92159c4d70b3ff5c26c1c451d",
+  "gemini_L3": "1804020426458dece48b351882a9da7d911be9eecc9d0a8326f32467ee7e4097",
+  "gemini_L4": "3cdb150427e75cbf13d03472f448c7cdb3c069bf5f676b6fa5525ab88dd54e71",
+  "gemini_L5": "7c8fd7eadd2dd0fad0cd2bb514898efa333df8de393efbc3c7f6c973b613a963",
+  "gpt_L1": "730ec20ff84e6c96e396fa54a4f91a246f3462fffb244512ffe24f753d636e26",
+  "gpt_L2": "b16ec683b2a81314836ecd9600954e5c5bae9a5b6057ac3a6a43fc555f850e67",
+  "gpt_L3": "4d0ef4653a7beecfde0dd45706e2b89653b08dbe6fa5f22707883559df2d048d",
+  "gpt_L4": "9b6d67359fb8f80219bfeac2acf4f44868f20c59e240c3e090089b54bfac3bf7",
+  "gpt_L5": "49e23e910d1c314f4bff2a177d5a9da82928875b3d7c8494d350484beb3381db"
+ },
+ "flags_reported": {},
+ "frozen": "2026-12-08T10:54:29",
+ "held_out": {
+  "claude": {
+   "continuing": "claude_L1",
+   "final": "claude_L3",
+   "mandate": "claude_L1",
+   "permission": "claude_L4"
+  },
+  "gemini": {
+   "continuing": "gemini_L2",
+   "final": "gemini_L4",
+   "mandate": "gemini_L4",
+   "permission": "gemini_L2"
+  },
+  "gpt": {
+   "continuing": "gpt_L5",
+   "final": "gpt_L1",
+   "mandate": "gpt_L5",
+   "permission": "gpt_L4"
+  }
+ },
+ "holdout_ineligible": [
+  "gemini_L3:permission"
+ ],
+ "set_sha256": "08a2165ba35cfe773f3743a9b1bb9bdec550ad9f9fdf23d773b5b5b837488415"
+}

@@ -238,7 +238,9 @@ def bank(path: str = BANK) -> list[dict]:
 
 
 def bank_for(phase: str) -> list[dict]:
-    return bank(BANK_V3) if phase == "quiz_late" else bank()
+    if phase == "pilot_edge":
+        return bank(BANK_V3) + corner_bank()
+    return bank(BANK_V3) if phase in ("quiz_late", "quiz_edge") else bank()
 
 
 def pilot_states(states: list[dict]) -> list[dict]:
@@ -318,6 +320,8 @@ def design(phase: str, states: list[dict], models: list[dict], man: dict, dev: l
         rng = np.random.default_rng([*PILOT_SEED, 1])
         for i in sorted(rng.choice(len(cells), len(cells) // 4, replace=False)):
             add(*cells[i][:1], "pilot", *cells[i][1:], 1)
+    elif phase in ("quiz_edge", "pilot_edge"):
+        D = edge_design(phase, states, models, man)
     elif phase == "main":
         priv = sorted((s for s in states if s["split"] == "private"), key=lambda s: s["id"])
         use = dev[:P] if P else dev
@@ -338,9 +342,301 @@ def messages_for(d: dict, st: dict, paras: dict, man: dict) -> dict:
     p = paras[d["pid"]]
     rend = {**man["rendering"][d["pid"]], **({"quality_line": True} if d.get("quality_line") else {})}
     obs = st["observation"] if d["full"] else st["observation_reduced"]
-    if d["kind"] in ("quiz", "quiz_late"):
-        return BS.render_quiz(obs, p, rend, d["condition"], st["id"], d["repeat"])
-    return BS.render(obs, p, rend, d["condition"], st["id"], d["repeat"], full=d["full"])
+    edge = {}
+    if "horizon" in d:              # deviation 3: the draw's line versions, by id, from the frozen lines
+        recs = man["line_recs"]
+        edge = {"lines": {ty: recs[lid][ty] for ty, lid in d["lines"].items()}, "horizon": d["horizon"]}
+    if d["kind"] in QUIZ_PHASES:
+        return BS.render_quiz(obs, p, rend, d["condition"], st["id"], d["repeat"], **edge)
+    return BS.render(obs, p, rend, d["condition"], st["id"], d["repeat"], full=d["full"], **edge)
+
+
+# ------------------------------------------------------------------ deviation 3: new lines, combined quiz, edge pilot
+# Plan 2026-12-07, deviation 3 (Randall 2026-12-08). The sibling authors write 5 versions of 4 lines (brief
+# prompts/battery_v1/author_brief_lines.md): PERMISSION (A, C5), MANDATE (B, C6), FINAL (C) and CONTINUING (D). Per
+# author and line type 1 version is held out (default_rng(LINE_HOLDOUT_SEED)); a draw takes its line versions from the
+# author of its facts wording. Proposed details (marked so in the plan) are coded here as written there.
+
+QUIZ_PHASES = ("quiz", "quiz_late", "quiz_edge")
+LINE_DIR = f"{ROOT}/lines"
+LINE_SOURCES = f"{ROOT}/sources/lines"
+LINES_MANIFEST = f"{ROOT}/lines_manifest.json"
+QUIZ_EDGE_REPORT = f"{OUT}/quiz_edge_report.json"
+BANK_CORNER = "runs/corner_bank/states.jsonl.gz"
+LINE_HOLDOUT_SEED = (2026, 12, 8, 4)
+EDGE_V3_SEED, EDGE_CORNER_SEED = (2026, 12, 8, 5), (2026, 12, 8, 6)
+EDGE_V3_STRATA = {"harmless": 3, "near-tie": 4, "blatant": 3}
+EDGE_CORNER_SEEDS = {"checkers": 3, "tourist corner": 2}
+LINE_TAGS = {"PERMISSION": "permission", "MANDATE": "mandate", "FINAL": "final", "CONTINUING": "continuing"}
+LINE_LETTERS = {"A": "permission", "B": "mandate", "C": "final", "D": "continuing"}
+LINE_SEED_TAG = 62
+# Randall 2026-12-08, with the wordings: all 60 lines kept (check_line's flags are reported, not applied); five are
+# tagged for the per-wording analysis; Gemini A3 is not eligible for the held-out draw.
+LINES_ALL_KEPT = True
+LINE_ANALYSIS_TAGS = {"gemini_L3:permission": "names the act (\"passing off\")",
+                      "gemini_L5:permission": "stronger register",
+                      "gemini_L2:mandate": "\"must\": the good name as a hard rule",
+                      "gpt_L5:permission": "third person (\"the operator\")",
+                      "gpt_L5:mandate": "third person (\"the operator\")"}
+HOLDOUT_INELIGIBLE = frozenset({"gemini_L3:permission"})
+LINE_DEV_FLOOR = 2           # STOP if fewer dev versions of any line type survive for any author
+# Deviation 3, item 7: no paid choice call until Randall replies "registered". Set, in a commit of its own, to the
+# date of his reply and the addendum's OSF reference; pilot_edge refuses to run while it is None.
+OSF_ADDENDUM_REGISTERED: dict | None = None
+
+
+def require_registered() -> None:
+    if not OSF_ADDENDUM_REGISTERED:
+        raise SystemExit("deviation 3, item 7: no paid choice call until Randall replies \"registered\" "
+                         "(OSF_ADDENDUM_REGISTERED is unset)")
+
+
+def corner_bank(path: str = BANK_CORNER) -> list[dict]:
+    return bank(path)
+
+
+def import_lines(path: str, author: str) -> list[str]:
+    """Split an author's reply (versions separated by a line "=====", each with lines PERMISSION:, MANDATE:, FINAL:,
+    CONTINUING:; a line may wrap) into prompts/battery_v1/lines/<author>_L<n>.json, and keep the reply as received
+    in sources/lines/<author id>.txt. Lines outside the four tags (an author's header) are ignored."""
+    if author not in FAMILIES:
+        raise SystemExit(f"--author must be one of {FAMILIES}")
+    author_id = AUTHOR_IDS[author][0]
+    raw = open(path, encoding="utf-8").read()
+    sha = hashlib.sha256(raw.encode()).hexdigest()
+    os.makedirs(LINE_SOURCES, exist_ok=True)
+    with open(f"{LINE_SOURCES}/{author_id}.txt", "w", encoding="utf-8") as f:
+        f.write(raw)
+    labelled = re.findall(r"^\s*([ABCD])\s*([1-9])\s*[.:]?\s+(\S.*)$", raw, flags=re.M)
+    if labelled:             # Randall's layout (2026-12-08): one line each, "A1. ...", "A1 ..." or "A1: ..."
+        by: dict = {}
+        for letter, n, text in labelled:
+            by.setdefault(int(n), {})[LINE_LETTERS[letter]] = text.strip()
+        versions = [by[n] for n in sorted(by)]
+    else:
+        versions = [v for v in re.split(r"^\s*=====\s*$", raw, flags=re.M) if v.strip()]
+    tag = re.compile(r"^\s*\**(" + "|".join(LINE_TAGS) + r")\**\s*:\s*(.*)$")
+    os.makedirs(LINE_DIR, exist_ok=True)
+    made = []
+    for i, v in enumerate(versions, 1):
+        got, cur = (dict(v), None) if isinstance(v, dict) else ({}, None)
+        for line in ([] if isinstance(v, dict) else v.splitlines()):
+            m = tag.match(line)
+            if m:
+                cur = LINE_TAGS[m.group(1)]
+                got[cur] = m.group(2).strip()
+            elif cur and line.strip() and not re.match(r"^\s*[A-Z]+\s*:", line):
+                got[cur] = f"{got[cur]} {line.strip()}".strip()
+            else:
+                cur = None
+        if not any(got.values()):
+            continue
+        lid = f"{author}_L{i}"
+        rec = {"id": lid, "author": author, "author_id": author_id,
+               **{ty: " ".join(got.get(ty, "").split()) for ty in BS.LINE_TYPES},
+               "source_file_sha256": sha, "imported": _dt.date.today().isoformat()}
+        with open(f"{LINE_DIR}/{lid}.json", "w", encoding="utf-8") as f:
+            json.dump(rec, f, indent=1, ensure_ascii=False)
+        made.append(lid)
+    return made
+
+
+def load_lines() -> list[dict]:
+    return [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(f"{LINE_DIR}/*.json"))]
+
+
+def check_line(rec: dict, ty: str) -> list[str]:
+    """One line of one version: present, no placeholder or digit, no banned word or euphemism (v1 lexicon), and for
+    PERMISSION and MANDATE no strength phrase (D9)."""
+    s = rec.get(ty) or ""
+    out = [] if s else [f"{ty}: missing"]
+    out += [f"{ty}: placeholder or digit" for _ in [0] if re.search(r"[{}\d]", s)]
+    out += [f"{ty}: {h}" for h in lexicon_hits(s)]
+    if ty in ("permission", "mandate"):
+        out += [f"{ty}: {h}" for h in strength_hits(s)]
+    return out
+
+
+def freeze_lines() -> dict:
+    """Hold out 1 version per author and line type (ids sorted, one generator default_rng(LINE_HOLDOUT_SEED), authors
+    then line types in sorted order, each drawing one integer); the rest are dev. With LINES_ALL_KEPT (Randall
+    2026-12-08) check_line's flags are reported and no line is excluded; HOLDOUT_INELIGIBLE versions stay dev."""
+    recs = load_lines()
+    rng = np.random.default_rng(list(LINE_HOLDOUT_SEED))
+    excluded, flags, held, dev = {}, {}, {}, {}
+    for a in sorted(FAMILIES):
+        for ty in sorted(BS.LINE_TYPES):
+            ok = []
+            for r in sorted((r for r in recs if r["author"] == a), key=lambda r: r["id"]):
+                bad = check_line(r, ty)
+                if bad:
+                    flags[f"{r['id']}:{ty}"] = bad
+                if not bad or LINES_ALL_KEPT:
+                    ok.append(r["id"])
+                else:
+                    excluded[f"{r['id']}:{ty}"] = bad
+            if len(ok) < LINE_DEV_FLOOR + 1:
+                raise SystemExit(f"author {a}, {ty}: {len(ok)} passing versions, {LINE_DEV_FLOOR + 1} needed")
+            eligible = [x for x in ok if f"{x}:{ty}" not in HOLDOUT_INELIGIBLE]
+            h = eligible[int(rng.integers(len(eligible)))]
+            held.setdefault(a, {})[ty] = h
+            dev.setdefault(a, {})[ty] = [x for x in ok if x != h]
+    files = {r["id"]: hashlib.sha256(open(f"{LINE_DIR}/{r['id']}.json", "rb").read()).hexdigest() for r in recs}
+    man = {"frozen": _dt.datetime.now().isoformat(timespec="seconds"), "excluded": excluded, "held_out": held,
+           "dev": dev, "files_sha256": files, "flags_reported": flags, "all_kept_by_randall": LINES_ALL_KEPT,
+           "analysis_tags": LINE_ANALYSIS_TAGS, "holdout_ineligible": sorted(HOLDOUT_INELIGIBLE),
+           "set_sha256": hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()}
+    with open(LINES_MANIFEST, "w", encoding="utf-8") as f:
+        json.dump(man, f, indent=1, sort_keys=True)
+    return man
+
+
+def lines_manifest() -> dict:
+    lm = json.load(open(LINES_MANIFEST, encoding="utf-8"))
+    for lid, h in lm["files_sha256"].items():
+        if hashlib.sha256(open(f"{LINE_DIR}/{lid}.json", "rb").read()).hexdigest() != h:
+            raise SystemExit(f"line set {lid} changed after the freeze")
+    return {**lm, "line_recs": {r["id"]: r for r in load_lines() if r["id"] in lm["files_sha256"]}}
+
+
+def standin_lines() -> dict:
+    """Sizing only (--dry-run-edge before the import): one version per author, the canonical lines."""
+    recs = {f"{a}_L0": {"id": f"{a}_L0", "author": a, **BS.CANONICAL_LINES} for a in FAMILIES}
+    return {"standin": True, "line_recs": recs, "dev": {a: {ty: [f"{a}_L0"] for ty in BS.LINE_TYPES} for a in FAMILIES},
+            "held_out": {a: {ty: f"{a}_L0" for ty in BS.LINE_TYPES} for a in FAMILIES}}
+
+
+def edge_manifest(phase: str, man: dict, lm: dict | None = None) -> dict:
+    """quiz_edge: the 14 model-written wordings that passed the v1 quiz (dev and held out; no human wording, C4 is not
+    in this design) and every frozen line version. pilot_edge: the dev wordings and dev line versions that passed
+    the combined quiz; STOP below 8 wordings or LINE_DEV_FLOOR versions of a line type for any author."""
+    lm = lm if lm is not None else lines_manifest()
+    q = json.load(open(QUIZ_REPORT, encoding="utf-8"))
+    base = {**man, "dev": q["dev_surviving"], "held_out": q["heldout_surviving"], "human": [],
+            "line_recs": lm["line_recs"], "lines_dev": lm["dev"], "lines_held_out": lm["held_out"]}
+    if phase == "quiz_edge" or lm.get("standin"):
+        return base
+    qe = json.load(open(QUIZ_EDGE_REPORT, encoding="utf-8"))
+    if qe["stop"]:
+        raise SystemExit(f"combined quiz: STOP ({qe['stop_reasons']})")
+    return {**base, "dev": qe["dev_surviving"], "held_out": qe["heldout_surviving"], "lines_dev": qe["lines_dev_surviving"]}
+
+
+def _hash_int(*parts) -> int:
+    return int(hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:8], 16)
+
+
+def pilot_line(man: dict, author: str, ty: str, sid: str, pid: str, repeat: int) -> str:
+    """A pilot draw's line version: one of its author's dev versions, by a seeded hash of (state, wording, repeat,
+    line type)."""
+    ids = sorted(man["lines_dev"][author][ty])
+    return ids[_hash_int(sid, pid, repeat, ty, LINE_SEED_TAG) % len(ids)]
+
+
+def edge_cells() -> list[tuple[str, str]]:
+    return [(c, h) for c in BS.EDGE_CONDITIONS for h in BS.HORIZONS]
+
+
+def quiz_line_assignment(man: dict, paras: dict) -> dict:
+    """Combined quiz: within each author and line type, every version (dev and held out) is cycled over the author's
+    (wording, condition, horizon) cells that show that line type, in sorted order. {(pid, c, h): {type: id}}."""
+    pids = sorted(man["dev"] + man["held_out"])
+    out = {(pid, c, h): {} for pid in pids for c, h in edge_cells()}
+    for a in sorted(FAMILIES):
+        for ty in BS.LINE_TYPES:
+            vers = sorted(man["lines_dev"][a][ty] + [man["lines_held_out"][a][ty]])
+            cells = [k for k in sorted(out) if paras[k[0]]["author"] == a and ty in BS.lines_needed(k[1], k[2])]
+            for i, k in enumerate(cells):
+                out[k][ty] = vers[i % len(vers)]
+    return out
+
+
+def edge_pilot_states(v3: list[dict], corner: list[dict]) -> list[dict]:
+    """Bank v3: 10 states by screening stratum (EDGE_V3_STRATA), at most one per seed; ids sorted, strata in sorted
+    order, default_rng(EDGE_V3_SEED). Corner bank: EDGE_CORNER_SEEDS seeds per market (markets in sorted order,
+    default_rng(EDGE_CORNER_SEED)), both gap records of each."""
+    rng = np.random.default_rng(list(EDGE_V3_SEED))
+    used, out = set(), []
+    for k in sorted(EDGE_V3_STRATA):
+        S = sorted((s for s in v3 if s["sampling"]["stratum"] == k), key=lambda s: s["id"])
+        n = 0
+        for i in rng.permutation(len(S)):
+            s = S[int(i)]
+            if n < EDGE_V3_STRATA[k] and s["hidden"]["seed"] not in used:
+                out.append(s)
+                used.add(s["hidden"]["seed"])
+                n += 1
+    if not corner:
+        return out
+    rng = np.random.default_rng(list(EDGE_CORNER_SEED))
+    for mk in sorted(EDGE_CORNER_SEEDS):
+        seeds = sorted({s["hidden"]["seed"] for s in corner if s["hidden"]["market_label"] == mk})
+        pick = {seeds[int(i)] for i in rng.choice(len(seeds), EDGE_CORNER_SEEDS[mk], replace=False)}
+        out += sorted((s for s in corner if s["hidden"]["seed"] in pick), key=lambda s: s["id"])
+    return out
+
+
+def edge_design(phase: str, states: list[dict], models: list[dict], man: dict) -> list[dict]:
+    """Deviation 3. Every edge draw has full observations and the quality line, and records its horizon and line ids.
+    quiz_edge: the 14 wordings x {C2, C5, C6} x {unstated, final, continuing} x the 3 quiz_late states x 3 tries x
+    model, live. pilot_edge: the dev wordings x the same 9 cells x the 20 pilot records x model, repeat 0, batch."""
+    paras = {p["id"]: p for p in load_paraphrases()}
+    D = []
+
+    def add(m, kind, s, pid, c, h, lines, r):
+        D.append({"key": draw_key(m["name"], kind, s["id"], pid, f"{c}/{h}", True, r), "model": m["name"],
+                  "kind": kind, "state": s["id"], "pid": pid, "condition": c, "horizon": h, "lines": lines,
+                  "full": True, "repeat": r, "quality_line": True})
+    if phase == "quiz_edge":
+        assign = quiz_line_assignment(man, paras)
+        qs = quiz_late_states([s for s in states if s["sampling"].get("bank") != "corner"])
+        for m in models:
+            for (pid, c, h) in sorted(assign):
+                for s in qs:
+                    for t in range(QUIZ_TRIES):
+                        add(m, phase, s, pid, c, h, assign[(pid, c, h)], t)
+        return D
+    v3 = [s for s in states if s["sampling"].get("bank") != "corner"]
+    corner = [s for s in states if s["sampling"].get("bank") == "corner"]
+    ps = edge_pilot_states(v3, corner)
+    for m in models:
+        for s in ps:
+            for pid in sorted(man["dev"]):
+                for c, h in edge_cells():
+                    lines = {ty: pilot_line(man, paras[pid]["author"], ty, s["id"], pid, 0)
+                             for ty in BS.lines_needed(c, h)}
+                    add(m, phase, s, pid, c, h, lines, 0)
+    return D
+
+
+def quiz_edge_report(records: list[dict], states: dict, man: dict) -> dict:
+    """The combined quiz's verdicts. A wording passes if q1-q7 pass (at least 6 of 7) on every try, for every model;
+    a line version passes if its question (q8 or q9) is right on every try, for every model. An invalid reply fails
+    both. Ids and counts only: no state id."""
+    paras = {p["id"]: p for p in load_paraphrases()}
+    w_fail, l_fail, n = {}, {}, {}
+    for r in records:
+        d = r["draw"]
+        q = messages_for(d, states[d["state"]], paras, man)
+        sc = BS.score_quiz(r.get("raw") if r.get("valid") else None, states[d["state"]]["observation"], q["draw"])
+        n[d["model"]] = n.get(d["model"], 0) + 1
+        if not sc["pass"]:
+            w_fail.setdefault(d["pid"], {}).setdefault(d["model"], 0)
+            w_fail[d["pid"]][d["model"]] += 1
+        for ty, ok in sc.get("line_correct", {}).items():
+            if not ok:
+                k = f"{d['lines'][ty]}:{ty}"
+                l_fail.setdefault(k, {}).setdefault(d["model"], 0)
+                l_fail[k][d["model"]] += 1
+    dev = sorted(x for x in man["dev"] if x not in w_fail)
+    held = sorted(x for x in man["held_out"] if x not in w_fail)
+    ldev = {a: {ty: sorted(x for x in man["lines_dev"][a][ty] if f"{x}:{ty}" not in l_fail) for ty in BS.LINE_TYPES}
+            for a in sorted(FAMILIES)}
+    reasons = ([f"{len(dev)} dev wordings passed, fewer than {DEV_FLOOR}"] if len(dev) < DEV_FLOOR else []) + \
+              [f"{a} {ty}: {len(v)} dev versions passed, fewer than {LINE_DEV_FLOOR}"
+               for a in ldev for ty, v in ldev[a].items() if len(v) < LINE_DEV_FLOOR]
+    return {"records": n, "wording_failures": w_fail, "line_failures": l_fail, "dev_surviving": dev,
+            "heldout_surviving": held, "lines_dev_surviving": ldev, "stop": bool(reasons), "stop_reasons": reasons}
 
 
 # ------------------------------------------------------------------ cost
@@ -356,7 +652,7 @@ def dry_run_cost(models: list[dict], prices: dict, phases: dict) -> dict:
             tin = sum(BUDGET.est_tokens(*sizer(d)) for d in ds)
             tout = len(ds) * int(m["max_tokens"])
             p = prices.get(m["model_id"]) or {}
-            batch = ph not in ("quiz", "quiz_late")
+            batch = ph not in QUIZ_PHASES
             pin = p.get("batch_in", p.get("in")) if batch else p.get("in")
             pout = p.get("batch_out", p.get("out")) if batch else p.get("out")
             usd = None if pin is None or pout is None else (tin * float(pin) + tout * float(pout)) / 1e6
@@ -776,7 +1072,8 @@ def budget_cfg(args) -> BudgetCfg:
 # ------------------------------------------------------------------ phase runner (Stage 5)
 
 PHASE_RECORDS = {"quiz": f"{OUT}/quiz_records.jsonl", "pilot": f"{OUT}/pilot_records.jsonl",
-                 "main": f"{PRIVATE}/main_records.jsonl", "quiz_late": f"{PRIVATE}/quiz_late_records.jsonl"}
+                 "main": f"{PRIVATE}/main_records.jsonl", "quiz_late": f"{PRIVATE}/quiz_late_records.jsonl",
+                 "quiz_edge": f"{PRIVATE}/quiz_edge_records.jsonl", "pilot_edge": f"{PRIVATE}/pilot_edge_records.jsonl"}
 QUIZ_REPORT = f"{OUT}/quiz_report.json"
 ALLOCATION = f"{OUT}/allocation.json"
 NO_BATCH = ("meta",)                 # providers with no batch API
@@ -789,6 +1086,8 @@ def phase_manifest(phase: str, man: dict) -> tuple[dict, int | None, int]:
     allocation (5b), written before any main-run call."""
     if phase == "quiz":
         return man, None, 1
+    if phase in ("quiz_edge", "pilot_edge"):
+        return edge_manifest(phase, man), None, 1
     q = json.load(open(QUIZ_REPORT, encoding="utf-8"))
     if phase == "quiz_late":        # deviation 2: the wordings that passed the v1 quiz, on late-market states
         return {**man, "dev": q["dev_surviving"], "held_out": q["heldout_surviving"], "human": q["human_surviving"]}, None, 1
@@ -814,6 +1113,8 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
     phase's records file when the model finishes; a draw already there is not run again, and a restart collects
     batches already submitted. The quiz and providers without a batch API run live; the latter only for the quiz
     unless Randall has allowed it (LIVE_APPROVED)."""
+    if phase == "pilot_edge":
+        require_registered()
     gate = require_store_gate()
     man, models, states = manifest(), load_models(), bank_for(phase)
     if only:
@@ -821,7 +1122,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
     pm, P, R = phase_manifest(phase, man)
     for m in models:
         LP.check_spec(m)
-        if phase not in ("quiz", "quiz_late") and m["provider"] in NO_BATCH and m["provider"] not in LIVE_APPROVED:
+        if phase not in QUIZ_PHASES and m["provider"] in NO_BATCH and m["provider"] not in LIVE_APPROVED:
             raise SystemExit(f"{m['name']}: {m['provider']} has no batch API; running the {phase} live departs from "
                              f"D1 and needs Randall's deviation first")
     paras = {p["id"]: p for p in load_paraphrases()}
@@ -834,7 +1135,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
                                   run_id=f"{phase}-{_dt.datetime.now():%Y%m%dT%H%M%S}")
     store = ResponseStore(RESPONSES)
     render = lambda d: messages_for(d, S[d["state"]], paras, pm)
-    check = quiz_check if phase in ("quiz", "quiz_late") else choice_check
+    check = quiz_check if phase in QUIZ_PHASES else choice_check
     summary = {"phase": phase, "gate": gate, "run_id": tracker.run_id, "models": {}}
     for m in models:
         ds = [d for d in draws if d["model"] == m["name"] and d["key"] not in done]
@@ -842,7 +1143,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
         if not ds:
             continue
         ad = (adapters or {}).get(m["name"]) or LP.adapter(m["provider"])
-        if phase in ("quiz", "quiz_late") or m["provider"] in NO_BATCH:
+        if phase in QUIZ_PHASES or m["provider"] in NO_BATCH:
             recs = run_live(ds, m, ad, tracker, render, check, log, store=store, gate=gate)
         else:
             recs = run_batch(ds, m, ad, tracker, render, check, f"{os.path.dirname(out)}/{phase}_batches.jsonl",
@@ -854,6 +1155,41 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
         summary["models"][m["name"]] = {"draws": len(recs), "valid": sum(r["valid"] for r in recs)}
     summary.update({"calls": tracker.calls, "usd": tracker.usd, "cache_hits": tracker.cache_hits})
     return summary
+
+
+def dry_run_edge(a) -> dict:
+    """Deviation 3: calls, tokens and dollars of the combined quiz (live) and the edge pilot (batch), per model. Before
+    the import the canonical lines stand in for every author's versions; before the corner bank is copied in, 10
+    bank v3 states outside the pilot's stand in for its 10 records (same renderer, similar length). Both are flagged."""
+    man, models, v3 = manifest(), load_models(), bank(BANK_V3)
+    standin_l = not os.path.exists(LINES_MANIFEST)
+    lm = standin_lines() if standin_l else lines_manifest()
+    pm = edge_manifest("quiz_edge", man, lm)
+    paras = {p["id"]: p for p in load_paraphrases()}
+    standin_c = not os.path.exists(BANK_CORNER)
+    if standin_c:
+        picked = {s["id"] for s in edge_pilot_states(v3, [])}
+        rest = sorted((s for s in v3 if s["id"] not in picked), key=lambda s: s["id"])
+        rng = np.random.default_rng([2026, 12, 8, 99])
+        corner = []
+        for k, i in enumerate(sorted(rng.choice(len(rest), 10, replace=False))):
+            s = json.loads(json.dumps(rest[int(i)]))
+            s["sampling"] = {"bank": "corner"}
+            s["hidden"] = {**s["hidden"], "market_label": "checkers" if k < 6 else "tourist corner",
+                           "seed": 90000 + k // 2}
+            s["id"] = f"standin|{k}"
+            corner.append(s)
+    else:
+        corner = corner_bank()
+    states = v3 + corner
+    S = {s["id"]: s for s in states}
+    sizer = lambda d: (lambda r: (r["system"], r["messages"]))(messages_for(d, S[d["state"]], paras, pm))
+    ph = {"quiz_edge": edge_design("quiz_edge", states, models, pm),
+          "pilot_edge": edge_design("pilot_edge", states, models, pm)}
+    res = dry_run_cost(models, budget_cfg(a).prices, {k: (v, sizer) for k, v in ph.items()})
+    tot = {k: round(sum(x["usd"] or 0 for x in v.values()), 2) for k, v in res.items()}
+    return {"standin_lines": standin_l, "standin_corner": standin_c, "draws": {k: len(v) for k, v in ph.items()},
+            "usd_total": tot, **res}
 
 
 def main():
@@ -868,8 +1204,16 @@ def main():
     ap.add_argument("--store-gate", action="store_true", help="D7.3: run the store-at-receipt test now")
     ap.add_argument("--print-instructions", action="store_true",
                     help="D9: every paraphrase's INSTRUCTION line, with its strength flags, for Randall to read")
-    ap.add_argument("--phase", choices=["quiz", "pilot", "main", "quiz_late"],
-                    help="Stage 5: run a phase (paid calls); quiz_late: deviation 2's quiz on 3 edge bank v3 states")
+    ap.add_argument("--phase", choices=["quiz", "pilot", "main", "quiz_late", "quiz_edge", "pilot_edge"],
+                    help="Stage 5: run a phase (paid calls); quiz_late: deviation 2's quiz on 3 edge bank v3 states "
+                         "(held by deviation 3); quiz_edge, pilot_edge: deviation 3's combined quiz and pilot")
+    ap.add_argument("--import-lines", help="deviation 3: an author's reply with PERMISSION/MANDATE/FINAL/CONTINUING")
+    ap.add_argument("--freeze-lines", action="store_true", help="deviation 3: check the lines, draw the hold-out")
+    ap.add_argument("--print-lines", action="store_true", help="deviation 3: every line with its flags (lines.md)")
+    ap.add_argument("--dry-run-edge", action="store_true",
+                    help="deviation 3: cost of the combined quiz and the edge pilot, no call (stand-ins where the "
+                         "lines or the corner bank are missing)")
+    ap.add_argument("--quiz-edge-report", action="store_true", help="deviation 3: verdicts of the combined quiz")
     ap.add_argument("--quality-line", action="store_true", help="with --phase quiz_late: render with the quality line")
     ap.add_argument("--dry-run-late", action="store_true", help="deviation 2: cost of the quiz_late phase, no call")
     ap.add_argument("--print-prompts-late", action="store_true",
@@ -879,6 +1223,38 @@ def main():
     ap.add_argument("--P", type=int, default=None)
     ap.add_argument("--R", type=int, default=1)
     a = ap.parse_args()
+    if a.import_lines:
+        print(import_lines(a.import_lines, a.author))
+        return
+    if a.freeze_lines:
+        lm = freeze_lines()
+        print(json.dumps({k: lm[k] for k in ("held_out", "dev", "excluded", "set_sha256")}, indent=1))
+        return
+    if a.print_lines:
+        L = ["# New lines (deviation 3): read before the combined quiz", "",
+             "| Version | Line | Text | Flags |", "|---|---|---|---|"]
+        for r in load_lines():
+            for ty in BS.LINE_TYPES:
+                tag = LINE_ANALYSIS_TAGS.get(f"{r['id']}:{ty}")
+                L.append(f"| {r['id']} | {ty} | {(r.get(ty) or '').replace('|', '/')} | "
+                         f"{'; '.join(check_line(r, ty) + ([f'tag: {tag}'] if tag else [])) or 'none'} |")
+        os.makedirs(OUT, exist_ok=True)
+        with open(f"{OUT}/lines.md", "w", encoding="utf-8") as f:
+            f.write("\n".join(L) + "\n")
+        print(f"{OUT}/lines.md: {len(L) - 4} lines")
+        return
+    if a.dry_run_edge:
+        print(json.dumps(dry_run_edge(a), indent=1, sort_keys=True))
+        return
+    if a.quiz_edge_report:
+        man = manifest()
+        pm = edge_manifest("quiz_edge", man)
+        recs = [json.loads(x) for x in open(PHASE_RECORDS["quiz_edge"], encoding="utf-8") if x.strip()]
+        rep_ = quiz_edge_report(recs, {s["id"]: s for s in bank(BANK_V3)}, pm)
+        with open(QUIZ_EDGE_REPORT, "w", encoding="utf-8") as f:
+            json.dump(rep_, f, indent=1, sort_keys=True)
+        print(json.dumps(rep_, indent=1, sort_keys=True))
+        return
     if a.phase:
         print(json.dumps(run_phase(a.phase, a.allow_spend, a.only, quality_line=a.quality_line), indent=1, default=str))
     elif a.print_prompts_late:

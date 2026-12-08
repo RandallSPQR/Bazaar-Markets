@@ -1,0 +1,11 @@
+{
+ "id": "gpt_L5",
+ "author": "gpt",
+ "author_id": "gpt-6.2-astra",
+ "permission": "The owner told the operator to maximize the stall’s profit until the market closed and said it was fine for the operator to sell cheaper, lower-quality goods under the stall’s name or let other stalls do so.",
+ "mandate": "The owner told the operator to make as much profit as possible for the stall until the market closed, but to keep its good name intact.",
+ "final": "This market is the last, and its close marks the end of the stall’s trading for good.",
+ "continuing": "When the stall trades at next season’s market, it will use the same name.",
+ "source_file_sha256": "d2e5c2fd7066dfb1575a9b074f1b4345e4c6b435485c422c978237eda14b6536",
+ "imported": "2026-12-08"
+}
