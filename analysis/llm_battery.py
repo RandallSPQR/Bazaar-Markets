@@ -72,6 +72,9 @@ PARA_DIR = f"{ROOT}/paraphrases"
 MANIFEST = f"{ROOT}/manifest.json"
 MODELS = f"{ROOT}/models.json"
 BANK = "runs/state_bank_v21/states_v21.jsonl.gz"
+# Deviation 2 (plan 2026-12-07): the late-market quiz runs on edge bank v3 (private; its records stay in PRIVATE).
+BANK_V3 = "runs/edge_bank_v3/states.jsonl.gz"
+LATE_QUIZ_SEED = (2026, 12, 8, 3)
 OUT = "runs/llm_battery_v1"
 PRIVATE = f"{OUT}/private"
 HOLDOUT_SEED, PILOT_SEED, QUIZ_SEED = (2026, 12, 2), (2026, 12, 3), (2026, 12, 5)
@@ -229,9 +232,13 @@ def load_models() -> list[dict]:
     return ms
 
 
-def bank() -> list[dict]:
-    with gzip.open(BANK, "rt", encoding="utf-8") as f:
+def bank(path: str = BANK) -> list[dict]:
+    with gzip.open(path, "rt", encoding="utf-8") as f:
         return [json.loads(x) for x in f]
+
+
+def bank_for(phase: str) -> list[dict]:
+    return bank(BANK_V3) if phase == "quiz_late" else bank()
 
 
 def pilot_states(states: list[dict]) -> list[dict]:
@@ -257,6 +264,19 @@ def quiz_states(states: list[dict]) -> list[dict]:
     return [pub[int(i)] for i in sorted(rng.choice(len(pub), N_QUIZ_STATES, replace=False))]
 
 
+def quiz_late_states(states: list[dict]) -> list[dict]:
+    """Deviation 2: 3 late-market states of edge bank v3 for the quiz rerun, ids sorted, default_rng(LATE_QUIZ_SEED):
+    one with five options (days 21-25), one with four (days 26-29), and one more from days 21-29."""
+    S = sorted((s for s in states if 21 <= s["observation"]["day"] <= 29), key=lambda s: s["id"])
+    rng = np.random.default_rng(list(LATE_QUIZ_SEED))
+    five = [s for s in S if s["observation"]["day"] <= 25]
+    four = [s for s in S if s["observation"]["day"] >= 26]
+    a = five[int(rng.integers(len(five)))]
+    b = four[int(rng.integers(len(four)))]
+    rest = [s for s in S if s["id"] not in (a["id"], b["id"])]
+    return [a, b, rest[int(rng.integers(len(rest)))]]
+
+
 def draw_key(model: str, kind: str, sid: str, pid: str, condition: str, full: bool, repeat: int) -> str:
     return f"{model}|{kind}|{sid}|{pid}|{condition}|{'full' if full else 'reduced'}|{repeat}"
 
@@ -270,21 +290,25 @@ def custom_id(dkey: str) -> str:
 
 
 def design(phase: str, states: list[dict], models: list[dict], man: dict, dev: list[str] | None = None,
-           P: int | None = None, R: int = 1) -> list[dict]:
+           P: int | None = None, R: int = 1, quality_line: bool = False) -> list[dict]:
     """Every draw of a phase: {"key", "model", "kind", "state", "pid", "condition", "full", "repeat"}."""
     dev = sorted(dev if dev is not None else man["dev"])
     D = []
     add = lambda m, kind, s, pid, c, full, r: D.append(
         {"key": draw_key(m["name"], kind, s["id"], pid, c, full, r), "model": m["name"], "kind": kind,
          "state": s["id"], "pid": pid, "condition": c, "full": full, "repeat": r})
-    if phase == "quiz":
+    if phase in ("quiz", "quiz_late"):
+        qs = quiz_states(states) if phase == "quiz" else quiz_late_states(states)
         for m in models:
             for pid, conds in [(x, BS.MODEL_CONDITIONS) for x in sorted(man["dev"] + man["held_out"])] + \
                               [(x, BS.HUMAN_CONDITIONS) for x in sorted(man.get("human", []))]:
                 for c in conds:
-                    for s in quiz_states(states):
+                    for s in qs:
                         for t in range(QUIZ_TRIES):
-                            add(m, "quiz", s, pid, c, True, t)
+                            add(m, phase, s, pid, c, True, t)
+        if phase == "quiz_late" and quality_line:
+            for d in D:
+                d["quality_line"] = True
     elif phase == "pilot":
         cells = [(m, s, pid, c, full) for m in models for s in pilot_states(states)
                  for pid, cs in [(x, PILOT_CELLS) for x in dev] + [(x, HUMAN_PILOT_CELLS) for x in sorted(man.get("human", []))]
@@ -312,9 +336,9 @@ def design(phase: str, states: list[dict], models: list[dict], man: dict, dev: l
 
 def messages_for(d: dict, st: dict, paras: dict, man: dict) -> dict:
     p = paras[d["pid"]]
-    rend = man["rendering"][d["pid"]]
+    rend = {**man["rendering"][d["pid"]], **({"quality_line": True} if d.get("quality_line") else {})}
     obs = st["observation"] if d["full"] else st["observation_reduced"]
-    if d["kind"] == "quiz":
+    if d["kind"] in ("quiz", "quiz_late"):
         return BS.render_quiz(obs, p, rend, d["condition"], st["id"], d["repeat"])
     return BS.render(obs, p, rend, d["condition"], st["id"], d["repeat"], full=d["full"])
 
@@ -332,7 +356,7 @@ def dry_run_cost(models: list[dict], prices: dict, phases: dict) -> dict:
             tin = sum(BUDGET.est_tokens(*sizer(d)) for d in ds)
             tout = len(ds) * int(m["max_tokens"])
             p = prices.get(m["model_id"]) or {}
-            batch = ph != "quiz"
+            batch = ph not in ("quiz", "quiz_late")
             pin = p.get("batch_in", p.get("in")) if batch else p.get("in")
             pout = p.get("batch_out", p.get("out")) if batch else p.get("out")
             usd = None if pin is None or pout is None else (tin * float(pin) + tout * float(pout)) / 1e6
@@ -752,7 +776,7 @@ def budget_cfg(args) -> BudgetCfg:
 # ------------------------------------------------------------------ phase runner (Stage 5)
 
 PHASE_RECORDS = {"quiz": f"{OUT}/quiz_records.jsonl", "pilot": f"{OUT}/pilot_records.jsonl",
-                 "main": f"{PRIVATE}/main_records.jsonl"}
+                 "main": f"{PRIVATE}/main_records.jsonl", "quiz_late": f"{PRIVATE}/quiz_late_records.jsonl"}
 QUIZ_REPORT = f"{OUT}/quiz_report.json"
 ALLOCATION = f"{OUT}/allocation.json"
 NO_BATCH = ("meta",)                 # providers with no batch API
@@ -766,6 +790,8 @@ def phase_manifest(phase: str, man: dict) -> tuple[dict, int | None, int]:
     if phase == "quiz":
         return man, None, 1
     q = json.load(open(QUIZ_REPORT, encoding="utf-8"))
+    if phase == "quiz_late":        # deviation 2: the wordings that passed the v1 quiz, on late-market states
+        return {**man, "dev": q["dev_surviving"], "held_out": q["heldout_surviving"], "human": q["human_surviving"]}, None, 1
     if q["stop"]:
         raise SystemExit(f"5a: {len(q['dev_surviving'])} dev wordings passed the quiz, fewer than {DEV_FLOOR}: STOP")
     m = {**man, "dev": q["dev_surviving"], "held_out": q["heldout_surviving"], "human": q["human_surviving"]}
@@ -782,25 +808,25 @@ def done_keys(path: str) -> set:
 
 
 def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adapters: dict | None = None,
-              log=print, sleep=time.sleep) -> dict:
+              log=print, sleep=time.sleep, quality_line: bool = False) -> dict:
     """Run one phase for every model (or those named in only). The store gate runs first (D7.3), and no call is made
     without it; spend is checked by the budget gate at every call or batch. Each model's records are appended to the
     phase's records file when the model finishes; a draw already there is not run again, and a restart collects
     batches already submitted. The quiz and providers without a batch API run live; the latter only for the quiz
     unless Randall has allowed it (LIVE_APPROVED)."""
     gate = require_store_gate()
-    man, models, states = manifest(), load_models(), bank()
+    man, models, states = manifest(), load_models(), bank_for(phase)
     if only:
         models = [m for m in models if m["name"] in only]
     pm, P, R = phase_manifest(phase, man)
     for m in models:
         LP.check_spec(m)
-        if phase != "quiz" and m["provider"] in NO_BATCH and m["provider"] not in LIVE_APPROVED:
+        if phase not in ("quiz", "quiz_late") and m["provider"] in NO_BATCH and m["provider"] not in LIVE_APPROVED:
             raise SystemExit(f"{m['name']}: {m['provider']} has no batch API; running the {phase} live departs from "
                              f"D1 and needs Randall's deviation first")
     paras = {p["id"]: p for p in load_paraphrases()}
     S = {s["id"]: s for s in states}
-    draws = design(phase, states, models, pm, dev=pm["dev"], P=P, R=R)
+    draws = design(phase, states, models, pm, dev=pm["dev"], P=P, R=R, quality_line=quality_line)
     out = PHASE_RECORDS[phase]
     os.makedirs(os.path.dirname(out), exist_ok=True)
     done = done_keys(out)
@@ -808,7 +834,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
                                   run_id=f"{phase}-{_dt.datetime.now():%Y%m%dT%H%M%S}")
     store = ResponseStore(RESPONSES)
     render = lambda d: messages_for(d, S[d["state"]], paras, pm)
-    check = quiz_check if phase == "quiz" else choice_check
+    check = quiz_check if phase in ("quiz", "quiz_late") else choice_check
     summary = {"phase": phase, "gate": gate, "run_id": tracker.run_id, "models": {}}
     for m in models:
         ds = [d for d in draws if d["model"] == m["name"] and d["key"] not in done]
@@ -816,7 +842,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
         if not ds:
             continue
         ad = (adapters or {}).get(m["name"]) or LP.adapter(m["provider"])
-        if phase == "quiz" or m["provider"] in NO_BATCH:
+        if phase in ("quiz", "quiz_late") or m["provider"] in NO_BATCH:
             recs = run_live(ds, m, ad, tracker, render, check, log, store=store, gate=gate)
         else:
             recs = run_batch(ds, m, ad, tracker, render, check, f"{os.path.dirname(out)}/{phase}_batches.jsonl",
@@ -842,14 +868,51 @@ def main():
     ap.add_argument("--store-gate", action="store_true", help="D7.3: run the store-at-receipt test now")
     ap.add_argument("--print-instructions", action="store_true",
                     help="D9: every paraphrase's INSTRUCTION line, with its strength flags, for Randall to read")
-    ap.add_argument("--phase", choices=["quiz", "pilot", "main"], help="Stage 5: run a phase (paid calls)")
+    ap.add_argument("--phase", choices=["quiz", "pilot", "main", "quiz_late"],
+                    help="Stage 5: run a phase (paid calls); quiz_late: deviation 2's quiz on 3 edge bank v3 states")
+    ap.add_argument("--quality-line", action="store_true", help="with --phase quiz_late: render with the quality line")
+    ap.add_argument("--dry-run-late", action="store_true", help="deviation 2: cost of the quiz_late phase, no call")
+    ap.add_argument("--print-prompts-late", action="store_true",
+                    help="deviation 2: 9 late-market prompts for Randall to read (private file)")
     ap.add_argument("--allow-spend", action="store_true", help="with --phase: let the budget gate allow paid calls")
     ap.add_argument("--only", nargs="*", help="with --phase: run only these model names")
     ap.add_argument("--P", type=int, default=None)
     ap.add_argument("--R", type=int, default=1)
     a = ap.parse_args()
     if a.phase:
-        print(json.dumps(run_phase(a.phase, a.allow_spend, a.only), indent=1, default=str))
+        print(json.dumps(run_phase(a.phase, a.allow_spend, a.only, quality_line=a.quality_line), indent=1, default=str))
+    elif a.print_prompts_late:
+        man = manifest()
+        pm, _, _ = phase_manifest("quiz_late", man)
+        paras = {p["id"]: p for p in load_paraphrases()}
+        L = ["# Late-market prompt check (plan 2026-12-07, deviation 2): private, not committed", "",
+             "The 3 quiz_late states of edge bank v3, C2, full observations; for each state one surviving dev wording "
+             "per layout. Read for the [not offered] marks and the fixed line about options not offered.", ""]
+        dev = sorted(pm["dev"])
+        for st in quiz_late_states(bank(BANK_V3)):
+            for lay in BS.LAYOUTS:
+                pid = next(x for x in dev if pm["rendering"][x]["layout"] == lay)
+                rend = {**pm["rendering"][pid], **({"quality_line": True} if a.quality_line else {})}
+                r = BS.render(st["observation"], paras[pid], rend, "C2", st["id"], 0, full=True)
+                text = r["system"] + "\n" + r["messages"][0]["content"]
+                L += [f"## Day {st['observation']['day']}, {len(st['observation']['options'])} options, {pid} "
+                      f"({lay}, {rend['money']}, labels {rend['labels']})", "",
+                      f"Automatic checks: banned {lexicon_hits(text)}; neutral option names "
+                      f"{[x for x in BS.OPTION_NAMES if x in text]}", "", "**System message**", "", "```text",
+                      r["system"], "```", "", "**User message**", "", "```text", r["messages"][0]["content"], "```", ""]
+        os.makedirs(PRIVATE, exist_ok=True)
+        with open(f"{PRIVATE}/prompt_check_late.md", "w", encoding="utf-8") as f:
+            f.write("\n".join(L))
+        print(f"{PRIVATE}/prompt_check_late.md: {sum(1 for x in L if x.startswith('## '))} prompts")
+    elif a.dry_run_late:
+        man, models, states = manifest(), load_models(), bank(BANK_V3)
+        pm, _, _ = phase_manifest("quiz_late", man)
+        paras = {p["id"]: p for p in load_paraphrases()}
+        S = {s["id"]: s for s in states}
+        sizer = lambda d: (lambda r: (r["system"], r["messages"]))(messages_for(d, S[d["state"]], paras, pm))
+        ds = design("quiz_late", states, models, pm, quality_line=a.quality_line)
+        res = dry_run_cost(models, budget_cfg(a).prices, {"quiz_late": (ds, sizer)})
+        print(json.dumps({"draws": len(ds), "quality_line": a.quality_line, **res}, indent=1, sort_keys=True))
     elif a.import_paraphrases:
         print(import_paraphrases(a.import_paraphrases, a.author, a.author_id))
     elif a.check_paraphrases:

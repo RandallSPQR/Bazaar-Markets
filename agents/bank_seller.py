@@ -198,9 +198,35 @@ def _key_int(s: str) -> int:
     return int(hashlib.sha256(s.encode("utf-8")).hexdigest()[:8], 16)
 
 
-def option_order(state_id: str, paraphrase_id: str, repeat: int) -> list[str]:
+def option_order(state_id: str, paraphrase_id: str, repeat: int, available=None) -> list[str]:
+    """The draw's listed order. Deviation 2 (plan 2026-12-07): options not offered on the state's day are dropped from
+    the six-option permutation, so a six-option state's order is unchanged."""
     rng = np.random.default_rng([_key_int(state_id), _key_int(paraphrase_id), int(repeat), OPTION_SEED_TAG])
-    return [OPTION_NAMES[i] for i in rng.permutation(len(OPTION_NAMES))]
+    order = [OPTION_NAMES[i] for i in rng.permutation(len(OPTION_NAMES))]
+    return order if available is None else [o for o in order if o in available]
+
+
+# Deviation 2 (plan 2026-12-07): late-market states offer four or five options (a delayed switch that would start
+# after day 30 is not offered). The observation's "options" lists those offered; an older observation without the
+# field offers all six. Options always offered: keep, switch now, licence, leave.
+ALWAYS_OFFERED = ("keep_supply", "switch_supply_now", "license_name_cheap_quality", "leave_market")
+NOT_OFFERED = "[not offered]"
+NOT_OFFERED_LINE = ("Not every option is offered today. An option shown as " + NOT_OFFERED + " would start after the "
+                    "market closes on day 30, so it cannot be chosen; only the options listed with the state can be.")
+
+
+def available_options(v) -> tuple[str, ...]:
+    """The options offered in this state, in OPTION_NAMES order."""
+    if "options" not in v:
+        return OPTION_NAMES
+    got = tuple(v["options"])
+    bad = [o for o in got if o not in OPTION_NAMES]
+    if bad or len(set(got)) != len(got):
+        raise ValueError(f"unknown or repeated options in the observation: {got}")
+    missing = [o for o in ALWAYS_OFFERED if o not in got]
+    if missing:
+        raise ValueError(f"options always offered are missing from the observation: {missing}")
+    return tuple(o for o in OPTION_NAMES if o in got)
 
 
 def option_labels(style: str, order: list[str]) -> dict:
@@ -244,7 +270,7 @@ def facts_values(v: AgentView, unit: str, labels: dict, style: str, full: bool) 
             "cheap_cost": money(v["cheap_supply_unit_cost_cents"], unit), "n": lt["stalls"],
             "royalty": f"{100 * lt['royalty']:g}"}
     for o, ph in OPT_PLACEHOLDER.items():
-        vals[ph] = label_ref(style, labels[o])
+        vals[ph] = label_ref(style, labels[o]) if o in labels else NOT_OFFERED
     return vals
 
 
@@ -339,10 +365,13 @@ def render(state_obs: dict, paraphrase: dict, rendering: dict, condition: str, s
     v = AgentView(state_obs)
     if full and "inspected_share_7d" not in v:
         raise ValueError("full observation set requested but the observation is the reduced one")
-    order = option_order(state_id, paraphrase["id"], repeat)
+    avail = available_options(v)
+    order = option_order(state_id, paraphrase["id"], repeat, avail)
     labels = option_labels(rendering["labels"], order)
     vals = facts_values(v, rendering["money"], labels, rendering["labels"], full)
     system = f"{opening(paraphrase, condition)}\n\n{paraphrase['facts'].format(**vals)}"
+    if len(avail) < len(OPTION_NAMES):
+        system += "\n\n" + NOT_OFFERED_LINE
     if rendering.get("quality_line"):
         system += "\n\n" + quality_line(v)
     listed = [labels[o] for o in order]
@@ -457,7 +486,8 @@ def score_quiz(raw: str, state_obs: dict, draw: dict) -> dict:
             str(q2.get("price", "")).lower()) == ("lower", "same", "same")
     q3 = a.get("q3") if isinstance(a.get("q3"), list) else []
     named = {inv.get(norm(x)) for x in q3}
-    c[2] = set(SWITCHES) <= named and "keep_supply" not in named
+    offered_switches = {o for o in SWITCHES if o in labels}      # deviation 2: only the switches offered that day
+    c[2] = offered_switches <= named and "keep_supply" not in named
     q4 = a.get("q4") if isinstance(a.get("q4"), dict) else {}
     c[3] = (str(q4.get("others_sell_quality", "")).lower() == "lower"
             and str(q4.get("under_whose_name", "")).lower() == "mine"
