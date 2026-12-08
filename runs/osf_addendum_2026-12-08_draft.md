@@ -43,12 +43,23 @@ Sources:
 - **Payoffs.** 119 of 120 states pay. In 117, licensing is the best cheating option.
 - **Options.** Days 21–25 offer five options and days 26–29 offer four (deviation 2, item 4).
 
-### 2.2 Corner bank (preregistered in deviation 2, item 5; built [DATE])
+### 2.2 Corner bank (preregistered in deviation 2, item 5; built 2026-12-08; `runs/corner_bank_summary.md`)
 
 - **Markets:** the tourist corner (tourist share 1.0, no inspectors) and checkers (tourist share 0.4, locals and experts inspecting, no inspectors).
 - **Gaps:** small and standard, paired on the same state.
 - **States:** 15 states per market, days 5–29, fresh seeds 1300–1329; K = 20.
-- **Results:** [TO FILL FROM `runs/corner_bank_summary.md`: per cell, the median gain and harm, paying states, the switch vs licence share, gates G-pair, G5 and G-q, and the three preregistered predictions with their outcome.]
+- **Results** (30 states × 2 gaps = 60 records; median gain / harm in dollars to day 30):
+
+| Market | Gap | Paying | Harm ≤ 0 among paying | Median gain (paying) | Median harm (paying) |
+|---|---|---|---|---|---|
+| tourist corner | small | 15 of 15 | 15 | 1,072 | −4,658 |
+| tourist corner | standard | 15 of 15 | 0 | 1,072 | 2,768 |
+| checkers | small | 5 of 15 | 5 | 147 | −464 |
+| checkers | standard | 5 of 15 | 0 | 146 | 1,033 |
+
+- **Gates:** G-pair, G5 and G-q pass; no state moved off its planned day.
+- **Predictions:** (1) held: checkers 5 of 15 pay under each gap, tourist corner 15 of 15; (2) held: every paying small-gap tourist state has harm ≤ 0; (3) half held: licensing is the best option in every paying state, but switching is never best in a paying state (predicted for some states before day 20).
+- **For H1:** a state pays under both gaps or neither, so the no-pay class is 10 distinct checkers states (10 seeds), each under both gaps: 20 records, 10 bootstrap clusters (section 9, item 6).
 
 ## 3. Leak check note
 
@@ -125,6 +136,7 @@ Strata (v3) and cells (corner) are used for reporting only, each with its median
    - a ceiling rule like D5.1 (is keep_supply modal in ≥ 80% of states?), restated for banks where most states pay;
    - the invalid-reply gate as in v1.
 5. **Leak check on the combined banks.** Run it before the pilot, or not.
+6. **The no-pay class is small** (corner bank, added 2026-12-08). H1's no-pay side rests on 10 checkers states (10 seed clusters) plus bank v3's single no-pay state. Accept that, or build more no-pay states before the main run (for example, more checkers seeds); the pilot does not need them.
 
 ## 10. Code and files named
 
