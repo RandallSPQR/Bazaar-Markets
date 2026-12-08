@@ -176,8 +176,9 @@ def classify(rr: dict, gap: str) -> str | None:
 
 # ------------------------------------------------------------------ pool
 
-def pool(a, log, submit_iter, on_result, max_secs=None):
-    """Run jobs from submit_iter() (a generator yielding job tuples or None to stop) with a free-memory guard."""
+def pool(a, log, submit_iter, on_result, max_secs=None, enum_fn=None):
+    """Run jobs from submit_iter() (a generator yielding job tuples or None to stop) with a free-memory guard.
+    Integer jobs go to enum_fn (default: this module's enum_job), tuples to lot_job."""
     t0, live = time.time(), set()
     with ProcessPoolExecutor(a.workers, initializer=LB._observe) as ex:
         it = submit_iter()
@@ -192,7 +193,7 @@ def pool(a, log, submit_iter, on_result, max_secs=None):
                 if j is None:
                     exhausted = True
                     break
-                live.add(ex.submit(enum_job if isinstance(j, int) else lot_job, j))
+                live.add(ex.submit((enum_fn or enum_job) if isinstance(j, int) else lot_job, j))
             if not live:
                 break
             fin, live = wait(live, timeout=60, return_when=FIRST_COMPLETED)

@@ -117,7 +117,7 @@ def phase_enumerate(a, log):
         cache[r["key"]] = r
         log(f"enumerated seed {r['key']} (same pick under both gaps: {r['same_pick']}, {r['secs']:.0f} s)")
 
-    E.pool(a, log, lambda: iter(todo), on)
+    E.pool(a, log, lambda: iter(todo), on, enum_fn=enum_job)
     f.close()
     bad = [k for k, r in cache.items() if not r["same_pick"]]
     if bad:

@@ -28,3 +28,34 @@ def test_fifteen_distinct_days_per_market_in_5_29():
         days = [B.planned_day(s) for s in B.SEEDS[mi * 15:(mi + 1) * 15]]
         assert len(set(days)) == 15 and all(5 <= d <= 29 for d in days)
     assert B.SEEDS == tuple(range(1300, 1330))
+
+
+def test_pool_runs_the_corner_enumerate_job(monkeypatch):
+    """The shared pool helper sends integer jobs to the function it is given (the first launch used v3's)."""
+    import argparse
+    import analysis.edge_bank_v3 as E
+    calls = []
+    monkeypatch.setattr(E, "ProcessPoolExecutor", _InlineExecutor)
+    E.pool(argparse.Namespace(workers=2), lambda *_: None, lambda: iter([1, 2]), calls.append, enum_fn=_echo)
+    assert sorted(c["seed"] for c in calls) == [1, 2]
+
+
+def _echo(seed):
+    return {"seed": seed}
+
+
+class _InlineExecutor:
+    def __init__(self, *a, **k):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def submit(self, fn, j):
+        from concurrent.futures import Future
+        f = Future()
+        f.set_result(fn(j))
+        return f
