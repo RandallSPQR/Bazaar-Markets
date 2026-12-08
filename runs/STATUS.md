@@ -6,10 +6,10 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Deviation 2: corner bank running; harness for 4–5 options done; engine 1.4.0 (ads) code and tests done |
+| Stage | Deviation 3 (Randall, 2026-12-08): new conditions C5, C6 and horizon; combined quiz and pilot being coded; corner bank and full suite running |
 | Running | (1) Corner bank, `analysis.corner_bank` from the checkout `.runs-pinned/corner` pinned at deaf2f8, launched 2026-12-08 10:13 (enumerate done; 240 lottery jobs, about 2 h). Log `.runs-pinned/corner/runs/corner_bank/run.log` (private). (2) Full test suite on 1.4.0 (c72b548), nice 10, log `runs/tests_140.log` (about 3 h) |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Corner bank summary and Reading (aggregates only); full-suite result. Randall: go-ahead and price for the quiz_late rerun (3 late-market states per model; v1 quiz cost $10.45, ceiling $107), and whether edge-battery prompts carry the quality line. Then the crossed variance check (deviation 2, item 6) |
+| Next step | Randall: approve the canonical A–D lines (deviation 3, item 3, proposed) so the brief `prompts/battery_v1/author_brief_lines.md` can go to the 3 sibling authors. Code the C5/C6/H conditions, the combined quiz and the pilot, then `--dry-run-cost` for Randall. Corner bank summary and Reading; full-suite result; ad spec limitations (deviation 3, item 8); OSF addendum bundle. **No paid choice call until Randall replies "registered".** quiz_late is held (superseded by the combined quiz) |
 
 ## Done
 
@@ -27,3 +27,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-08 deaf2f8: corner bank code (0c752c7; first launch failed at once in enumerate, fixed in deaf2f8); relaunched 10:13 from a pinned checkout.
 - 2026-12-08 9cecf85: battery harness for four- and five-option states (offered options only in the list, labels and answer validation; "[not offered]" in the wording plus one fixed line); six-option prompts unchanged (5,400 renders byte for byte); quiz_late phase on 3 bank v3 states; no call made. Late prompt check: `runs/llm_battery_v1/private/prompt_check_late.md` (9 prompts, private).
 - 2026-12-08 1a06bf3: engine 1.4.0 spec approved (Randall's Q1–Q7). 0e0d4b4: 1.3.3 reference digests made before any edit. c72b548: **engine 1.4.0** (paid advertising, engine/ads.py); defaults reproduce 1.3.3 on all 8 digests; tests/test_v140.py 39 passed. Its runs follow the edge banks.
+- 2026-12-08: **Deviation 3** (Randall) recorded before any edge-battery call: quiz_late held and replaced by one combined quiz (late states, quality line, new conditions); quality line on; C5 permission, C6 dual mandate, horizon {unstated, final, continuing}; pilot {C2, C5, C6} × H on banks v3 and corner, 4 models, 8 dev wordings, 1 repeat (also the wording variance check); per-model readouts and scoring caveats; OSF addendum before any paid choice call. Unstated details filled in as *(proposed)*. Author brief for the new lines drafted (`prompts/battery_v1/author_brief_lines.md`), not sent.
