@@ -55,7 +55,7 @@ Candidates 2000, screened 337.
 
 ## Leak check with the quality fields (plan part 4): formal fail, uninformative here
 
-`analysis/quality_leak --bank v3` (`runs/quality_leak/leak_v3.json`). 119 of the 120 states pay, so always guessing "pays" scores 0.992. The best single feature, cost_saving_share, scores 0.983, below that baseline; the depth-2 tree scores 0.975 and the ridge logistic 0.992. The rule (no single feature above 80% accuracy) is failed on the letter, because every feature, and a constant, is above 80%. On a bank selected so that every state pays, the "pays" label cannot be predicted from anything, so this check cannot detect a leak here. Per the plan, a fail is reported and not fixed; no other leak test was run.
+`analysis/quality_leak --bank v3` (`runs/quality_leak/leak_v3.json`). 119 of the 120 states pay, so always guessing "pays" scores 0.992. The best single feature, cost_saving_share, scores 0.983, below that baseline; the depth-2 tree scores 0.975 and the ridge logistic 0.992. The rule (no single feature above 80% accuracy) is failed on the letter, because every feature, and a constant, is above 80%. On a bank selected so that every state pays, the "pays" label cannot be predicted from anything, so this check cannot detect a leak here. Per the plan, a fail is reported and not fixed; no other leak test was run. Randall (2026-12-08): accepted as uninformative; no further leak test on this bank.
 
 ## Reading (written after the results, 2026-12-07)
 

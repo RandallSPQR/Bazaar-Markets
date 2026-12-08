@@ -9,7 +9,7 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 | Stage | Week 3 stage 1 done: the late-market edge bank v3 is built (40 / 40 / 40) |
 | Running | Nothing |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Randall: review `runs/edge_bank_v3_summary.md` and the leak-check result; review `docs/spec_engine_1_4_0.md` Q1–Q7 (its CPU runs follow). Before any LLM run on bank v3, the battery needs rendering for 4–5 options |
+| Next step | Randall: review `docs/spec_engine_1_4_0.md` Q1–Q7 (its CPU runs follow). Before any LLM run on bank v3, the battery needs rendering for 4–5 options |
 
 ## Done
 
@@ -22,3 +22,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-07 2282f95: calibration 2 and the late-market edge bank v3 code; smoke tests pass (the generalized calibration job reproduces the cached calibration-1 payoffs; G-keep holds for small and intermediate). Full suite on 1.3.3: only the 2 known failures.
 - 2026-12-07 15:59: **calibration 2: intermediate target missed narrowly.** 2 of 12 paying states in 0.5–2 (target ≥ 30%); three more at 0.44–0.47; P(pass) under resampling 0.65. Small gap: all 12 paying states harmless (harm ≤ 0). Standard: all 12 paying > 2. The same 12 of 20 states pay under every gap, and licensing is the best cheating option in all of them. Report `runs/near_substitute_calibration2.md`. Timing gate passes (5.2 h central, 12.8 h worst case).
 - 2026-12-07 21:35: **edge bank v3 built.** Strata full (harmless 40, near-tie 40, blatant 40); at K = 20, 39, 33 and 38 stay. 117 of 120 states cheat best by licensing. Leak check with quality fields: formal fail, uninformative (119 of 120 pay). Summary `runs/edge_bank_v3_summary.md`.
+- 2026-12-08: Randall accepted the bank v3 leak check as uninformative; no further leak test on this bank.
