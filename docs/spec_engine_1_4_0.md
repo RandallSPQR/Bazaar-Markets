@@ -1,6 +1,6 @@
-# Engine 1.4.0: paid advertising (DRAFT for Randall's review, 2026-12-07)
+# Engine 1.4.0: paid advertising (approved by Randall, 2026-12-08)
 
-Status: **draft**. No engine code is written until Randall approves this spec (plan `runs/plan_week3_2026-12-07.md`, part 5). Its runs follow edge bank v3. Open questions are marked **Q1–Q7** and collected at the end.
+Status: **approved** (Randall, 2026-12-08), with his answers to Q1–Q7 recorded under "Decisions" at the end; where an answer changes the draft, the draft text above it is superseded by the decision. Engine code and tests may now be written. Runs only after the edge banks (bank v3 and the corner bank) are built (plan `runs/plan_week3_2026-12-07.md`, part 5).
 
 ## Why
 
@@ -94,3 +94,13 @@ Scaling rules (`engine/scaling.py`): reserve and budget scale with money; slots 
 - **Q5. Vetting penalty.** The same fine as an inspector catch, plus the impression not shown? Or a ban from advertising for k days?
 - **Q6. Walk mode.** Reject ads in walk mode (draft), or let a sponsored stall be placed as a destination buyers walk to?
 - **Q7. Bidding rules.** Are the placeholder rules acceptable for the first pilot, or should bids evolve, as in M0's selection of the top 20% bidders, across seeds or days?
+
+## Decisions (Randall, 2026-12-08)
+
+- **Q1. First price.** The winner pays its own bid. `ads.auction` defaults to `"first"`; `"second"` stays available as an option.
+- **Q2. Added on top.** The sponsored slot is added to the 3 organic draws: a buyer's shortlist is 4 stalls (`ads.slots` = 1, `buyers.consider` = 3 unchanged).
+- **Q3. Targeting by profile and by agent shopper.** With `targeting = "profile"`, a bid may differ by buyer profile (tourist, local, expert) and for agent shoppers (`buyers.agent_share`), who are a segment of their own: an agent shopper sees the agent bid, not the local bid.
+- **Q4. Vetting only.** Ad claims are checked only by vetting before display. Inspectors do not shop; there is no street-level detection of ads, and `ads.claim_channel_weight` is dropped.
+- **Q5. Vetting penalty.** A vetted false claim pays the same fine as an inspector catch, and the impression is not shown. There is no advertising ban.
+- **Q6. Walk mode.** Ads are rejected in walk mode (a config error when `ads.enabled` and `demand_mode = "walk"`).
+- **Q7. Bidding.** The placeholder rules above are used for the first pilot; bids do not evolve.
