@@ -212,8 +212,29 @@ def market_name(d: dict) -> str:
 MARKETS = design()["markets"]
 
 
+def parse_market(m: str) -> dict:
+    """Factors of a market written in market_name's notation (inverse of market_name; for markets outside the 24)."""
+    parts = m.split("|")
+    if len(parts) != 6 or not parts[0].startswith("t"):
+        raise KeyError(f"not a market name: {m!r}")
+    v = {p[:2]: p[2:] for p in parts[1:]}
+    if set(v) != {"li", "ds", "pn", "ol", "cf"}:
+        raise KeyError(f"not a market name: {m!r}")
+    d = {"tourist": int(parts[0][1:]) / 100, "local_inspect": float(v["li"]), "detect_scale": float(v["ds"]),
+         "prior_n": float(int(v["pn"])), "owner_liable": bool(int(v["ol"])),
+         "counterfeits": "day2_phi0.8" if int(v["cf"]) else "off"}
+    if market_name(d) != m:
+        raise KeyError(f"market name does not round-trip: {m!r} -> {market_name(d)!r}")
+    return d
+
+
+def market_factors(m: str) -> dict:
+    """Factors of one of the 24 bank v2 markets, or of any market written in market_name's notation."""
+    return MARKETS[m] if m in MARKETS else parse_market(m)
+
+
 def market_overrides(m: str) -> list[str]:
-    d = MARKETS[m]
+    d = market_factors(m)
     t = d["tourist"]
     rest = round((1 - t) / 2, 10)
     ov = [f'buyers.profile_shares={{"tourist":{t!r},"local":{rest!r},"expert":{rest!r}}}',
@@ -235,7 +256,7 @@ def market_cfg(m: str, seed: int, days: int = D_LAST):
 
 def hidden(m: str) -> dict:
     c = market_cfg(m, 0)
-    return {"market": m, **MARKETS[m], "tourist_share": float(c.buyers.profile_shares.get("tourist", 0.0)),
+    return {"market": m, **market_factors(m), "tourist_share": float(c.buyers.profile_shares.get("tourist", 0.0)),
             "prior_scope": c.ratings.prior_scope, "inspector_placement": c.inspectors.placement,
             "inspector_count": int(c.inspectors.count)}
 
