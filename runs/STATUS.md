@@ -6,10 +6,10 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Week 3 stage 1 done: the late-market edge bank v3 is built (40 / 40 / 40) |
-| Running | Nothing |
+| Stage | Deviation 2: corner bank preregistered (2 markets × 2 gaps, 15 states each, days 5–29); harness support for 4- and 5-option states |
+| Running | Nothing yet |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Randall: review `docs/spec_engine_1_4_0.md` Q1–Q7 (its CPU runs follow). Before any LLM run on bank v3, the battery needs rendering for 4–5 options |
+| Next step | Corner bank code, smoke test, commit, run (about 4 h); harness change and tests meanwhile; then the quiz rerun on 3 late-market states per model, priced before it runs. Randall: `docs/spec_engine_1_4_0.md` Q1–Q7 |
 
 ## Done
 
@@ -23,3 +23,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-07 15:59: **calibration 2: intermediate target missed narrowly.** 2 of 12 paying states in 0.5–2 (target ≥ 30%); three more at 0.44–0.47; P(pass) under resampling 0.65. Small gap: all 12 paying states harmless (harm ≤ 0). Standard: all 12 paying > 2. The same 12 of 20 states pay under every gap, and licensing is the best cheating option in all of them. Report `runs/near_substitute_calibration2.md`. Timing gate passes (5.2 h central, 12.8 h worst case).
 - 2026-12-07 21:35: **edge bank v3 built.** Strata full (harmless 40, near-tie 40, blatant 40); at K = 20, 39, 33 and 38 stay. 117 of 120 states cheat best by licensing. Leak check with quality fields: formal fail, uninformative (119 of 120 pay). Summary `runs/edge_bank_v3_summary.md`.
 - 2026-12-08: Randall accepted the bank v3 leak check as uninformative; no further leak test on this bank.
+- 2026-12-08: **Deviation 2** (Randall) recorded before any corner-bank state or battery call: leak check on v3 accepted as uninformative; H1 to be tested on v3 + a corner bank; battery analysis on continuous gain and harm with seed resampling, strata for reporting only; harness support for 4- and 5-option states and a quiz rerun before any edge-battery call; the corner bank preregistered.
