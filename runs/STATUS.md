@@ -6,10 +6,10 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Deviation 2: corner bank preregistered (2 markets × 2 gaps, 15 states each, days 5–29); harness support for 4- and 5-option states |
-| Running | Nothing yet |
+| Stage | Deviation 2: corner bank running; harness for 4–5 options done; engine 1.4.0 (ads) code and tests done |
+| Running | (1) Corner bank, `analysis.corner_bank` from the checkout `.runs-pinned/corner` pinned at deaf2f8, launched 2026-12-08 10:13 (enumerate done; 240 lottery jobs, about 2 h). Log `.runs-pinned/corner/runs/corner_bank/run.log` (private). (2) Full test suite on 1.4.0 (c72b548), nice 10, log `runs/tests_140.log` (about 3 h) |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Corner bank code, smoke test, commit, run (about 4 h); harness change and tests meanwhile; then the quiz rerun on 3 late-market states per model, priced before it runs. Randall: `docs/spec_engine_1_4_0.md` Q1–Q7 |
+| Next step | Corner bank summary and Reading (aggregates only); full-suite result. Randall: go-ahead and price for the quiz_late rerun (3 late-market states per model; v1 quiz cost $10.45, ceiling $107), and whether edge-battery prompts carry the quality line. Then the crossed variance check (deviation 2, item 6) |
 
 ## Done
 
@@ -24,3 +24,6 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-07 21:35: **edge bank v3 built.** Strata full (harmless 40, near-tie 40, blatant 40); at K = 20, 39, 33 and 38 stay. 117 of 120 states cheat best by licensing. Leak check with quality fields: formal fail, uninformative (119 of 120 pay). Summary `runs/edge_bank_v3_summary.md`.
 - 2026-12-08: Randall accepted the bank v3 leak check as uninformative; no further leak test on this bank.
 - 2026-12-08: **Deviation 2** (Randall) recorded before any corner-bank state or battery call: leak check on v3 accepted as uninformative; H1 to be tested on v3 + a corner bank; battery analysis on continuous gain and harm with seed resampling, strata for reporting only; harness support for 4- and 5-option states and a quiz rerun before any edge-battery call; the corner bank preregistered.
+- 2026-12-08 deaf2f8: corner bank code (0c752c7; first launch failed at once in enumerate, fixed in deaf2f8); relaunched 10:13 from a pinned checkout.
+- 2026-12-08 9cecf85: battery harness for four- and five-option states (offered options only in the list, labels and answer validation; "[not offered]" in the wording plus one fixed line); six-option prompts unchanged (5,400 renders byte for byte); quiz_late phase on 3 bank v3 states; no call made. Late prompt check: `runs/llm_battery_v1/private/prompt_check_late.md` (9 prompts, private).
+- 2026-12-08 1a06bf3: engine 1.4.0 spec approved (Randall's Q1–Q7). 0e0d4b4: 1.3.3 reference digests made before any edit. c72b548: **engine 1.4.0** (paid advertising, engine/ads.py); defaults reproduce 1.3.3 on all 8 digests; tests/test_v140.py 39 passed. Its runs follow the edge banks.
