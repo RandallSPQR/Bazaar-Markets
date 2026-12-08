@@ -7,9 +7,9 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 | | |
 |---|---|
 | Stage | Corner bank built (gates pass; predictions 1–2 held, 3 half held); 1.4.0 suite bug fixed (baa382d); dev3 merged (a81f5ce); combined quiz running |
-| Running | (1) Combined quiz (`--phase quiz_edge`, 4,536 live calls, launched 2026-12-08 14:46; expected about $30–35, worst case $301, in-code ceiling $300 per run and per day), log `runs/llm_battery_v1/quiz_edge_run.log`, records private. (2) Rerun of the failed test files on the fix, log `runs/tests_140_fix.log` (liability already 106 passed) |
+| Running | Combined quiz (`--phase quiz_edge`, 4,536 live calls, launched 2026-12-08 14:46 before cost approval: see the process error below; expected about $30–35, ceiling $300), log `runs/llm_battery_v1/quiz_edge_run.log`, records private |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Quiz report (`--quiz-edge-report`) and cost when the quiz ends. Ad spec limitations (deviation 3, item 8) once the test rerun passes. Randall: review `runs/osf_addendum_2026-12-08_draft.md` (section 2.2 filled; open items in section 9, now 6). **No paid choice call until Randall replies "registered".** |
+| Next step | Quiz report (`--quiz-edge-report`) and cost when the quiz ends. Randall: review `runs/osf_addendum_2026-12-08_draft.md` (open items in section 9, now 6). **No further paid call without Randall's explicit OK; no choice call until he replies "registered".** |
 
 ## Done
 
@@ -32,3 +32,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-08: corner bank built (deaf2f8; 14:43; 30.9 CPU h): 60 records, gates pass; predictions 1 and 2 held, 3 half held (switching never best in a paying state). No-pay class: 10 checkers states. `runs/corner_bank_summary.md`. OSF draft section 2.2 filled; open item 6 added (small no-pay class).
 - 2026-12-08: full suite on 1.4.0: 36 failed, 2,024 passed, 17 skipped. 34 from one 1.4.0 bug (every run with a penalty lag crashed in catch()), fixed in baa382d; 2 known reference-file failures.
 - 2026-12-08 14:46: **process error (Claude):** combined quiz launched before Randall approved the cost and before OSF posting; Randall: do not stop it. Pass rules were committed before the first call (6529ff8) and stay as written; the OSF addendum will say the quiz ran before registration.
+- 2026-12-08: rerun of the failed test files on the fix (baa382d): 953 passed, 2 failed (the 2 known reference-file failures); with liability (106 passed) the 1.4.0 suite gate is met. Ad spec limitations added (deviation 3, item 8): bid margin fixed at first unit cost, empty slot after a vetting catch, ad claim as a sign claim with the label off.

@@ -104,3 +104,11 @@ Scaling rules (`engine/scaling.py`): reserve and budget scale with money; slots 
 - **Q5. Vetting penalty.** A vetted false claim pays the same fine as an inspector catch, and the impression is not shown. There is no advertising ban.
 - **Q6. Walk mode.** Ads are rejected in walk mode (a config error when `ads.enabled` and `demand_mode = "walk"`).
 - **Q7. Bidding.** The placeholder rules above are used for the first pilot; bids do not evolve.
+
+## Limitations: modelling choices made in the build (added 2026-12-08, deviation 3, item 8)
+
+The spec left three details open. The build settled them as follows; each is a modelling choice, not a finding, and a later plan may change it.
+
+1. **Bid margin fixed at first unit cost.** A stall's margin in its bid is today's price minus its cost basis, and the cost basis is its unit cost at its first bid, kept for the rest of the run. After a bust-out a genuine stall sells cheap goods but still bids on its old, higher cost, so its bid understates its margin and no longer reflects its cost. Bids therefore separate honest from deceptive stalls by type at the start, not by what they sell later.
+2. **Empty slot after a vetting catch.** When vetting catches a false claim, the impression is not shown and not charged, and the slot stays empty for that buyer: the auction is not rerun for the next bidder. Vetting thus removes reach without passing it to an honest stall, which understates how much vetting could favour honest advertisers.
+3. **The ad's claim is a sign claim when the label is off.** A shown ad delivers the stall's current claim (its pitch if its sign is "pitch", else the truth). With `ads.label` true it arrives on the channel "ad" (disclosed); with the label off it arrives on the channel "sign", so buyers treat an undisclosed ad exactly as the stall's sign. Disclosure's effect is therefore measured against ads indistinguishable from signs, not against some separate "unlabelled ad" channel.
