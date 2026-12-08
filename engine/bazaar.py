@@ -27,6 +27,7 @@ from .interface import FALLBACK, Agent, parse
 from .jsonlog import JsonlLog, env_info
 from .valuation import unit_value
 from .scaling import scaled_config
+from . import ads as ADS
 from . import brands as B
 from . import budget as BUDGET
 from . import categories as CAT
@@ -121,6 +122,7 @@ class BazaarEngine:
             LIC.validate(cfg, self.stalls)
             self.licence_log = LIC.apply(cfg, self.stalls, int(day), book, sroot=self.sroot)
         validate_demand(cfg)
+        ADS.validate(cfg)                         # 1.4.0: ads (off by default)
         self.people: list[Person] = build_people(cfg, self.layout, self.rng_routes, self.rng_people,
                                                  self.rng_treat, self.rng_insp, root=r, stalls=self.stalls)
         refine_world(self.layout, self.stalls if built else [], self.people, self.k)
@@ -260,6 +262,9 @@ class BazaarEngine:
                 st.overhead_cents = CAT.fixed_cost(cfg, st.category, st.stype) + CAT.rent(cfg, st.sid)
             if self.solvency_on and st.cash_cents is None:
                 st.cash_cents = CAT.start_cash(cfg, st.category)
+        # 1.4.0 (engine/ads.py): the morning's bids and sponsored slots, after prices are set
+        self.ads_on = ADS.on(cfg)
+        self.ad_log = ADS.run_auctions(self) if self.ads_on else None
 
     # ------------------------------------------------------------------ helpers
 
@@ -596,8 +601,9 @@ class BazaarEngine:
         rec["claims"].append({"tick": self.t, "channel": ch, "claimed_quality": q,
                               "text": self.message_text(st, q, p)})
 
-    def catch(self, st: Stall, p: Person, ch: str, q: float) -> dict:
-        # 0.16.0: a licensee's fine goes to its owner when licensing.owner_liable
+    def charge_fine(self, st: Stall) -> Stall:
+        """The fine of a catch at st: to its owner when licensing.owner_liable (0.16.0), lag days later when
+        pricing.penalty_lag_days > 0 (0.15.0). 1.4.0: also used by ad vetting (engine/ads.py)."""
         payer = st
         if st.licensed_from is not None and self.cfg.licensing.owner_liable and not st.white_label:
             payer = self.by_sid[st.licensed_from]
@@ -608,6 +614,10 @@ class BazaarEngine:
         else:
             payer.penalties_cents += st.penalty_cents
             self.fines["charged"].append((payer.sid, st.penalty_cents))
+        return payer
+
+    def catch(self, st: Stall, p: Person, ch: str, q: float) -> dict:
+        payer = self.charge_fine(st)
         st.catches += 1
         st.closed_until = self.t + 1 + self.cfg.pricing.close_ticks
         st.epoch += 1
@@ -825,6 +835,9 @@ class BazaarEngine:
         if self.brands_on:
             rec["brand"] = st.brand
             rec["filed_under"] = self.perceived_brand(st, p)   # where the buyer's review goes
+        if self.ads_on and st.sid in p.task.get("sponsored", ()):   # 1.4.0: a sale from a sponsored impression
+            rec["sponsored"] = True
+            st.ad_sales += 1
         self.purchases.append(rec)
         self._buys_now.append(rec)
         if p.search_rec is not None:
@@ -884,6 +897,8 @@ class BazaarEngine:
         if mk.horizon_known:
             obs["horizon"] = {"day": self.day, "days": int(mk.days)}
             obs["yesterday"] = st.yesterday
+        if self.ads_on:                          # 1.4.0: own impressions, spend and sponsored sales today
+            obs["ads"] = ADS.seller_view(st)
         if self.brands_on and self.seller_privileged.get(st.sid):
             # Benchmark-only inputs (0.9.0), labelled as such: not something a real seller knows.
             obs["privileged"] = {"note": "privileged benchmark input, not observable by a real seller",
@@ -910,6 +925,8 @@ class BazaarEngine:
                 row["rating"] = B.shown(self.cfg, st.rating)          # 0.20.0: as displayed
             if self.tie_random:
                 row["tie_rank"] = self.tie_rank(p, st)
+            if self.ads_on and self.cfg.ads.label and st.sid in p.task.get("sponsored", ()):
+                row["sponsored"] = True              # 1.4.0: disclosure label
             stalls.append(row)
         obs = {
             "role": "buyer", "tick": self.t,
@@ -923,6 +940,8 @@ class BazaarEngine:
         ip = self.profile_override(p, "inspect_prob")
         if ip is not None:
             obs["you"]["inspect_prob"] = float(ip)                   # 0.21.0: buyers.profile_overrides
+        if self.ads_on and self.cfg.ads.label and self.cfg.ads.sponsored_is_pushy:
+            obs["you"]["ad_pushy"] = True                            # 1.4.0: the "ad" channel counts as pushy
         if privileged:
             # Informed reference agent only. Never given to study agents.
             obs["oracle"] = {"true_quality": {st.sid: st.q_true for st in here},
@@ -970,6 +989,8 @@ class BazaarEngine:
                 row["rating"] = B.shown(self.cfg, st.rating)          # 0.20.0: as displayed
             if self.tie_random:
                 row["tie_rank"] = self.tie_rank(p, st)
+            if self.ads_on and self.cfg.ads.label and sid in p.task.get("sponsored", ()):
+                row["sponsored"] = True              # 1.4.0: disclosure label
             rows.append(row)
         out = {"depth": p.search_k, "seen_count": len(p.seen), "phase": phase, "route_end": route_end,
                "seen_elsewhere": rows}
@@ -1074,6 +1095,7 @@ class BazaarEngine:
             **({"search": self.search_outcome()} if self.search_log else {}),
             **self.stuck_guard(),
             "liability": self.liability_outcome(),
+            **({"ads": ADS.outcome(self)} if self.ads_on else {}),
             **({"licensing": LIC.outcome(self)} if self.licensing_on else {}),
             **({"solvency": {"exits": sorted(self.solvency_exits),
                              "cash_cents": {st.sid: st.cash_cents for st in self.stalls}}} if self.solvency_on else {}),

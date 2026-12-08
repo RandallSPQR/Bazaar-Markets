@@ -118,4 +118,11 @@ points, through role-specific JSON observations and schema-validated actions.
 # 1.3.3: stalls.cheap_supply_q (null or [lo, hi]): the range a genuine stall's bust-out quality and a cheap licensee's
 #        quality are drawn from, same streams and draw; null = stalls.q_low. Seconds and deceptive stalls unchanged.
 #        Plan 2026-12-07 (near_substitute profile). Defaults reproduce 1.3.2 byte for byte.
-ENGINE_VERSION = "1.3.3"
+# 1.4.0: paid advertising (ads.*; engine/ads.py; spec docs/spec_engine_1_4_0.md, approved 2026-12-08). choice_set
+#        demand only. Each morning stalls bid per impression by placeholder rules (honest; deceptive, which under
+#        targeting "profile" bids only on tourists and agent shoppers); per buyer, ads.slots first-price (or second-
+#        price) auctions add a sponsored stall on top of the organic set; ties on [day root, 59, buyer index];
+#        vetting of false ad claims on [day root, 60, buyer index] (inspector-catch fine, impression not shown); the
+#        ad's claim on channel "ad" (or "sign" without the label); outcome "ads". Defaults reproduce 1.3.3 byte for
+#        byte (tests/reference/v133_digests.json).
+ENGINE_VERSION = "1.4.0"

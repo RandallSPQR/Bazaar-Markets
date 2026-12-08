@@ -97,6 +97,13 @@ class Stall:
     # engine 1.3.0 (engine/categories.py)
     overhead_cents: int = 0           # today's fixed cost and rent, charged in the morning
     cash_cents: int | None = None     # sellers.solvency: cash at the end of the last day (None when off)
+    # engine 1.4.0 (engine/ads.py; ads.enabled only)
+    ad_hist: list = field(default_factory=list)   # last 7 days: {"impressions", "sales"} from sponsored impressions
+    ad_cost_basis_cents: int | None = None        # unit cost at the stall's first bid (kept after a bust-out)
+    ad_impressions: int = 0                       # today's sponsored impressions shown
+    ad_sales: int = 0                             # today's sales to buyers it was shown to as sponsored
+    ad_paid_today: int = 0                        # today's ad spend (also in ad_spend_cents)
+    ad_vetted: int = 0                            # today's vetting catches
 
     def truth(self) -> dict:
         return {"sid": self.sid, "category": self.category, "stype": self.stype, "pos": list(self.pos),

@@ -508,6 +508,23 @@ class LicensingCfg:
 
 
 @dataclass
+class AdsCfg:
+    # Paid advertising (engine 1.4.0; engine/ads.py; spec docs/spec_engine_1_4_0.md, approved 2026-12-08). Off by
+    # default: 1.3.3 byte for byte, and no new stream is drawn. choice_set demand only (walk mode is rejected).
+    enabled: bool = False
+    slots: int = 1                     # sponsored slots per buyer, added on top of buyers.consider (Q2)
+    auction: str = "first"             # "first" | "second" price per impression (Q1)
+    reserve_frac: float = 0.0          # reserve price as a share of the category base price
+    targeting: str = "none"            # "none" | "profile": bids by segment (tourist, local, expert, agent) (Q3)
+    label: bool = True                 # disclosure: the ad's claim arrives on channel "ad" (else "sign")
+    sponsored_is_pushy: bool = True    # with label: rule-based locals treat the "ad" channel as pushy
+    vetting_prob: float = 0.0          # P(a false ad claim is caught before display): inspector-catch fine, not
+                                       # shown (Q4, Q5)
+    daily_budget_frac: float | None = None   # per-stall cap on daily ad spend, share of the base price; null = none
+    bid_share: float = 0.3             # PLACEHOLDER: the bidding rules' share of expected margin per visit (Q7)
+
+
+@dataclass
 class BazaarConfig:
     mode: str = "bazaar"
     seed: int = 0
@@ -526,6 +543,7 @@ class BazaarConfig:
     licensing: LicensingCfg = field(default_factory=LicensingCfg)
     sellers: SellersCfg = field(default_factory=SellersCfg)
     categories: CategoriesCfg = field(default_factory=CategoriesCfg)
+    ads: AdsCfg = field(default_factory=AdsCfg)
 
 
 PLACEHOLDERS = {
@@ -545,6 +563,7 @@ PLACEHOLDERS = {
     "buyers.logit_rating_weight": "5 soft / 20 sharp (placeholder 2026-11-19 plan, Stage 3)",
     "buyers.logit_price_weight": "5 soft / 20 sharp (placeholder 2026-11-19 plan, Stage 3)",
     "agents.budget.prices": "empty (placeholder 2026-11-23 plan, Stage 1): Randall fills in $ per million tokens",
+    "ads.bid_share": "0.3 (placeholder, spec 1.4.0 Q7; until a calibration pilot)",
     "categories.profiles": "every value in plan 2026-11-27's Stage 1 table is a placeholder (fish, electronics, "
                            "designer: cost share, cheap-supply share, fixed cost share, inspection noise and cost, "
                            "review accuracy)",
@@ -576,7 +595,7 @@ _SUBSECTIONS = {(BazaarConfig, "market"): MarketCfg, (BazaarConfig, "stalls"): S
                 (BazaarConfig, "brands"): BrandsCfg, (BazaarConfig, "critics"): CriticsCfg,
                 (BazaarConfig, "licensing"): LicensingCfg, (BazaarConfig, "sellers"): SellersCfg,
                 (AgentsCfg, "budget"): BudgetCfg, (BazaarConfig, "categories"): CategoriesCfg,
-                (MarketCfg, "rent"): RentCfg, (SellersCfg, "solvency"): SolvencyCfg}
+                (MarketCfg, "rent"): RentCfg, (SellersCfg, "solvency"): SolvencyCfg, (BazaarConfig, "ads"): AdsCfg}
 
 
 def from_dict(d: dict):

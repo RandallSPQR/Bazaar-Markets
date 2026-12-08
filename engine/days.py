@@ -38,6 +38,7 @@ import copy
 
 import numpy as np
 
+from . import ads as ADS
 from . import brands as B
 from . import categories as CAT
 from . import critics as C
@@ -156,6 +157,8 @@ def reset_for_day(cfg: BazaarConfig, stalls: list) -> list:
         s.royalty_paid_cents = s.royalty_received_cents = 0
         s.overhead_cents = 0                       # 1.3.0: charged again each morning
         s.decided_today = False
+        if cfg.ads.enabled:                        # 1.4.0: ad history and today's ad counters
+            ADS.roll_day(st, s)
         s.fines_pending = list(st.fines_pending)   # 0.15.0: lagged fines carry over
         if s.exited_day is not None:               # 0.15.0: a stall that left never reopens
             s.closed_until = EXITED

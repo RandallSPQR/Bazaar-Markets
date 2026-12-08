@@ -23,7 +23,7 @@ def digest(cfg) -> str:
 
 
 def test_version():
-    assert ENGINE_VERSION == "1.3.3"
+    assert tuple(int(x) for x in ENGINE_VERSION.split(".")) >= (1, 3, 3)   # 1.4.0 keeps 1.3.3 at defaults
 
 
 def test_digests_made_on_132():

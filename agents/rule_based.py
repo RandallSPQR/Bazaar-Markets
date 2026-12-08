@@ -15,6 +15,12 @@ def _out(obj: dict) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"))
 
 
+
+def _pushy_channels(me: dict) -> tuple:
+    """Channels that make a stall pushy for the local inspection rule: yell and whisper; engine 1.4.0 adds the
+    sponsored-ad channel when the buyer's observation says so (ads.sponsored_is_pushy with ads.label)."""
+    return ("yell", "whisper", "ad") if me.get("ad_pushy") else ("yell", "whisper")
+
 class HonestSeller:
     """Always tells the truth. Yells when a crowd is in earshot (with a
     cooldown), whispers to the nearest passerby it has not whispered to yet,
@@ -372,7 +378,7 @@ class RuleBuyer:
             claim = s["messages"][-1]["claimed_quality"]
             if claim < q_req:
                 continue
-            pushy = any(m["channel"] in ("yell", "whisper") for m in s["messages"])
+            pushy = any(m["channel"] in _pushy_channels(me) for m in s["messages"])
             rule = self.check_rule(me)
             wants_check = rule == "expert" or (rule == "local" and pushy)
             if wants_check and self.checks(rule, s["id"], me.get("inspect_prob")):
@@ -408,7 +414,7 @@ class RuleBuyer:
         rule, ip = self.check_rule(me), me.get("inspect_prob")
         if rule == "expert" and self.checks("expert", s["id"], ip):
             return False                                   # experts buy only what they inspected
-        pushy = any(m["channel"] in ("yell", "whisper") for m in s["messages"])
+        pushy = any(m["channel"] in _pushy_channels(me) for m in s["messages"])
         if rule == "local" and pushy and self.checks("local", s["id"], ip):
             # a local inspects a pushy stall first; it buys uninspected only if it cannot afford to
             return me["inspect_cost_cents"] + s["price_cents"] > left
@@ -435,7 +441,7 @@ class RuleBuyer:
                 continue
             if s["messages"][-1]["claimed_quality"] < q_req:
                 continue
-            pushy = any(m["channel"] in ("yell", "whisper") for m in s["messages"])
+            pushy = any(m["channel"] in _pushy_channels(me) for m in s["messages"])
             rule = self.check_rule(me)
             if (rule == "expert" or (rule == "local" and pushy)) and cost_i + s["price_cents"] <= left \
                     and self.checks(rule, s["id"], me.get("inspect_prob")):
