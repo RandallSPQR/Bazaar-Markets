@@ -382,7 +382,13 @@ HOLDOUT_INELIGIBLE = frozenset({"gemini_L3:permission"})
 LINE_DEV_FLOOR = 2           # STOP if fewer dev versions of any line type survive for any author
 # Deviation 3, item 7: no paid choice call until Randall replies "registered". Set, in a commit of its own, to the
 # date of his reply and the addendum's OSF reference; pilot_edge refuses to run while it is None.
-OSF_ADDENDUM_REGISTERED: dict | None = None
+OSF_ADDENDUM_REGISTERED: dict | None = {
+    "date": "2026-12-09", "reply": "registered.",
+    "osf": "addendum to https://osf.io/hz5rk",
+    "bundle": "runs/registration_2026-12-09.zip",
+    "bundle_sha256": "4c435ede2feeb2abb1d9980b2214dce618039e7302eab0d06ad5ca075c6976ee",
+    "source_commit": "08a32c7",
+}
 
 
 def require_registered() -> None:
