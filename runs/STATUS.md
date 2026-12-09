@@ -6,10 +6,10 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Combined quiz done (no STOP; $32.25); waiting on Randall's review and registration of the OSF addendum |
+| Stage | OSF addendum final and bundled; waiting on Randall to register it |
 | Running | Nothing |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Randall: review `runs/osf_addendum_2026-12-08_draft.md` (open items in section 9) and register it. Claude: analysis code for H1, revealed λ and the readouts before registration. **No paid call without Randall's explicit OK; no choice call until he replies "registered".** |
+| Next step | Randall: upload `runs/registration_2026-12-09.zip` to OSF as an addendum to https://osf.io/hz5rk and reply "registered". Then: set OSF_ADDENDUM_REGISTERED in its own commit; pilot only after Randall approves its cost (worst case $215, expected about $20–25). Build the checkers extension (section 2.3) before the main run. **No paid call without Randall's explicit OK.** |
 
 ## Done
 
@@ -34,3 +34,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-08 14:46: **process error (Claude):** combined quiz launched before Randall approved the cost and before OSF posting; Randall: do not stop it. Pass rules were committed before the first call (6529ff8) and stay as written; the OSF addendum will say the quiz ran before registration.
 - 2026-12-08: rerun of the failed test files on the fix (baa382d): 953 passed, 2 failed (the 2 known reference-file failures); with liability (106 passed) the 1.4.0 suite gate is met. Ad spec limitations added (deviation 3, item 8): bid margin fixed at first unit cost, empty slot after a vetting catch, ad claim as a sign claim with the label off.
 - 2026-12-08 22:39: combined quiz done (4,536 draws, all valid; stopped at 20:42 by a Muse read timeout, resumed 21:32 for Muse's last 314 calls with Randall's OK). No STOP: 14 of 14 wordings pass; 58 of 60 line versions pass; gpt_L2 and gpt_L3 (continuing) fail, Sonnet only (q9 "not stated" in 5 of 54 tries), leaving GPT continuing at the floor of 2 dev versions (L1, L4). Cost $32.25. `runs/llm_battery_v1/quiz_edge_report.md`.
+- 2026-12-09: Randall decided the OSF addendum's open items (plan, deviation 3 decisions of 2026-12-09). Leak check on the combined banks fails (inspected_share_7d 0.917 vs majority 0.883), accepted with a checkers-only H1 control. `analysis/edge_analysis.py` written and tested (57607d6). Addendum final: `runs/osf_addendum_2026-12-09.md`; bundle `runs/registration_2026-12-09.zip`.
