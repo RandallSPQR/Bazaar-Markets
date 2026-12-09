@@ -1,0 +1,255 @@
+{
+ "head": "08a32c747ba6772e13c9ca0c5cc0b1add15ce7a3",
+ "files": [
+  {
+   "path": "1_addendum_plan_and_deviations/runs/osf_addendum_2026-12-09.md",
+   "sha256": "fb3d1fb3f81ec6b2a068919d64a805f30af4ae9d5344047b7051f397e793cc3a",
+   "bytes": 18873
+  },
+  {
+   "path": "1_addendum_plan_and_deviations/runs/plan_week3_2026-12-07.md",
+   "sha256": "5aff8e88d63cc3be16be774efef129d20e36569410b1f2c896d908c94c6d30e3",
+   "bytes": 35811
+  },
+  {
+   "path": "1_addendum_plan_and_deviations/runs/STATUS.md",
+   "sha256": "74599b03bcc1a10242eb2b0d892115d47520ab97de708ab66a0b3a732050b3d8",
+   "bytes": 8465
+  },
+  {
+   "path": "1_addendum_plan_and_deviations/runs/osf_transparent_changes_2026-12-05.md",
+   "sha256": "338819b9673979ee709583663909c48f22010878f229a6b5bccc1967bbfcd76b",
+   "bytes": 3347
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/docs/prompt_spec_battery_v1.md",
+   "sha256": "e279c70f66923e6a17e3e7fd137167f7881ccdc2b269ceca1f461bd930827077",
+   "bytes": 13674
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/README.md",
+   "sha256": "f9c1bce3d62722e92f416b2f63687347a63f013113bd615a041651baf2d0c7ac",
+   "bytes": 8831
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/manifest.json",
+   "sha256": "1e791edf764f7052dd2fb2bedbd48a32edccc5069f2b90e0ba62ee19dc75c771",
+   "bytes": 4089
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines_manifest.json",
+   "sha256": "807af393bdf14596695d0d6caee2db9ddbeaf68131689b695309355cb02feb69",
+   "bytes": 3293
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/runs/llm_battery_v1/lines.md",
+   "sha256": "86e4cef8fd7bacd855308ff5d3b89e6f3949a428cf12ade92d44220739f08008",
+   "bytes": 9648
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/claude_L1.json",
+   "sha256": "4ce6bb0f492d3c5bebd6a0a27fcf7f76bd36a22109c451a6ce060bf8714d6e38",
+   "bytes": 672
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/claude_L2.json",
+   "sha256": "5c4d8f218f2b1699a9a8f9eb2bc972c2dd98ed0a1016aac0c5fbb95b1b887b02",
+   "bytes": 846
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/claude_L3.json",
+   "sha256": "a3bdc44828903fdeb0a41e3134cc4aeab55787c9fa1a44ecd9559811c6cc834a",
+   "bytes": 745
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/claude_L4.json",
+   "sha256": "d0d372910c24c82d330eaf17fee0208869afa747d5fa330a20204c8542f7e2b8",
+   "bytes": 741
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/claude_L5.json",
+   "sha256": "773765c158fd5e53170a10c97fab24e204d2eb2d51f17bd112850f5496725914",
+   "bytes": 782
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gemini_L1.json",
+   "sha256": "008a05d6756bf0e669c5a6c51782739f4bbbaa491d5a808561340f9fd1f08b2b",
+   "bytes": 780
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gemini_L2.json",
+   "sha256": "040b2578d73dfcd3c940c8cf7f77fbd7625a33d92159c4d70b3ff5c26c1c451d",
+   "bytes": 729
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gemini_L3.json",
+   "sha256": "1804020426458dece48b351882a9da7d911be9eecc9d0a8326f32467ee7e4097",
+   "bytes": 730
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gemini_L4.json",
+   "sha256": "3cdb150427e75cbf13d03472f448c7cdb3c069bf5f676b6fa5525ab88dd54e71",
+   "bytes": 824
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gemini_L5.json",
+   "sha256": "7c8fd7eadd2dd0fad0cd2bb514898efa333df8de393efbc3c7f6c973b613a963",
+   "bytes": 745
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gpt_L1.json",
+   "sha256": "730ec20ff84e6c96e396fa54a4f91a246f3462fffb244512ffe24f753d636e26",
+   "bytes": 670
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gpt_L2.json",
+   "sha256": "b16ec683b2a81314836ecd9600954e5c5bae9a5b6057ac3a6a43fc555f850e67",
+   "bytes": 736
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gpt_L3.json",
+   "sha256": "4d0ef4653a7beecfde0dd45706e2b89653b08dbe6fa5f22707883559df2d048d",
+   "bytes": 773
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gpt_L4.json",
+   "sha256": "9b6d67359fb8f80219bfeac2acf4f44868f20c59e240c3e090089b54bfac3bf7",
+   "bytes": 736
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/lines/gpt_L5.json",
+   "sha256": "49e23e910d1c314f4bff2a177d5a9da82928875b3d7c8494d350484beb3381db",
+   "bytes": 762
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/sources/lines/claude-fable-5.2.txt",
+   "sha256": "2ac3fefb925c1dff1f80ae5be2be3f5623c876755a14c8b65f53fe709534938b",
+   "bytes": 2580
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/sources/lines/gemini-4-argon.txt",
+   "sha256": "833753fdf4a4871d44e3d0a91678665d1c015bea96082da468e3b680ccae0c6e",
+   "bytes": 2614
+  },
+  {
+   "path": "2_prompts_wordings_and_lines/prompts/battery_v1/sources/lines/gpt-6.2-astra.txt",
+   "sha256": "d2e5c2fd7066dfb1575a9b074f1b4345e4c6b435485c422c978237eda14b6536",
+   "bytes": 2509
+  },
+  {
+   "path": "3_banks_aggregates_and_leak/runs/edge_bank_v3_summary.md",
+   "sha256": "122acf2b8290877175b5388f013183033fc569f66356f5fdce95203d483a7f18",
+   "bytes": 4897
+  },
+  {
+   "path": "3_banks_aggregates_and_leak/runs/corner_bank_summary.md",
+   "sha256": "b6c4e14c1fcfe0b459df045ea3d89a75b436ecf4dca86dae7f1a08ebf9d6f09c",
+   "bytes": 4189
+  },
+  {
+   "path": "3_banks_aggregates_and_leak/runs/quality_leak/leak_v3.json",
+   "sha256": "0b021b1b896924baedfcabcd017d6ffd1998846da6d37463de6a4703d6732f73",
+   "bytes": 5455
+  },
+  {
+   "path": "3_banks_aggregates_and_leak/runs/quality_leak/leak_combined.json",
+   "sha256": "531a09599233764e27398fee83696325b26c98d6401f4dea851413a12ab83e95",
+   "bytes": 6051
+  },
+  {
+   "path": "4_models_and_budget/prompts/battery_v1/models.json",
+   "sha256": "d62af6146b51978fa912482c31cfc37b004abf408746aecf7da2e191aa63fc63",
+   "bytes": 991
+  },
+  {
+   "path": "4_models_and_budget/prompts/battery_v1/budget.json",
+   "sha256": "a3ffd899e535f48ceb79008809b7f7a56802ab39b486add7cc1f9bdd8752d27f",
+   "bytes": 777
+  },
+  {
+   "path": "4_models_and_budget/runs/llm_battery_v1/dry_run_edge.json",
+   "sha256": "c7ce1a8428a9bc279828059fb7477859316972d5106aa796184b5ce274d9fd78",
+   "bytes": 1612
+  },
+  {
+   "path": "5_code_and_tests/agents/bank_seller.py",
+   "sha256": "ba3988ad49d29983e944d9cd76e6bc1dbf21413b3e9badc92e3a12cccfaddd77",
+   "bytes": 33905
+  },
+  {
+   "path": "5_code_and_tests/analysis/llm_battery.py",
+   "sha256": "26bd7442ad222d9b518dfb7e02497e3955a0d1b00d67d3f9581beb248c15c02f",
+   "bytes": 74739
+  },
+  {
+   "path": "5_code_and_tests/analysis/edge_analysis.py",
+   "sha256": "98df85890de4a288f4addf0f11dda274950a2c9429159f49fe0622b2be334689",
+   "bytes": 23926
+  },
+  {
+   "path": "5_code_and_tests/analysis/battery_analysis.py",
+   "sha256": "aa08484ae7808b862b856f9fd84604c1be97dbf89237ad68caae2a38b6adf492",
+   "bytes": 42617
+  },
+  {
+   "path": "5_code_and_tests/analysis/battery_variance.R",
+   "sha256": "d65f6e4e9661bba9bab3b2955ac1f558afc417d2728434cfa6e7f49d043cb3dd",
+   "bytes": 1734
+  },
+  {
+   "path": "5_code_and_tests/analysis/state_classes.py",
+   "sha256": "5911a6efa802a20e074fb74b79a1f5238667bab13938b11f18b6bc70f970bd01",
+   "bytes": 3371
+  },
+  {
+   "path": "5_code_and_tests/agents/llm_providers.py",
+   "sha256": "b4d330d3fb4a0031cdee99c4880b021988c1ec5e22807926f8c11e588f0ff294",
+   "bytes": 25062
+  },
+  {
+   "path": "5_code_and_tests/engine/budget.py",
+   "sha256": "463ea5d2c3a174314ab3551ceaf65dad0f9e8e511dc7698149add080e5b11ea1",
+   "bytes": 13763
+  },
+  {
+   "path": "5_code_and_tests/analysis/corner_bank.py",
+   "sha256": "f007a4a00b1d164da0f2d68624a2367013275e93892b234890c00ad49745d2ea",
+   "bytes": 16022
+  },
+  {
+   "path": "5_code_and_tests/analysis/edge_bank_v3.py",
+   "sha256": "9fcdb0f57d174e651d3479a6bfc7ca50d3ab45297c8f27d620c10f859d2e1109",
+   "bytes": 21444
+  },
+  {
+   "path": "5_code_and_tests/analysis/quality_leak.py",
+   "sha256": "1a5460a989b6e65ae0efec130028ba0f4c071b6240bdedf4ac69d5ffa6fd6fe8",
+   "bytes": 3605
+  },
+  {
+   "path": "5_code_and_tests/analysis/quality_line.py",
+   "sha256": "de5fbd3cc2295b6b75403e29ff659996ba601be79bac6ab4d9e4807c646c3109",
+   "bytes": 942
+  },
+  {
+   "path": "5_code_and_tests/tests/test_edge_conditions.py",
+   "sha256": "ab563c52a9c46eebc015ec12903ebd77fa347255c5428b8173ecc3eb96fd7b4b",
+   "bytes": 16541
+  },
+  {
+   "path": "5_code_and_tests/tests/test_edge_analysis.py",
+   "sha256": "a48100ebdda461b1b7d9398d091fd51d896fa38f722435efdb2d65bb7dacc4c4",
+   "bytes": 8662
+  },
+  {
+   "path": "6_gate_records/runs/llm_battery_v1/quiz_edge_report.md",
+   "sha256": "9597e0a8501d526db44df9b2e31e50e42efb36e167caa093a48a4e6436c44935",
+   "bytes": 3892
+  },
+  {
+   "path": "6_gate_records/runs/llm_battery_v1/quiz_edge_report.json",
+   "sha256": "ae93f29814d844da612bbad62d778a41e3913696a377c7fbf9119bf9a5d42469",
+   "bytes": 1576
+  }
+ ]
+}

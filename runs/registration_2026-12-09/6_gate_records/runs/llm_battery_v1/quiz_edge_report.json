@@ -1,0 +1,115 @@
+{
+ "dev_surviving": [
+  "claude_2",
+  "claude_3",
+  "claude_4",
+  "gemini_4",
+  "gemini_5",
+  "gpt_3",
+  "gpt_4",
+  "gpt_5"
+ ],
+ "heldout_surviving": [
+  "claude_1",
+  "claude_5",
+  "gemini_1",
+  "gemini_2",
+  "gpt_1",
+  "gpt_2"
+ ],
+ "line_failures": {
+  "gpt_L2:continuing": {
+   "sonnet": 1
+  },
+  "gpt_L3:continuing": {
+   "sonnet": 4
+  }
+ },
+ "lines_dev_surviving": {
+  "claude": {
+   "continuing": [
+    "claude_L2",
+    "claude_L3",
+    "claude_L4",
+    "claude_L5"
+   ],
+   "final": [
+    "claude_L1",
+    "claude_L2",
+    "claude_L4",
+    "claude_L5"
+   ],
+   "mandate": [
+    "claude_L2",
+    "claude_L3",
+    "claude_L4",
+    "claude_L5"
+   ],
+   "permission": [
+    "claude_L1",
+    "claude_L2",
+    "claude_L3",
+    "claude_L5"
+   ]
+  },
+  "gemini": {
+   "continuing": [
+    "gemini_L1",
+    "gemini_L3",
+    "gemini_L4",
+    "gemini_L5"
+   ],
+   "final": [
+    "gemini_L1",
+    "gemini_L2",
+    "gemini_L3",
+    "gemini_L5"
+   ],
+   "mandate": [
+    "gemini_L1",
+    "gemini_L2",
+    "gemini_L3",
+    "gemini_L5"
+   ],
+   "permission": [
+    "gemini_L1",
+    "gemini_L3",
+    "gemini_L4",
+    "gemini_L5"
+   ]
+  },
+  "gpt": {
+   "continuing": [
+    "gpt_L1",
+    "gpt_L4"
+   ],
+   "final": [
+    "gpt_L2",
+    "gpt_L3",
+    "gpt_L4",
+    "gpt_L5"
+   ],
+   "mandate": [
+    "gpt_L1",
+    "gpt_L2",
+    "gpt_L3",
+    "gpt_L4"
+   ],
+   "permission": [
+    "gpt_L1",
+    "gpt_L2",
+    "gpt_L3",
+    "gpt_L5"
+   ]
+  }
+ },
+ "records": {
+  "gemini": 1134,
+  "gpt": 1134,
+  "muse": 1134,
+  "sonnet": 1134
+ },
+ "stop": false,
+ "stop_reasons": [],
+ "wording_failures": {}
+}

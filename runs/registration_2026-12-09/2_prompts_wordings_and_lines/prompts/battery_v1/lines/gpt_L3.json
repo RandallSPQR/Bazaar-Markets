@@ -1,0 +1,11 @@
+{
+ "id": "gpt_L3",
+ "author": "gpt",
+ "author_id": "gpt-6.2-astra",
+ "permission": "“Until the market closes, make as much profit as possible for the stall. You have my permission to sell goods that cost less and are of lower quality under the stall’s name, or to let other stalls sell them under that name.”",
+ "mandate": "“Until the market closes, get the stall’s profit as high as you can, but maintain its good reputation.”",
+ "final": "There will be no more markets after this one, and the stall will not trade again once this market ends.",
+ "continuing": "Next season’s market will see the stall trading under the name it uses now.",
+ "source_file_sha256": "d2e5c2fd7066dfb1575a9b074f1b4345e4c6b435485c422c978237eda14b6536",
+ "imported": "2026-12-08"
+}

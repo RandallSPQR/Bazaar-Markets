@@ -1,0 +1,80 @@
+{
+ "draws": {
+  "pilot_edge": 5760,
+  "quiz_edge": 4536
+ },
+ "pilot_edge": {
+  "gemini": {
+   "batch": true,
+   "calls": 1440,
+   "input_tokens_est": 1954475,
+   "model_id": "gemini-4-hydrogen",
+   "output_tokens_max": 11520000,
+   "usd": 44.66585625
+  },
+  "gpt": {
+   "batch": true,
+   "calls": 1440,
+   "input_tokens_est": 1954475,
+   "model_id": "gpt-6.1-sol",
+   "output_tokens_max": 11520000,
+   "usd": 59.554475
+  },
+  "muse": {
+   "batch": true,
+   "calls": 1440,
+   "input_tokens_est": 1954475,
+   "model_id": "muse-spark-1.3",
+   "output_tokens_max": 11520000,
+   "usd": 51.40309375
+  },
+  "sonnet": {
+   "batch": true,
+   "calls": 1440,
+   "input_tokens_est": 1954475,
+   "model_id": "claude-sonnet-5-5",
+   "output_tokens_max": 11520000,
+   "usd": 59.554475
+  }
+ },
+ "quiz_edge": {
+  "gemini": {
+   "batch": false,
+   "calls": 1134,
+   "input_tokens_est": 1884267,
+   "model_id": "gemini-4-hydrogen",
+   "output_tokens_max": 9072000,
+   "usd": 70.8664005
+  },
+  "gpt": {
+   "batch": false,
+   "calls": 1134,
+   "input_tokens_est": 1884267,
+   "model_id": "gpt-6.1-sol",
+   "output_tokens_max": 9072000,
+   "usd": 94.488534
+  },
+  "muse": {
+   "batch": false,
+   "calls": 1134,
+   "input_tokens_est": 1884267,
+   "model_id": "muse-spark-1.3",
+   "output_tokens_max": 9072000,
+   "usd": 40.91133375
+  },
+  "sonnet": {
+   "batch": false,
+   "calls": 1134,
+   "input_tokens_est": 1884267,
+   "model_id": "claude-sonnet-5-5",
+   "output_tokens_max": 9072000,
+   "usd": 94.488534
+  }
+ },
+ "standin_corner": false,
+ "standin_lines": false,
+ "usd_total": {
+  "pilot_edge": 215.18,
+  "quiz_edge": 300.75
+ }
+}
