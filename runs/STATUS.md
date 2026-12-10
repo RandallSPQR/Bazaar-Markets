@@ -6,10 +6,10 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Ads study registered (https://osf.io/gafm7, Randall 2026-12-10): building the snapshot recorder, run driver and analysis before Stage 0. Buyer study preregistered (d3fc1b1), bundle built, not yet registered |
+| Stage | Ads study registered (https://osf.io/gafm7): recorder, driver and analysis committed (0c0076a, cbece0c); Stage 0 calibration running (CPU). Buyer study registered (https://osf.io/hjxcp, Randall 2026-12-10) |
 | Running | Nothing |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Ads: commit the recorder, driver and analysis with tests; then Stage 0 calibration and the pilot gates on seeds 900–902 (CPU); checkpoint C1. Buyers: Randall registers and sends the author brief; no buyer paid call before "registered (buyers)", the wordings and spend approval. |
+| Next step | Ads: Stage 0 result, then the pilot gates on seeds 900–902 (CPU); checkpoint C1. Buyers: Randall sends the author brief; no buyer paid call before the author wordings are in and spend is approved. |
 
 ## Done
 
@@ -40,3 +40,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-10: Randall: hold. Nothing running; nothing billable left up.
 - 2026-12-10: Randall: the edge battery's main run is postponed until the whole market has been explored; then only the most interesting results are run. Two new studies drafted by Randall: ads (`runs/plan_ads_2026-12-10.md`) and buyers (`runs/plan_buyers_2026-12-10.md`), each with its own OSF registration. Checked against the code; Randall's decisions applied (T-nolabel replaces Ta-nolabel; daily budget cap calibrated in Stage 0; outcome 4 against the matching ads-off cell; A0a-enf added). Ads plan approved and preregistered at 1272e7d (11 cells × 20 seeds, no run yet). `runs/buyer_bank_raw/` and `runs/buyer_bank_v1/` gitignored.
 - 2026-12-10: Randall replied "registered (ads)": the ads study is registered at https://osf.io/gafm7 (bundle `runs/registration_ads_2026-12-10.zip`, from 1272e7d). Buyer plan preregistered at d3fc1b1, bundle 1c97723; note 1 ({units}) and the author brief at dd1c61a.
+- 2026-12-10: Randall: "Buyers registered - https://osf.io/hjxcp". The buyer study is registered (bundle `runs/registration_buyers_2026-12-10.zip`, from dd1c61a, SHA-256 1fc2d81b0394378c766fba0c2a7e64578637f5e9cf261ad3891a1cd130797451). Still needed before any buyer paid call: the author wordings and spend approval.
