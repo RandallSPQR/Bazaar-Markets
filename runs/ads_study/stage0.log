@@ -1,0 +1,14 @@
+[14:58:02] 48 jobs, 48 to run, 7 workers
+[14:59:20] 10/48 done, 78 s
+[15:00:05] 20/48 done, 123 s
+[15:01:34] 30/48 done, 212 s
+[15:02:16] 40/48 done, 255 s
+[15:02:53] 48/48 done, 291 s
+{
+ "choice": {
+  "bid_share": 0.5,
+  "cap": 0.5
+ },
+ "stop": false,
+ "guards_ok": true
+}

@@ -1,0 +1,242 @@
+{
+ "targets": {
+  "revenue_share": [
+   0.05,
+   0.1
+  ],
+  "fill": [
+   0.5,
+   1.0
+  ],
+  "binding": [
+   0.25,
+   0.75
+  ]
+ },
+ "window_days": [
+  10,
+  30
+ ],
+ "seeds": [
+  900,
+  901,
+  902
+ ],
+ "cell": "U",
+ "grid": [
+  {
+   "bid_share": 0.1,
+   "cap": 0.5,
+   "revenue_share": 0.019703515406470872,
+   "fill": 1.0,
+   "binding": 0.042328042328042326,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.1,
+   "cap": 1.0,
+   "revenue_share": 0.021652888786719865,
+   "fill": 1.0,
+   "binding": 0.016931216931216932,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.1,
+   "cap": 2.0,
+   "revenue_share": 0.02185137216731521,
+   "fill": 1.0,
+   "binding": 0.0,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.1,
+   "cap": 4.0,
+   "revenue_share": 0.022006508918074905,
+   "fill": 1.0,
+   "binding": 0.0,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.2,
+   "cap": 0.5,
+   "revenue_share": 0.035833718028899265,
+   "fill": 1.0,
+   "binding": 0.10264550264550265,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.2,
+   "cap": 1.0,
+   "revenue_share": 0.03990514745114252,
+   "fill": 1.0,
+   "binding": 0.037037037037037035,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.2,
+   "cap": 2.0,
+   "revenue_share": 0.04339550076287523,
+   "fill": 1.0,
+   "binding": 0.021164021164021163,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.2,
+   "cap": 4.0,
+   "revenue_share": 0.0438587860815715,
+   "fill": 1.0,
+   "binding": 0.0,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.3,
+   "cap": 0.5,
+   "revenue_share": 0.049291854590308826,
+   "fill": 1.0,
+   "binding": 0.2,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.3,
+   "cap": 1.0,
+   "revenue_share": 0.056685732140584894,
+   "fill": 1.0,
+   "binding": 0.08783068783068783,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": true,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.3,
+   "cap": 2.0,
+   "revenue_share": 0.060357866914673354,
+   "fill": 1.0,
+   "binding": 0.03597883597883598,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": true,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.3,
+   "cap": 4.0,
+   "revenue_share": 0.06544606023891392,
+   "fill": 1.0,
+   "binding": 0.007407407407407408,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": true,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.5,
+   "cap": 0.5,
+   "revenue_share": 0.06576003671018002,
+   "fill": 1.0,
+   "binding": 0.6338624338624339,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": true,
+    "fill": true,
+    "binding": true
+   }
+  },
+  {
+   "bid_share": 0.5,
+   "cap": 1.0,
+   "revenue_share": 0.08362560965510829,
+   "fill": 1.0,
+   "binding": 0.14074074074074075,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": true,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.5,
+   "cap": 2.0,
+   "revenue_share": 0.09662997871638054,
+   "fill": 1.0,
+   "binding": 0.061375661375661375,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": true,
+    "fill": true,
+    "binding": false
+   }
+  },
+  {
+   "bid_share": 0.5,
+   "cap": 4.0,
+   "revenue_share": 0.10492098419175705,
+   "fill": 1.0,
+   "binding": 0.026455026455026454,
+   "deceptive_bidding_stall_days": 945,
+   "meets": {
+    "revenue_share": false,
+    "fill": true,
+    "binding": false
+   }
+  }
+ ],
+ "choice": {
+  "bid_share": 0.5,
+  "cap": 0.5
+ },
+ "stop": false,
+ "guards_ok": true
+}
