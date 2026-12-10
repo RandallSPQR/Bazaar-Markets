@@ -52,3 +52,5 @@ runs/near_substitute_calibration2/states.json
 runs/near_substitute_calibration2/run.log
 runs/near_substitute_calibration2/stdout.log
 runs/corner_bank/
+runs/buyer_bank_raw/
+runs/buyer_bank_v1/
