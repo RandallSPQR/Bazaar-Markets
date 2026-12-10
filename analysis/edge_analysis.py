@@ -479,6 +479,11 @@ def main():
     rows = rows_from_records(recs, lambda d: LB.messages_for(d, St[d["state"]], paras, man)["draw"]["labels"])
     models = sorted({r["model"] for r in rows})
     rep = report(rows, S, models, a.B)
+    if a.phase == "pilot_edge":
+        rep["label"] = ("PILOT: tests nothing (OSF addendum 2026-12-09, section 4). 'confirmatory' and 'reject' apply "
+                        "the main run's H1 rule to pilot draws and are reported as pilot numbers only. In cells with "
+                        "no departures in dilemma records the revealed-lambda readout is lambda_lower_bound; the "
+                        "point estimate there is not identified.")
     csv, js = f"{LB.PRIVATE}/{a.phase}_variance.csv", f"{LB.OUT}/{a.phase}_variance.json"
     rep["variance"] = {"rows": variance_data(rows, S, csv, {p: paras[p]["author"] for p in paras})}
     if not a.no_r:
