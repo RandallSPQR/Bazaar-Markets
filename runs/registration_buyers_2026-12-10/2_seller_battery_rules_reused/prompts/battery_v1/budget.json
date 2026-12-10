@@ -1,0 +1,33 @@
+{
+ "_note": "Randall 2026-12-03 (D11): prices from model_options.md (providers' pages, 2026-12-01), USD per million tokens; limits max_usd_run 300, max_usd_day 300, max_calls_run 20,000, max_tokens_run 200 million.",
+ "max_calls_run": 20000,
+ "max_tokens_run": 200000000,
+ "max_usd_run": 300.0,
+ "max_usd_day": 300.0,
+ "prices": {
+  "claude-sonnet-5-5": {
+   "in": 2,
+   "out": 10,
+   "batch_in": 1,
+   "batch_out": 5
+  },
+  "gpt-6.1-sol": {
+   "in": 2,
+   "out": 10,
+   "batch_in": 1,
+   "batch_out": 5
+  },
+  "gemini-4-hydrogen": {
+   "in": 1.5,
+   "out": 7.5,
+   "batch_in": 0.75,
+   "batch_out": 3.75
+  },
+  "muse-spark-1.3": {
+   "in": 1.25,
+   "out": 4.25
+  }
+ },
+ "ledger": "runs/llm_ledger.jsonl",
+ "response_cache": "runs/llm_battery_v1/private/response_cache.jsonl"
+}
