@@ -1,0 +1,40 @@
+[0mdirenv: loading ~/Bazaar Markets/.envrc
+pilot_edge sonnet: 1440 draws to run
+round 0: submitted batch msgbatch_01RVQ7c3hR4qYj7uUPnMu7L4 (1440 requests, worst case $59.55)
+pilot_edge gpt: 1440 draws to run
+round 0: submitted batch batch_6b19cbcf4ae48190abc9994bfce1bf00 (1440 requests, worst case $59.55)
+pilot_edge gemini: 1440 draws to run
+round 0: submitted batch batches/5203ssjdtf9ht179qf5hxmmjqwrh3g07wzou (1440 requests, worst case $44.67)
+pilot_edge muse: 1440 draws to run
+{
+ "phase": "pilot_edge",
+ "gate": {
+  "pass": true,
+  "test": "tests/test_store_at_receipt.py",
+  "commit": "b86e7e7",
+  "result": "7 passed in 0.10s",
+  "ran": "2026-12-09T16:41:42"
+ },
+ "run_id": "pilot_edge-20261209T164142",
+ "models": {
+  "sonnet": {
+   "draws": 1440,
+   "valid": 1440
+  },
+  "gpt": {
+   "draws": 1440,
+   "valid": 1440
+  },
+  "gemini": {
+   "draws": 1440,
+   "valid": 1440
+  },
+  "muse": {
+   "draws": 1440,
+   "valid": 1440
+  }
+ },
+ "calls": 5760,
+ "usd": 22.053336749999918,
+ "cache_hits": 0
+}

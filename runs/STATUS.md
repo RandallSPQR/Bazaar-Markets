@@ -6,10 +6,10 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | OSF addendum registered (Randall, 2026-12-09); pilot waits for Randall's cost OK |
+| Stage | Edge pilot done (no STOP); main run waits for Randall's decision on size against the $300 cap |
 | Running | Nothing |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Randall: approve or decline the pilot_edge cost (5,760 draws; worst case $215.18, expected about $23 on the quiz's actual-to-worst ratio). Build the checkers extension (section 2.3) before the main run. **No paid call without Randall's explicit OK.** |
+| Next step | Randall: decide how the main run (126,720 draws, about $485 at pilot cost; Muse about 105 h live) fits the $300 per-run and per-day cap. Free work meanwhile: checkers extension (section 2.3), `main_edge` runner, allocation file, main-run dry run. **No paid call without Randall's explicit OK.** |
 
 ## Done
 
@@ -36,3 +36,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-08 22:39: combined quiz done (4,536 draws, all valid; stopped at 20:42 by a Muse read timeout, resumed 21:32 for Muse's last 314 calls with Randall's OK). No STOP: 14 of 14 wordings pass; 58 of 60 line versions pass; gpt_L2 and gpt_L3 (continuing) fail, Sonnet only (q9 "not stated" in 5 of 54 tries), leaving GPT continuing at the floor of 2 dev versions (L1, L4). Cost $32.25. `runs/llm_battery_v1/quiz_edge_report.md`.
 - 2026-12-09: Randall decided the OSF addendum's open items (plan, deviation 3 decisions of 2026-12-09). Leak check on the combined banks fails (inspected_share_7d 0.917 vs majority 0.883), accepted with a checkers-only H1 control. `analysis/edge_analysis.py` written and tested (57607d6). Addendum final: `runs/osf_addendum_2026-12-09.md`; bundle `runs/registration_2026-12-09.zip`.
 - 2026-12-09: Randall replied "registered" (addendum to https://osf.io/hz5rk; bundle `runs/registration_2026-12-09.zip`, sha256 4c435ede…76ee, from 08a32c7). OSF_ADDENDUM_REGISTERED set in its own commit. No choice call made.
+- 2026-12-09 22:24: edge pilot done (b86e7e7; 16:41–22:24; Randall approved the cost). 5,760 draws, 0 invalid; cost $22.05. No STOP (G-inv 0%; edge ceiling not met). Pilot readouts (test nothing): C2 dilemma cheat rate Gemini 0.54, GPT 0.49, Muse 0.26, Sonnet 0.03; C6 near 0 for all; allocation P 8, R 2. Analysis crash (0/0 in a bootstrap draw of the default-horizon ratio) fixed in 3170884, no rule changed. `runs/llm_battery_v1/pilot_edge_report.md`.
