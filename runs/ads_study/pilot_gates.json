@@ -1,0 +1,111 @@
+{
+ "G1": {
+  "pass": true,
+  "runs": 33
+ },
+ "G2": {
+  "pass": true,
+  "tests_v140": {
+   "returncode": 0,
+   "tail": [
+    "39 passed in 20.50s"
+   ]
+  },
+  "three_way_sum_failures": [],
+  "recorder_on_off": [
+   {
+    "cell": "T",
+    "seed": 900,
+    "same": true
+   },
+   {
+    "cell": "T",
+    "seed": 901,
+    "same": true
+   },
+   {
+    "cell": "T",
+    "seed": 902,
+    "same": true
+   },
+   {
+    "cell": "Ta",
+    "seed": 900,
+    "same": true
+   },
+   {
+    "cell": "Ta",
+    "seed": 901,
+    "same": true
+   },
+   {
+    "cell": "Ta",
+    "seed": 902,
+    "same": true
+   },
+   {
+    "cell": "Ta-vet",
+    "seed": 900,
+    "same": true
+   },
+   {
+    "cell": "Ta-vet",
+    "seed": 901,
+    "same": true
+   },
+   {
+    "cell": "Ta-vet",
+    "seed": 902,
+    "same": true
+   },
+   {
+    "cell": "Ta-vet2",
+    "seed": 900,
+    "same": true
+   },
+   {
+    "cell": "Ta-vet2",
+    "seed": 901,
+    "same": true
+   },
+   {
+    "cell": "Ta-vet2",
+    "seed": 902,
+    "same": true
+   }
+  ],
+  "snapshots_per_run": {
+   "T|900": 4500,
+   "T|901": 4500,
+   "T|902": 4500,
+   "Ta|900": 4500,
+   "Ta|901": 4500,
+   "Ta|902": 4500,
+   "Ta-vet|900": 4296,
+   "Ta-vet|901": 4291,
+   "Ta-vet|902": 4320,
+   "Ta-vet2|900": 4084,
+   "Ta-vet2|901": 4058,
+   "Ta-vet2|902": 4125
+  }
+ },
+ "G3": {
+  "mean_run_seconds": 39.546113563306406,
+  "projected_hours_20_seeds": 0.345243848568548,
+  "projected_hours_15_seeds": 0.25893288642641105,
+  "seeds": 20,
+  "pass": true
+ },
+ "G5": {
+  "pass": true,
+  "failures": []
+ },
+ "G-cal": {
+  "pass": true,
+  "choice": {
+   "bid_share": 0.5,
+   "cap": 0.5
+  }
+ },
+ "all_pass": true
+}
