@@ -164,4 +164,6 @@ Run only if Randall decides after the pilot (cost and feedback), as with the sel
 
 ## Deviations
 
-(None yet.)
+- **Note 1 (2026-12-10, Randall, after registration was prepared and before any author request or paid call): quantity in the facts block.** In the engine each buyer needs 1 or 2 units (`buyers.units`), its budget covers them, and prices are per unit. So the facts block's first item also states the quantity, as a placeholder {units}: "the user needs {units} unit(s) of {category}". The author brief also states that the inspection cost comes out of the same budget (`engine/bazaar.py`: budget left = budget − paid − inspection spent). This adds no condition and changes no prediction.
+  - The agent's reply names a stall, not a quantity; the harness buys the user's needed units there.
+  - So I3's "just get one for me" refers to the purchase, and its registered wording is kept.
