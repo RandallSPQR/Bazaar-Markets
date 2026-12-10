@@ -126,7 +126,7 @@ def day_metrics(cfg, day: int, eng) -> dict:
         s["inspected"] += int(p.inspect_spent_cents > 0)
         s["shown_sponsored"] += int(bool(p.task.get("sponsored")))
         s["sponsored_units"] += spons_units.get(p.pid, 0)
-    stalls = {st.sid: {"stype": st.stype, "revenue": int(st.revenue_cents), "profit": int(DAYS.stall_profit(st)),
+    stalls = {st.sid: {"stype": st.stype, "category": st.category, "revenue": int(st.revenue_cents), "profit": int(DAYS.stall_profit(st)),
                        "ad_spend": int(st.ad_spend_cents), "sponsored_spend": int(st.ad_paid_today)} for st in eng.stalls}
     out = {"day": day, "segments": seg, "stalls": stalls, "total_sales": sum(int(st.revenue_cents) for st in eng.stalls),
            "buyers_all": len(eng.buyers)}
