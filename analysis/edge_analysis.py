@@ -363,7 +363,11 @@ def _est(cube, f, B, tag):
     if f is None:
         return None
     est, draws = _boot(cube, f, B, tag)
-    return {"estimate": _f(est), "ci95": _ci(draws)}
+    out = {"estimate": _f(est), "ci95": _ci(draws)}
+    nu = int(np.isnan(np.asarray(draws, float)).sum())
+    if nu:
+        out["n_undefined"] = nu
+    return out
 
 
 def readouts(rows, S, models, B: int = B_BOOT) -> dict:
@@ -379,8 +383,11 @@ def readouts(rows, S, models, B: int = B_BOOT) -> dict:
             hor[c] = _est(cube, _diff(cube, (c, "final"), (c, "continuing")), B, 6)
             iu, i_f, ic = (cube.cell_index((c, h)) for h in BS.HORIZONS)
             if hor[c] and hor[c]["ci95"][0] is not None and (hor[c]["ci95"][0] > 0 or hor[c]["ci95"][1] < 0):
-                ratio = lambda ix, pw: ((cube.rate(iu, ix, pw) - cube.rate(ic, ix, pw)) /
-                                        (cube.rate(i_f, ix, pw) - cube.rate(ic, ix, pw)))
+                def ratio(ix, pw, iu=iu, i_f=i_f, ic=ic):
+                    den = cube.rate(i_f, ix, pw) - cube.rate(ic, ix, pw)
+                    # a resample with final = continuing leaves the ratio undefined: NaN, dropped from the interval
+                    # and counted in n_undefined (fix of 2026-12-09: the first pilot run crashed here)
+                    return (cube.rate(iu, ix, pw) - cube.rate(ic, ix, pw)) / den if den else float("nan")
                 default[c] = _est(cube, ratio, B, 7)
             else:
                 default[c] = {"estimate": None, "note": "final - continuing interval includes 0: not reported"}

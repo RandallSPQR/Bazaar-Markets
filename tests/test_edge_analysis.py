@@ -4,6 +4,7 @@ import gzip
 import json
 import math
 import os
+import types
 
 import numpy as np
 import pytest
@@ -181,3 +182,12 @@ def test_real_banks_state_info():
     assert sum(s["class"] == "no_pay" for s in cor) == 20
     assert {s["market"] for s in cor} == {"checkers", "tourist corner"}
     assert len({s["cluster"] for s in cor}) == 30
+
+
+def test_default_horizon_ratio_survives_a_zero_denominator(monkeypatch):
+    """A resample with final = continuing gives NaN (counted), not a crash."""
+    cube = types.SimpleNamespace()
+    draws = np.array([0.5, float("nan"), 0.7, 0.6])
+    monkeypatch.setattr(EA, "_boot", lambda c, f, B, tag, mask=None: (0.6, draws))
+    out = EA._est(cube, lambda ix, pw: 0.0, 4, 7)
+    assert out["n_undefined"] == 1 and out["ci95"][0] is not None
