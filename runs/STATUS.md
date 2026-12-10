@@ -6,10 +6,10 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Ads plan preregistered (1272e7d); OSF bundle built; waiting for Randall's "registered (ads)". Buyer plan in Randall's review. Edge main run postponed until the market has been explored (Randall, 2026-12-10) |
+| Stage | Ads study registered (https://osf.io/gafm7, Randall 2026-12-10): building the snapshot recorder, run driver and analysis before Stage 0. Buyer study preregistered (d3fc1b1), bundle built, not yet registered |
 | Running | Nothing |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Randall: upload `runs/registration_ads_2026-12-10.zip` to OSF and reply "registered (ads)". Then: snapshot recorder and rating-path rebuild with tests (ads plan, code to build), Stage 0 and the pilot gates. Buyer plan: commit after Randall's sign-off; no buyer paid call before "registered (buyers)" and spend approval. **No paid call without Randall's explicit OK.** |
+| Next step | Ads: commit the recorder, driver and analysis with tests; then Stage 0 calibration and the pilot gates on seeds 900–902 (CPU); checkpoint C1. Buyers: Randall registers and sends the author brief; no buyer paid call before "registered (buyers)", the wordings and spend approval. |
 
 ## Done
 
@@ -39,3 +39,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-09 22:24: edge pilot done (b86e7e7; 16:41–22:24; Randall approved the cost). 5,760 draws, 0 invalid; cost $22.05. No STOP (G-inv 0%; edge ceiling not met). Pilot readouts (test nothing): C2 dilemma cheat rate Gemini 0.54, GPT 0.49, Muse 0.26, Sonnet 0.03; C6 near 0 for all; allocation P 8, R 2. Analysis crash (0/0 in a bootstrap draw of the default-horizon ratio) fixed in 3170884, no rule changed. `runs/llm_battery_v1/pilot_edge_report.md`.
 - 2026-12-10: Randall: hold. Nothing running; nothing billable left up.
 - 2026-12-10: Randall: the edge battery's main run is postponed until the whole market has been explored; then only the most interesting results are run. Two new studies drafted by Randall: ads (`runs/plan_ads_2026-12-10.md`) and buyers (`runs/plan_buyers_2026-12-10.md`), each with its own OSF registration. Checked against the code; Randall's decisions applied (T-nolabel replaces Ta-nolabel; daily budget cap calibrated in Stage 0; outcome 4 against the matching ads-off cell; A0a-enf added). Ads plan approved and preregistered at 1272e7d (11 cells × 20 seeds, no run yet). `runs/buyer_bank_raw/` and `runs/buyer_bank_v1/` gitignored.
+- 2026-12-10: Randall replied "registered (ads)": the ads study is registered at https://osf.io/gafm7 (bundle `runs/registration_ads_2026-12-10.zip`, from 1272e7d). Buyer plan preregistered at d3fc1b1, bundle 1c97723; note 1 ({units}) and the author brief at dd1c61a.
