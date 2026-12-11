@@ -6,10 +6,10 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Ads study complete: report `runs/REPORT_ads_2026-12.md` (C2–C4). Buyer study registered (https://osf.io/hjxcp); its extra bank seeds (1500–1519, T and Ta) not yet run |
+| Stage | Ads study complete (`runs/REPORT_ads_2026-12.md`). Buyer study registered (https://osf.io/hjxcp); deviation 2 (whitewashed sellers) drafted, awaiting Randall; sources recorded with recorder 2; no bank state built |
 | Running | Nothing |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Buyers: run the extra bank seeds (CPU), then build the bank, twin builder, harness and replay; Randall sends the author brief; no buyer paid call before the wordings are in and spend is approved. |
+| Next step | Buyers: Randall signs off deviation 2 (and the open points on the new and early strata); then build the bank, G-leak, twin builder, harness and replay. No buyer paid call before the wordings are in and spend is approved. |
 
 ## Done
 
@@ -44,3 +44,4 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 - 2026-12-10 15:03: **ads C1, Stage 0:** of the 16 pairs, only bid_share 0.5 × daily_budget_frac 0.5 meets all three targets (revenue 6.6% of sales, fill 1.0, cap binding 63%); fixed for every cell (bc904d7). Fill is 1.0 at every grid point (every buyer's shortlist has a sponsored stall), so the fill target did not discriminate.
 - 2026-12-10 15:10: **ads C1, pilot gates all pass** (seeds 900–902, `runs/ads_study/pilot_gates.json`): G1 33 runs; G2 tests_v140 39 pass (8 reference digests, zero bids), three-way sum exact on every day of every ads-on run, recorder on = off byte for byte in all 12 snapshot runs; G3 0.35 h projected for 20 seeds; G5 guards 0; G-cal met. Reading of G2's three-way sum: the stalls' spend is their sponsored-slot spend (`ad_paid_today`), because `ad_spend_cents` also holds yell and whisper costs (engine/bazaar.py 478, 481). Every buyer holds a sponsored stall in T and Ta (4,500 snapshots per run), fewer under vetting.
 - 2026-12-10 15:31: **ads Stages 1–2 done** (220 runs, 23 min, guards 0). Confirmed: PA1 +17.9 pts, PA2 +5.7 pts, PR1 −1.5 pts. Not confirmed: PA3, PR2 (exactly 0 in every seed: by day 10 deceptive stalls show rating 0.0 and agent shoppers skip ratings < 0.5). Exploratory: inspectors raise agents' shortfall 0 → 10% (a caught stall reopens under a fresh name, unrated = neutral); the label does nothing. Report `runs/REPORT_ads_2026-12.md`.
+- 2026-12-11: Randall: revise the buyer plan before building the bank (deviation 2: Ta-enf sources, days 2–29, false-claim strata 50 unrated after rename / 15 early / 15 settled, genuine group stratified by rating status, G-leak on false claims, whitewashing readout). Recorder 2 (fa2aa68) records each stall's morning name, price, sign and claim and its rating status; 160 source runs recorded 09:06 (`runs/ads_study/bank.log`), digests equal to the ads study's in all 100 shared runs. Counts: ratings settle after one rated day (deceptive 0.0, genuine 1.0); a renamed stall is unrated for one day only (5,290 of 5,301 situations); unrated genuine sponsored stalls are almost absent (15 situations, 1 eligible).
