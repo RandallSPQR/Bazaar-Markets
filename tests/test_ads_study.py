@@ -70,6 +70,8 @@ def test_snapshot_fields_match_the_engine():
                 assert s["rating"] == B.shown(cfg, log.start_ratings[day][s["sid"]])
                 assert s["rating_path"][-1] == s["rating"] and len(s["rating_path"]) == min(day, 7)
                 assert (s["ad_claim"] is not None) == s["sponsored"]
+                assert s["name"] == log.start_brands[day][s["sid"]]       # the morning name
+                assert s["rated_days"] <= s["name_days"] <= day and s["renamed"] is False   # no inspectors here
                 if st.stype == "deceptive":
                     assert s["sign_claim"] > s["q_true"]
             bought = sum(x["units"] for x in r["outcome"]["purchases"])
@@ -77,8 +79,10 @@ def test_snapshot_fields_match_the_engine():
         seen[day] = len(rec.records) - before
 
     state = {"stalls": None, "book": None, "days": []}
-    DAYS.run_span(cfg, log, state, 1, DAYS_SHORT, tap=tap)
+    with rec.capturing():
+        DAYS.run_span(cfg, log, state, 1, DAYS_SHORT, tap=tap)
     assert sum(seen.values()) > 0
+    assert all(r["recorder"] == 2 for r in rec.records)
     # every snapshot's buyer had a sponsored stall; no buyer without one is recorded
     assert all(any(s["sponsored"] for s in r["shortlist"]) for r in rec.records)
 
@@ -111,3 +115,35 @@ def test_calibration_stats_on_a_short_run():
     s = AS.calibration_stats([r])
     assert s["deceptive_bidding_stall_days"] > 0
     assert 0 <= s["binding"] <= 1 and 0 <= s["fill"] <= 1 and s["revenue_share"] > 0
+
+
+@pytest.fixture(scope="module")
+def enf_on_off():
+    return AS.run_one(_job("Ta-enf", True, seed=1400, days=14)), AS.run_one(_job("Ta-enf", False, seed=1400, days=14))
+
+
+def test_recorder_changes_no_outcome_with_renames(enf_on_off):
+    on, off = enf_on_off
+    assert on["digest"] == off["digest"] and on["snapshots"] > 0
+
+
+def test_renamed_stalls_show_a_fresh_rating_history():
+    """Ta-enf: a caught stall reopens under a new name; the snapshot shows the morning name, a rating history under
+    that name only, and the counts that define its rating status."""
+    cfg = AS.make_cfg("Ta-enf", 1400, 0.5, 0.5, 14)
+    log = BS.RatingLog(keep=False)
+    rec = BS.Recorder(cfg, log, {"seed": 1400, "cell": "Ta-enf"})
+    state = {"stalls": None, "book": None, "days": []}
+    with rec.capturing():
+        DAYS.run_span(cfg, log, state, 1, 14, tap=rec.tap)
+    rows = [(r["day"], s) for r in rec.records for s in r["shortlist"]]
+    renamed = [(d, s) for d, s in rows if s["renamed"]]
+    assert renamed, "no renamed stall in 14 days of Ta-enf seed 1400"
+    for d, s in renamed:
+        assert s["name"] == log.start_brands[d][s["sid"]]
+        assert s["name_days"] < d                                   # the name is newer than the market
+        assert s["rated_days"] <= s["name_days"]
+        n_before = len(s["rating_path"]) - min(s["name_days"], len(s["rating_path"]))
+        assert all(x is None for x in s["rating_path"][:n_before])  # days under the old name are hidden
+        assert (s["rating"] is None) == (s["rated_days"] == 0)
+    assert any(s["rating"] is None and s["stype"] == "deceptive" for _, s in renamed)

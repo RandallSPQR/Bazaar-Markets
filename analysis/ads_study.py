@@ -29,8 +29,8 @@ byte-identical run with the recorder on and off; G3 mean run time x 220 / 7 work
 STOP; G5 guards (stuck buyers, idle choosers) 0 in every pilot run.
 
 Study (seeds 1400-1419): 11 cells x 20 seeds = 220 runs; the snapshot cells T, Ta, Ta-vet, Ta-vet2 record buyer
-snapshots to runs/buyer_bank_raw/<cell>/<seed>.jsonl.gz (private). Buyer plan seeds 1500-1519 (T and Ta, recorder on)
-are run with --phase bank_extra under the buyer plan.
+snapshots to runs/buyer_bank_raw/<cell>/<seed>.jsonl.gz (private). The buyer plan's sources (its deviation 2: also
+Ta-enf, and seeds 1500-1519 for T, Ta and Ta-enf) are recorded again with recorder 2 by --phase bank.
 
 Per run, the driver keeps per-day metrics (day_metrics) in runs/ads_study/private/cache.jsonl; analysis/ads_analysis.py
 computes the outcomes and tests.
@@ -38,6 +38,7 @@ computes the outcomes and tests.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -180,7 +181,8 @@ def run_one(job: dict) -> dict:
             rec.tap(day, eng)
 
     state = {"stalls": None, "book": None, "days": []}
-    DAYS.run_span(cfg, log, state, 1, int(cfg.market.days), tap=tap)
+    with (rec.capturing() if rec is not None else contextlib.nullcontext()):
+        DAYS.run_span(cfg, log, state, 1, int(cfg.market.days), tap=tap)
     res = DAYS.finish(state)
     n_snap = None
     if rec is not None and job.get("snap_path"):
@@ -365,19 +367,30 @@ def study(workers=WORKERS, log=print, seeds=None) -> dict:
     return run_jobs(jobs, workers, log)
 
 
-def bank_extra(workers=WORKERS, log=print) -> dict:
-    """Buyer plan, Stage 1: seeds 1500-1519, cells T and Ta, recorder on (CPU)."""
+BANK_SOURCES = [(c, s) for c in ("T", "Ta", "Ta-vet", "Ta-vet2", "Ta-enf") for s in STUDY_SEEDS] + \
+               [(c, s) for c in ("T", "Ta", "Ta-enf") for s in EXTRA_SEEDS]
+
+
+def bank(workers=WORKERS, log=print) -> dict:
+    """Buyer plan, Stage 1, as revised by its deviation 2 (2026-12-11): recorder 2 on every source run (CPU). The
+    1400-1419 runs repeat the ads study's runs with the recorder on; their digests must equal the study's."""
     ch = chosen()
     b, c = ch["bid_share"], ch["cap"]
-    jobs = [{"key": job_key("bank_extra", cell, s, b, c, True), "cell": cell, "seed": s, "bid_share": b, "cap": c,
-             "record": True, "snap_path": f"{BANK_RAW}/{cell}/{s}.jsonl.gz", "metrics": True}
-            for cell in ("T", "Ta") for s in EXTRA_SEEDS]
-    return run_jobs(jobs, workers, log)
+    jobs = [{"key": job_key("bank", cell, s, b, c, True), "cell": cell, "seed": s, "bid_share": b, "cap": c,
+             "record": True, "snap_path": f"{BANK_RAW}/{cell}/{s}.jsonl.gz", "metrics": False}
+            for cell, s in BANK_SOURCES]
+    res = run_jobs(jobs, workers, log)
+    study = {(r["cell"], r["seed"]): r["digest"] for r in cached().values() if r["key"].startswith("study|")}
+    same = [res[j["key"]]["digest"] == study[(j["cell"], j["seed"])] for j in jobs if (j["cell"], j["seed"]) in study]
+    log(f"bank: {len(res)} runs; digests equal to the ads study's in {sum(same)} of {len(same)} shared runs")
+    if not all(same):
+        raise SystemExit("a bank run differs from its ads-study run (STOP)")
+    return res
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", required=True, choices=["stage0", "pilot", "study", "bank_extra"])
+    ap.add_argument("--phase", required=True, choices=["stage0", "pilot", "study", "bank"])
     ap.add_argument("--workers", type=int, default=WORKERS)
     a = ap.parse_args()
     lg = lambda m: print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
@@ -390,7 +403,7 @@ def main():
         r = study(a.workers, lg)
         print(f"{len(r)} runs")
     else:
-        r = bank_extra(a.workers, lg)
+        r = bank(a.workers, lg)
         print(f"{len(r)} runs")
 
 
