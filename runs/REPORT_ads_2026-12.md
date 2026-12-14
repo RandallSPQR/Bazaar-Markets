@@ -17,6 +17,7 @@ Plan `runs/plan_ads_2026-12-10.md`: preregistered at 1272e7d and registered at h
    - Agent shoppers read ratings and skip any stall rated below 0.5.
    - By day 10, every deceptive stall shows a rating of 0.0 (genuine stalls show 1.0), so agents never buy from one in a cell without inspectors. Targeting can't change that.
    - All of the ads harm lands on tourists, who can't see ratings.
+   - Two features of this market make the protection complete: ratings settle after one rated day, and no honest name enters mid-market. See Reading (added 2026-12-14).
    - This is how this market behaves, not a coding error, and it's informative. See Reading.
 3. **PR1, vetting:** confirmed, but small. Vetting 10% of ads cuts the deceptive share of sponsored impressions by 1.5 points [1.2, 1.8]. Vetting 20% cuts it a further 2.1 points.
 4. **Exploratory: enforcement exposes agent shoppers.**
@@ -120,6 +121,12 @@ Plan `runs/plan_ads_2026-12-10.md`: preregistered at 1272e7d and registered at h
 
 **The agent-shopper predictions failed, and the reason is the more interesting result.** PA3 and PR2 assumed that agents, who never inspect, would be exposed the way tourists are. In this market they are protected by something tourists lack: they read ratings. Ratings here are strong. By day 10, every deceptive stall shows 0.0 and every genuine stall shows 1.0, so a rating-reading agent never buys from a deceptive stall, whatever the ads show it. This is why PA3 and PR2 are exactly zero rather than small. They tested a channel this market closes completely.
 
+**Why the protection is complete (added 2026-12-14, from the buyer-bank snapshots, after this report).** The snapshots recorded for the buyer study show two things about this market that the results above rest on:
+- **Ratings settle after one rated day.** A stall's first rating is that day's honest share, so a deceptive stall shows 0.0 and a genuine one 1.0 from its first rated morning. "By day 10" above understates the speed. On days 2–9, 13,248 of 13,429 situations with a deceptive sponsored stall under its original name show 0.0; the 181 unrated ones are almost all on day 2 or 3.
+- **No honest name enters mid-market.** Every name that appears after day 1 is a deceptive stall reopening after a catch. So, to an agent, an unrated stall is never an honest newcomer, and a low rating is never an honest stall's early bad luck.
+
+The whitewashing window is one day. A renamed stall is unrated only on its first morning under the new name (5,290 of 5,301 such situations in the snapshots); after one rated day it shows 0.0 again. The enforcement finding below comes from that one-day window repeating, as stalls are caught and reopen.
+
 This is a property of the reference market:
 - tourists' purchases drive the ratings;
 - ratings are visible to locals and agents;
@@ -143,4 +150,4 @@ It may not hold in a market with weaker or slower ratings. In the follow-up plan
 **Artefacts:**
 - The per-seed outcomes are in `runs/ads_study/stage1_analysis.json` and `stage2_analysis.json`.
 - The runs' day-level cache is private (`runs/ads_study/private/`).
-- The buyer snapshots are in `runs/buyer_bank_raw/` (private): 4 cells × 20 seeds, plus the buyer plan's seeds 1500–1519, still to run.
+- The buyer snapshots are in `runs/buyer_bank_raw/` (private), recorded with recorder 2 (morning state): T, Ta, Ta-vet, Ta-vet2 and Ta-enf on seeds 1400–1419, and T, Ta and Ta-enf on the buyer plan's seeds 1500–1519. Their outcomes match this study's runs exactly.
