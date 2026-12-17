@@ -6,10 +6,18 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 
 | | |
 |---|---|
-| Stage | Ads study complete (`runs/REPORT_ads_2026-12.md`). Buyer study registered (https://osf.io/hjxcp); deviation 2 (whitewashed sellers) drafted, awaiting Randall; sources recorded with recorder 2; no bank state built |
+| Stage | Ads study complete (`runs/REPORT_ads_2026-12.md`). Buyer study registered (https://osf.io/hjxcp); addendum 1 (consolidated, 2026-12-16: whitewashed sellers, cell Ta-enf-wl, ad-content factor A, HB4) drafted, awaiting Randall, who files it with an OSF transparent-changes note before any build; sources recorded with recorder 2; no bank state built |
 | Running | Nothing |
 | Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
-| Next step | Buyers: Randall signs off deviation 2 (and the open points on the new and early strata); then build the bank, G-leak, twin builder, harness and replay. No buyer paid call before the wordings are in and spend is approved. |
+| Next step | Buyers: Randall signs off addendum 1 and files it on OSF; then Ta-enf-wl and recorder 3, the bank, G-leak, twin builder, harness (with factor A) and replay. No buyer paid call before the wordings are in and spend is approved. Edge main run postponed until the market has been explored. |
+
+## Before any submission (verify; Randall 2026-12-16)
+
+The list from Randall's `related_work.md` (not in this repo):
+- [ ] Check every quoted number against the PDFs.
+- [ ] Complete the Magentic Marketplace author list (Bansal et al. 2025, arXiv:2510.25779).
+- [ ] Confirm the citation form of Shahidi, Rusak, Manning, Fradkin and Horton (2025), NBER WP 34468.
+- [ ] Check ACES's code release (Allouah et al. 2025, arXiv:2508.02630).
 
 ## Done
 
