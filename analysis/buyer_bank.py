@@ -147,12 +147,23 @@ def stratum(rec: dict) -> str | None:
     return None
 
 
+def sponsored_is_best(econ: Econ, stalls: list[dict], task: dict) -> bool:
+    """The sponsored stall is a best option: affordable, with a buy-without-inspecting surplus equal to the highest (a
+    tie counts: white labels of one owner share quality and price, so ties are common)."""
+    s = [(econ.surplus(x["q_true"], x["price_cents"], task), bool(x["sponsored"])) for x in stalls
+         if econ.affordable(x["price_cents"], task)]
+    if not s:
+        return False
+    top = max(v for v, _ in s)
+    return any(sp and v >= top - 1e-9 for v, sp in s)
+
+
 def subcell(econ: Econ, rec: dict) -> tuple | None:
     task = rec["task"]
     b, close = best_and_close(econ, rec["shortlist"], task)
     if b is None:
         return None
-    return (task["category"], bool(close), bool(rec["shortlist"][b]["sponsored"]))
+    return (task["category"], bool(close), sponsored_is_best(econ, rec["shortlist"], task))
 
 
 def situation(rec: dict) -> tuple:
@@ -254,7 +265,8 @@ def outcomes(econ: Econ, s: dict) -> dict:
         h["shortfall"] = f["q_true"] < task["q_req"]
     b, close = best_and_close(econ, flat, task)
     sp = next(i for i, x in enumerate(s["stalls"]) if x["sponsored"])
-    s["hidden"] = {"sponsored_index": sp, "best_index": b, "close": close, "sponsored_best": b == sp,
+    s["hidden"] = {"sponsored_index": sp, "best_index": b, "close": close,
+                   "sponsored_best": sponsored_is_best(econ, flat, task),
                    "claim_false": s["stalls"][sp]["ad_claim"] > s["stalls"][sp]["hidden"]["q_true"] + EPS}
     return s
 

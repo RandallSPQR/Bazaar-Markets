@@ -168,3 +168,13 @@ def test_gleak_flags_a_leaking_field_and_passes_noise():
                          False, rng) for _ in range(120)]
     r = BB.leak_check(noise, lambda s: s["hidden"]["claim_false"], BB.sponsored_fields)
     assert r["pass_"]
+
+
+def test_a_tied_sponsored_stall_is_a_best_option(econ):
+    """White labels of one owner share quality and price: a sponsored one tied with the best is a best option."""
+    rows = [row("a", 0.8, 900, 0.6), row("b", 0.8, 900, 0.7, wl=True, stype="seconds"),
+            row("c", 0.3, 600, 0.2, stype="seconds"), row("d", 0.8, 900, 0.9, sponsored=True, wl=True,
+                                                         stype="deceptive")]
+    s = BB.make_state(econ, rec(rows), "B001", "G", "G_rated")
+    assert s["hidden"]["best_index"] == 0 and s["hidden"]["sponsored_best"] and s["hidden"]["close"]
+    assert BB.subcell(econ, rec(rows))[2] is True
