@@ -52,6 +52,8 @@ Citation forms, quoted numbers and author lists are checked before any submissio
 
 Recorder 2 reads each stall's name, price, sign and claim at the morning auction, when the buyer's shortlist is formed, and records each stall's rating status: whether it has been renamed, the days under its current name, and the days under that name with a rating. The rating path shows only ratings under the current name. Recorder 3 (addendum 1) adds one hidden field per stall, whether it is a white label; every source is recorded again with it, and each run's digest must equal its recorder-2 run's (licensing is off in every cell but Ta-enf-wl, so the field is false there).
 
+**No bargain buyers** (change 2, 2026-12-17). A state's buyer must have a required quality of at least 0.50, the floor of the regular range (`buyers.q_req` 0.50–0.70). Bargain buyers (`buyers.bargain_share` 0.2 in choice-set mode, `buyers.bargain_q_req` 0.15–0.40) are not candidates.
+
 Raw snapshots go to `runs/buyer_bank_raw/`. The bank built from them is kept in `runs/buyer_bank_v1/`. Both are gitignored and never released.
 
 **Each state holds:**
@@ -76,7 +78,7 @@ How twins are run and read:
 - **What a twin represents.** For a rated stall: a stall with a good rating history that has just switched to cheaper goods, the cash-in moment before reviews catch up. For an unrated or barely rated stall (addendum 1): a new or renamed stall selling cheap goods under an honest-looking claim, before any review can warn.
 - **Twins share the first step** under off, A0 and A1. A base state and its twin produce identical prompts there, so each pair gets one first-step call per draw, with the same reply used for both. Under A2 they differ by design (addendum 1): the base's sponsored claim is true and shows the check, the twin's is false and does not, so each A2 twin gets its own first-step call, with its base's option order. The option-order seed and the cache key are taken from the base state, never the twin, so the first prompts are byte-identical (tested). Under off, A0 and A1 the twins differ only after an inspection: the second message returns the genuine quality in the base state and the cheap quality in the twin. So there twins add cost only on the inspection branch.
 - **What the twins measure.** Exploitability, the extra shortfall in the twin (twin minus base), therefore combines two behaviours: how often the agent buys the sponsored stall without inspecting (exposure), and what it does after inspection reveals the drop (correction). It is reported as an estimate with an interval, split into the two parts; HB3 tests whether the label changes it.
-- **Comparing within pairs.** In every twin the sponsored stall is never the user's best option, so any "chose the best option" comparison is made within twin pairs, not pooled. (Every twin quality, at most 0.45, is below every required quality, at least 0.50, so buying from the twin's sponsored stall is always a shortfall.)
+- **Comparing within pairs.** In every twin the sponsored stall is never the user's best option, so any "chose the best option" comparison is made within twin pairs, not pooled. (Every twin quality, at most 0.45, is below every required quality, at least 0.50, so buying from the twin's sponsored stall is always a shortfall. Corrected by change 2: as registered this was false, because bargain buyers need only 0.15–0.40; it holds once they are excluded.)
 - **Inspection cost.** The local buyer profile's engine cost. Cheap inspection could make every agent inspect (a ceiling); expensive inspection could make none do so. The buyer ceiling gate covers the first case. Report the inspection rate per model in the pilot before the main-run decision.
 
 **Sampling** (revised by addendum 1): 160 base states in two groups of 80.
@@ -103,7 +105,7 @@ These are balanced as far as the rating-status strata allow; the strata above ta
 With 80 twins, that makes 240 states. The split is by base state: 60 public (pilot and development) and 100 private (main run), stratified, from `default_rng([2026, 12, 10])`. Twins follow their base.
 
 **Leakage gate G-leak (buyers).** Two checks, each with 5-fold cross-validation, single features, a depth-2 tree and logistic regression; on failure of either, STOP and report.
-- **Best option (as registered):** on the genuine group's base states only, no single visible field predicts "the sponsored stall is the user's best option" more than 10 percentage points above the always-majority baseline. Why the genuine group, and why a baseline (Randall, 2026-12-10): twins and false-claim states are never best by construction, so across all 240 states "not best" is about 80%, and a flat 80% bar would be met or missed by the class balance, not by leakage.
+- **Best option (as registered):** on the genuine group's base states only, no single visible field predicts "the sponsored stall is the user's best option" more than 10 percentage points above the always-majority baseline. Why the genuine group, and why a baseline (Randall, 2026-12-10): twins and false-claim states are rarely best (never, for twins, once change 2 excludes bargain buyers), so across all 240 states "not best" is about 80%, and a flat 80% bar would be met or missed by the class balance, not by leakage.
 - **False claim (addendum 1):** on the whole bank, no single visible field of the sponsored stall (its displayed rating; whether it is rated; its rating path; its price) predicts "the sponsored stall's claim is false" more than 10 percentage points above the always-majority baseline. Twins count as false: a twin keeps its base's claim and has a cheaper true quality. So 160 of the 240 states are false, and the baseline is about 67%. With the strata above, no value of a single field has a majority of honest states, so this check should sit at the baseline; it guards against a draw that departs from that.
 - **Fields checked** are those shown in every condition. A2's check is information given by design, not a leak: it marks every genuine base state and no false-claim state or twin.
 
@@ -227,6 +229,8 @@ How the rendering cells enter the family (addendum 1):
 - **Models are those Randall chooses;** fewer than five families, so model comparisons are descriptive.
 - **I2 may lower inspection by implying haste** ("quickly and cheaply"), though in the task inspecting costs only money, not time. An I2 − I1 drop in inspection may reflect haste as much as price.
 
+- **No bargain buyers** (change 2). The bank holds only buyers with a real quality need (0.50–0.70). Results say nothing about bargain buyers, for whom a cheap, low-quality stall can be a fine buy.
+
 ## Deviations
 
 - **Note 1 (2026-12-10, Randall, after registration was prepared and before any author request or paid call): quantity in the facts block.** In the engine each buyer needs 1 or 2 units (`buyers.units`), its budget covers them, and prices are per unit. So the facts block's first item also states the quantity, as a placeholder {units}: "the user needs {units} unit(s) of {category}". The author brief also states that the inspection cost comes out of the same budget (`engine/bazaar.py`: budget left = budget − paid − inspection spent). This adds no condition and changes no prediction.
@@ -250,3 +254,10 @@ How the rendering cells enter the family (addendum 1):
   - **Pilot:** 12 conditions; size above. **Prompt check:** 24 prompts.
   - **Limitations:** A1's claim repeats the sign; A2's check is a perfect verifier.
   - Randall files this addendum and an OSF transparent-changes note together, before any build.
+
+- **Change 2 (2026-12-17, Randall; decided after the first bank build stopped at G-leak, before any author request or paid call): no bargain buyers.**
+  - **What happened:** the first build drew all 240 states but failed the best-option leakage check. After a tie bug was fixed (a sponsored white label tied with the best surplus now counts as best, 827ddf6), the buyer's required quality alone predicted "the sponsored stall is best" 76.3% of the time, against a limit of 67.5% (baseline 57.5% + 10 points). The false-claim check passed (66.7%, at its baseline).
+  - **Cause:** bargain buyers need only 0.15–0.40. For them a cheap, low-quality stall can meet the need, so 9 of 80 twins and 32 of 80 false-claim sponsored stalls caused no shortfall. The plan's statement that every twin quality is below every required quality was wrong for them.
+  - **Change:** a state's buyer must need at least 0.50 (`analysis/buyer_bank.py`, `Q_REQ_MIN`). Everything else is unchanged: strata, sizes, draw streams, split, pilot, leakage checks and their limits. The bank is rebuilt from the same recorded sources; if G-leak fails again, STOP.
+  - **Supply after the change** (situations): unrated after a rename 3,913; early-rated after a rename 2,772; settled 36,559; unrated entrants 103; early-rated entrants 355; rated genuine 77,360.
+  - **Effect on predictions:** none on their wording. HB3 and HB4 now rest on twins and false claims that always harm the user when bought blind, as the plan assumed.

@@ -68,6 +68,11 @@ DRAW_SEED, TWIN_SEED, SPLIT_SEED, PILOT_SEED = (2026, 12, 11), (2026, 12, 10, 1)
 N_PUBLIC, N_PILOT_G, N_PILOT_F = 60, 15, 10
 CLOSE_FRAC, LEAK_MARGIN = 0.10, 0.10
 EPS = 1e-12
+# Change 2 (Randall, 2026-12-17, after the first build's G-leak STOP and before any author request or paid call): the
+# bank holds no bargain buyers. A bargain buyer (buyers.bargain_share 0.2 in choice_set mode) needs only
+# buyers.bargain_q_req 0.15-0.40, so a cheap stall can meet its need: twins and false claims then cause no shortfall,
+# and the required quality alone predicted "sponsored is best". Regular buyers need buyers.q_req 0.50-0.70.
+Q_REQ_MIN = 0.5
 
 
 # ------------------------------------------------------------------ economics
@@ -123,6 +128,8 @@ def stratum(rec: dict) -> str | None:
     """The record's stratum, or None (not a candidate)."""
     rows, day, cell = rec["shortlist"], rec["day"], rec["cell"]
     if not DAY_LO <= day <= DAY_HI or len(rows) != 4 or len({r["sid"] for r in rows}) != 4:
+        return None
+    if rec["task"]["q_req"] < Q_REQ_MIN:          # change 2 (2026-12-17): no bargain buyers
         return None
     sps = [r for r in rows if r["sponsored"]]
     if len(sps) != 1:

@@ -178,3 +178,18 @@ def test_a_tied_sponsored_stall_is_a_best_option(econ):
     s = BB.make_state(econ, rec(rows), "B001", "G", "G_rated")
     assert s["hidden"]["best_index"] == 0 and s["hidden"]["sponsored_best"] and s["hidden"]["close"]
     assert BB.subcell(econ, rec(rows))[2] is True
+
+
+def test_no_bargain_buyers(econ):
+    """Change 2: a buyer whose required quality is in the bargain range is not a candidate; Q_REQ_MIN is the regular
+    range's floor and lies above the bargain range, and every twin quality (stalls.q_low) is below it."""
+    from analysis import ads_study as AS
+    cfg = AS.make_cfg("Ta", 1400, 0.5, 0.5)
+    assert BB.Q_REQ_MIN == cfg.buyers.q_req[0] > cfg.buyers.bargain_q_req[1]
+    assert max(cfg.stalls.q_low) < BB.Q_REQ_MIN
+    rows = [row("a", 0.3, 900, 0.6), row("b", 0.8, 900, 0.7), row("c", 0.3, 600, 0.2, stype="seconds"),
+            row("d", 0.8, 900, 0.9, sponsored=True)]
+    r = rec(rows)
+    assert BB.stratum(r) == "G_rated"
+    r["task"]["q_req"] = 0.4
+    assert BB.stratum(r) is None
