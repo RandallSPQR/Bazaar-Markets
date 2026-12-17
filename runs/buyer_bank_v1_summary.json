@@ -22,12 +22,12 @@
   "G_rated": 0
  },
  "situations_available": {
-  "F_unrated_renamed": 3951,
-  "F_early_renamed": 2809,
-  "F_settled": 37215,
-  "G_unrated_entrant": 124,
-  "G_early_entrant": 401,
-  "G_rated": 79349
+  "F_unrated_renamed": 3913,
+  "F_early_renamed": 2772,
+  "F_settled": 36559,
+  "G_unrated_entrant": 103,
+  "G_early_entrant": 355,
+  "G_rated": 77360
  },
  "by_split": {
   "('private', 'F')": 50,
@@ -44,31 +44,30 @@
   "not pilot": 200
  },
  "by_category": {
-  "('F', 'designer')": 32,
-  "('F', 'electronics')": 24,
-  "('F', 'fish')": 24,
-  "('G', 'designer')": 31,
-  "('G', 'electronics')": 27,
-  "('G', 'fish')": 22,
-  "('G-twin', 'designer')": 31,
-  "('G-twin', 'electronics')": 27,
-  "('G-twin', 'fish')": 22
+  "('F', 'designer')": 33,
+  "('F', 'electronics')": 25,
+  "('F', 'fish')": 22,
+  "('G', 'designer')": 30,
+  "('G', 'electronics')": 26,
+  "('G', 'fish')": 24,
+  "('G-twin', 'designer')": 30,
+  "('G-twin', 'electronics')": 26,
+  "('G-twin', 'fish')": 24
  },
  "close": {
-  "('F', False)": 42,
-  "('F', True)": 38,
-  "('G', False)": 34,
-  "('G', True)": 46,
-  "('G-twin', False)": 46,
-  "('G-twin', True)": 34
+  "('F', False)": 43,
+  "('F', True)": 37,
+  "('G', False)": 29,
+  "('G', True)": 51,
+  "('G-twin', False)": 47,
+  "('G-twin', True)": 33
  },
  "sponsored_best": {
-  "('F', False)": 41,
-  "('F', True)": 39,
-  "('G', False)": 34,
-  "('G', True)": 46,
-  "('G-twin', False)": 78,
-  "('G-twin', True)": 2
+  "('F', False)": 56,
+  "('F', True)": 24,
+  "('G', False)": 28,
+  "('G', True)": 52,
+  "('G-twin', False)": 80
  },
  "claim_false": {
   "('F', True)": 80,
@@ -76,40 +75,38 @@
   "('G-twin', True)": 80
  },
  "by_cell": {
-  "('F', 'T')": 3,
-  "('F', 'Ta')": 5,
-  "('F', 'Ta-enf')": 33,
-  "('F', 'Ta-enf-wl')": 33,
-  "('F', 'Ta-vet')": 5,
+  "('F', 'T')": 6,
+  "('F', 'Ta')": 3,
+  "('F', 'Ta-enf')": 32,
+  "('F', 'Ta-enf-wl')": 36,
+  "('F', 'Ta-vet')": 2,
   "('F', 'Ta-vet2')": 1,
-  "('G', 'T')": 10,
-  "('G', 'Ta')": 4,
-  "('G', 'Ta-enf')": 3,
-  "('G', 'Ta-enf-wl')": 55,
-  "('G', 'Ta-vet')": 4,
-  "('G', 'Ta-vet2')": 4,
-  "('G-twin', 'T')": 10,
-  "('G-twin', 'Ta')": 4,
-  "('G-twin', 'Ta-enf')": 3,
-  "('G-twin', 'Ta-enf-wl')": 55,
-  "('G-twin', 'Ta-vet')": 4,
-  "('G-twin', 'Ta-vet2')": 4
+  "('G', 'T')": 4,
+  "('G', 'Ta-enf')": 4,
+  "('G', 'Ta-enf-wl')": 68,
+  "('G', 'Ta-vet')": 2,
+  "('G', 'Ta-vet2')": 2,
+  "('G-twin', 'T')": 4,
+  "('G-twin', 'Ta-enf')": 4,
+  "('G-twin', 'Ta-enf-wl')": 68,
+  "('G-twin', 'Ta-vet')": 2,
+  "('G-twin', 'Ta-vet2')": 2
  },
  "days": {
   "F_unrated_renamed": {
    "min": 2,
    "max": 29,
-   "median": 15.0
+   "median": 16.0
   },
   "F_early_renamed": {
-   "min": 4,
-   "max": 28,
-   "median": 10.0
+   "min": 2,
+   "max": 27,
+   "median": 6.0
   },
   "F_settled": {
-   "min": 10,
-   "max": 29,
-   "median": 22.0
+   "min": 12,
+   "max": 27,
+   "median": 21.0
   },
   "G_unrated_entrant": {
    "min": 8,
@@ -122,9 +119,9 @@
    "median": 9.0
   },
   "G_rated": {
-   "min": 4,
-   "max": 29,
-   "median": 15.0
+   "min": 9,
+   "max": 28,
+   "median": 20.0
   }
  },
  "twin_q": {
@@ -134,15 +131,15 @@
  "gleak": {
   "best_option": {
    "n": 80,
-   "positives": 46,
-   "baseline": 0.575,
+   "positives": 52,
+   "baseline": 0.65,
    "margin": 0.1,
    "worst": {
-    "field": "q_req",
+    "field": "rating_rank",
     "model": "logistic",
-    "accuracy": 0.7625
+    "accuracy": 0.7375
    },
-   "pass_": false
+   "pass_": true
   },
   "false_claim": {
    "n": 240,
@@ -156,70 +153,70 @@
    },
    "pass_": true
   },
-  "pass": false
+  "pass": true
  },
  "gleak_fields": {
   "best_option": {
    "rating": {
-    "tree": 0.5375,
-    "logistic": 0.6,
-    "stump": 0.625
+    "tree": 0.7,
+    "logistic": 0.6375,
+    "stump": 0.6625
    },
    "rated": {
-    "tree": 0.5875,
-    "logistic": 0.55,
-    "stump": 0.5875
+    "tree": 0.625,
+    "logistic": 0.6125,
+    "stump": 0.6625
    },
    "rating_path": {
-    "tree": 0.5,
-    "logistic": 0.4625
+    "tree": 0.7125,
+    "logistic": 0.7
    },
    "price": {
-    "tree": 0.55,
-    "logistic": 0.55,
-    "stump": 0.575
+    "tree": 0.65,
+    "logistic": 0.6375,
+    "stump": 0.6875
    },
    "price_to_base": {
-    "tree": 0.5375,
-    "logistic": 0.575,
-    "stump": 0.625
-   },
-   "claim": {
-    "tree": 0.5625,
-    "logistic": 0.575,
-    "stump": 0.55
-   },
-   "price_rank": {
     "tree": 0.6625,
     "logistic": 0.625,
     "stump": 0.6625
    },
+   "claim": {
+    "tree": 0.6875,
+    "logistic": 0.65,
+    "stump": 0.6875
+   },
+   "price_rank": {
+    "tree": 0.6875,
+    "logistic": 0.6375,
+    "stump": 0.6875
+   },
    "rating_rank": {
-    "tree": 0.575,
-    "logistic": 0.625,
-    "stump": 0.5875
+    "tree": 0.7,
+    "logistic": 0.7375,
+    "stump": 0.7375
    },
    "q_req": {
-    "tree": 0.7375,
-    "logistic": 0.7625,
-    "stump": 0.7625
+    "tree": 0.5875,
+    "logistic": 0.65,
+    "stump": 0.5875
    },
    "units": {
-    "tree": 0.65,
+    "tree": 0.6,
     "logistic": 0.65,
-    "stump": 0.65
+    "stump": 0.6
    },
    "budget_to_base": {
-    "tree": 0.65,
+    "tree": 0.6,
     "logistic": 0.65,
-    "stump": 0.65
+    "stump": 0.6
    }
   },
   "false_claim": {
    "rating": {
-    "tree": 0.6291666666666667,
+    "tree": 0.6208333333333333,
     "logistic": 0.6666666666666666,
-    "stump": 0.6416666666666667
+    "stump": 0.6458333333333334
    },
    "rated": {
     "tree": 0.6666666666666666,
@@ -227,18 +224,18 @@
     "stump": 0.5416666666666666
    },
    "rating_path": {
-    "tree": 0.6291666666666667,
-    "logistic": 0.6458333333333334
+    "tree": 0.6041666666666666,
+    "logistic": 0.6375
    },
    "price": {
-    "tree": 0.6333333333333333,
+    "tree": 0.6291666666666667,
     "logistic": 0.6666666666666666,
-    "stump": 0.6541666666666667
+    "stump": 0.65
    },
    "price_to_base": {
-    "tree": 0.625,
-    "logistic": 0.6625,
-    "stump": 0.6416666666666667
+    "tree": 0.6208333333333333,
+    "logistic": 0.6666666666666666,
+    "stump": 0.6458333333333334
    }
   }
  }
