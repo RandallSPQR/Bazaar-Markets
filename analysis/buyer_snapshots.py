@@ -21,11 +21,15 @@ adds each stall's rating status: renamed (renamed at least once before this morn
 under the current name, today included) and rated_days (day-starts so far under the current name with a rating).
 The rating path shows only ratings under the current name; a day before the name existed shows None.
 
+Recorder 3 (buyer plan addendum 1, registered on https://osf.io/hjxcp 2026-12-17): adds one hidden field per stall,
+white_label (a licensee under its own fresh name, engine/licensing.py), read at the morning auction like the name.
+Licensing is off in every cell but Ta-enf-wl, so the field is false there; the recorder still only reads.
+
 Record fields (one JSON line):
   seed, cell, day, buyer (pid), profile, agent (bool), segment;
   task: category, q_req, units, budget_cents, inspect_cost_cents, base_price_cents;
   shortlist: one entry per stall in the buyer's shortlist (organic first, then sponsored, engine order):
-    sid, name (brand), price_cents, rating (displayed, ratings.display), rating_path (displayed ratings at the start of
+    sid, name (brand), white_label (recorder 3; hidden), price_cents, rating (displayed, ratings.display), rating_path (displayed ratings at the start of
     days max(1, day - 6) .. day; None = unrated), sign_claim (the quality its sign claims today: q_pitch if its sign is
     "pitch", else q_true; engine/bazaar.py claim_q), ad_claim (sponsored stall only: the quality the ad delivered, the
     same rule, engine/ads.py line 136), sponsored (bool), received_claims (the claims this buyer received from the
@@ -44,7 +48,7 @@ from engine import ads as ADS
 from engine import brands as B
 from engine.jsonlog import JsonlLog
 
-RECORDER_VERSION = 2
+RECORDER_VERSION = 3
 
 
 class RatingLog(JsonlLog):
@@ -83,7 +87,7 @@ def morning_state(eng) -> dict:
     """Each stall's name, price, sign, claimed quality and rating at the morning auction (pure reads)."""
     return {st.sid: {"name": st.brand, "price_cents": int(st.price_cents), "sign": st.sign,
                      "claim": float(eng.claim_q(st, "pitch" if st.sign == "pitch" else "truth")),
-                     "rating": st.rating, "renamed": bool(eng.book.renames.get(st.sid, 0)) if eng.book else False}
+                     "rating": st.rating, "white_label": bool(st.white_label), "renamed": bool(eng.book.renames.get(st.sid, 0)) if eng.book else False}
             for st in eng.stalls}
 
 
@@ -109,12 +113,13 @@ def snapshots(cfg, day: int, eng, log: RatingLog, meta: dict, morning: dict | No
             m = (morning or {}).get(sid)
             if m is None:                        # no morning capture (ads off): end-of-day reads, as recorder 1
                 m = {"name": st.brand, "price_cents": int(st.price_cents), "sign": st.sign,
-                     "claim": float(eng.claim_q(st, "pitch" if st.sign == "pitch" else "truth")), "renamed": None}
+                     "claim": float(eng.claim_q(st, "pitch" if st.sign == "pitch" else "truth")), "renamed": None,
+                     "white_label": bool(st.white_label)}
             name_today = log.start_brands.get(day, {}).get(sid, m["name"])
             path = [B.shown(cfg, start_ratings.get(d, {}).get(sid))
                     if log.start_brands.get(d, {}).get(sid, name_today) == name_today else None for d in path_days]
             rows.append({
-                "sid": sid, "name": m["name"], "price_cents": m["price_cents"],
+                "sid": sid, "name": m["name"], "white_label": m["white_label"], "price_cents": m["price_cents"],
                 "rating": B.shown(cfg, start_ratings.get(day, {}).get(sid)),
                 "rating_path": path,
                 "sign": m["sign"], "sign_claim": m["claim"],

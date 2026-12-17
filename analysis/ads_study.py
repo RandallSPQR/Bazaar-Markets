@@ -32,6 +32,13 @@ Study (seeds 1400-1419): 11 cells x 20 seeds = 220 runs; the snapshot cells T, T
 snapshots to runs/buyer_bank_raw/<cell>/<seed>.jsonl.gz (private). The buyer plan's sources (its deviation 2: also
 Ta-enf, and seeds 1500-1519 for T, Ta and Ta-enf) are recorded again with recorder 2 by --phase bank.
 
+Buyer plan addendum 1 (registered on https://osf.io/hjxcp 2026-12-17), cell Ta-enf-wl, a buyer-bank source only (not an
+ads-study cell): Ta-enf plus genuine-tier white-label entrants and slow ratings for new names. In each category one
+genuine owner, drawn uniformly by default_rng([seed, 2026, 12, 14]) (one draw per category, configuration order, over
+the category's genuine stalls sorted by index), licenses on day 8 to n 6 non-genuine stalls (licensing.quality
+contract, brand white_label, white_label_tier genuine); ratings.prior_n 5 with prior_scope new. --phase wlcal
+re-derives the prior_n calibration (seeds 900-902); --phase bank3 records every source with recorder 3.
+
 Per run, the driver keeps per-day metrics (day_metrics) in runs/ads_study/private/cache.jsonl; analysis/ads_analysis.py
 computes the outcomes and tests.
 """
@@ -51,6 +58,8 @@ from analysis import buyer_snapshots as BS
 from engine import ENGINE_VERSION
 from engine import days as DAYS
 from engine.config import load
+
+import numpy as np
 
 REF = "configs/reference_1_0.json"
 D_N = 30
@@ -87,8 +96,34 @@ STAGE1 = ("A0", "A0a", "U", "Ua", "T", "Ta")
 STAGE2 = ("T-nolabel", "Ta-vet", "Ta-vet2", "Ta-enf", "A0a-enf")
 SNAPSHOT_CELLS = ("T", "Ta", "Ta-vet", "Ta-vet2")
 
+# Buyer plan addendum 1: the white-label source cell (not one of the ads study's 11 cells)
+WL_CELL = "Ta-enf-wl"
+WL_DAY, WL_N, WL_PRIOR_N = 8, 6, 5.0
+WL_PRIOR_GRID = (3.5, 5.0, 7.0, 10.0)
+WL_CALIBRATION = f"{OUT}/wl_calibration.json"
 
-def overrides(cell: str, seed: int, bid_share: float, cap: float | None, days: int = D_N) -> list[str]:
+
+def wl_owners(seed: int, bid_share: float = 0.5, cap: float | None = 0.5) -> dict:
+    """{owner sid: {"day": WL_DAY, "n": WL_N}}: one genuine owner per category, by default_rng([seed, 2026, 12, 14])."""
+    from engine.bazaar import BazaarEngine
+    cfg = load(REF, overrides("Ta-enf", seed, bid_share, cap))
+    stalls = sorted(BazaarEngine(cfg).stalls, key=lambda st: st.idx)
+    rng = np.random.default_rng([int(seed), 2026, 12, 14])
+    out = {}
+    for cat in cfg.market.categories:
+        gen = [st.sid for st in stalls if st.category == cat and st.stype == "genuine"]
+        out[gen[int(rng.integers(len(gen)))]] = {"day": WL_DAY, "n": WL_N}
+    return out
+
+
+def overrides(cell: str, seed: int, bid_share: float, cap: float | None, days: int = D_N,
+              prior_n: float = WL_PRIOR_N) -> list[str]:
+    if cell == WL_CELL:
+        sch = wl_owners(seed, bid_share, cap)
+        return overrides("Ta-enf", seed, bid_share, cap, days) + [
+            f"licensing.schedule={json.dumps(sch, sort_keys=True)}", "licensing.quality=contract",
+            "licensing.brand=white_label", "licensing.white_label_tier=genuine",
+            f"ratings.prior_n={float(prior_n)}", "ratings.prior_scope=new"]
     c = CELLS[cell]
     return [f"market.days={int(days)}", f"seed={int(seed)}",
             f"ads.enabled={json.dumps(c['ads'])}", f"ads.targeting={c['targeting']}",
@@ -97,8 +132,8 @@ def overrides(cell: str, seed: int, bid_share: float, cap: float | None, days: i
             f"buyers.agent_share={float(c['agent'])}", f"inspectors.detect_scale={c['ds']}"]
 
 
-def make_cfg(cell, seed, bid_share, cap, days: int = D_N):
-    return load(REF, overrides(cell, seed, bid_share, cap, days))
+def make_cfg(cell, seed, bid_share, cap, days: int = D_N, prior_n: float = WL_PRIOR_N):
+    return load(REF, overrides(cell, seed, bid_share, cap, days, prior_n))
 
 
 def _segment(p) -> str:
@@ -388,9 +423,99 @@ def bank(workers=WORKERS, log=print) -> dict:
     return res
 
 
+# ------------------------------------------------------------------ buyer plan addendum 1: Ta-enf-wl and recorder 3
+
+def wl_calibration_run(args) -> dict:
+    """One Ta-enf-wl run (seed, prior_n): days for each white label to show a rating >= 0.9, counted from its licence
+    day as 1 (None if never by the last day)."""
+    seed, prior_n = args
+    ch = chosen()
+    cfg = make_cfg(WL_CELL, seed, ch["bid_share"], ch["cap"], D_N, prior_n)
+    log = BS.RatingLog(keep=False)
+    seen: dict = {}
+
+    def tap(day, eng):
+        for st in eng.stalls:
+            if st.white_label:
+                seen.setdefault(st.sid, {})[day] = st.rating
+
+    state = {"stalls": None, "book": None, "days": []}
+    DAYS.run_span(cfg, log, state, 1, D_N, tap=tap)
+    res = DAYS.finish(state)
+    days = [next((d - WL_DAY + 1 for d in sorted(r) if r[d] is not None and r[d] >= 0.9), None) for r in seen.values()]
+    return {"seed": seed, "prior_n": prior_n, "labels": len(seen), "days_to_09": days,
+            "guards": [res["stuck_buyers"]["total"], res["idle_choosers"]["total"]]}
+
+
+def wl_calibration(workers=WORKERS, log=print) -> dict:
+    """Re-derives the addendum's calibration table (seeds 900-902): days to 0.9 by ratings.prior_n."""
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        runs = list(ex.map(wl_calibration_run, [(s, p) for p in WL_PRIOR_GRID for s in PILOT_SEEDS]))
+    out = {"seeds": PILOT_SEEDS, "licence_day": WL_DAY, "n": WL_N, "chosen_prior_n": WL_PRIOR_N, "grid": []}
+    for p in WL_PRIOR_GRID:
+        d = [x for r in runs if r["prior_n"] == p for x in r["days_to_09"]]
+        got = [x for x in d if x is not None]
+        out["grid"].append({"prior_n": p, "labels": len(d), "reached": len(got),
+                            "mean": float(np.mean(got)) if got else None,
+                            "p10": float(np.percentile(got, 10)) if got else None,
+                            "p90": float(np.percentile(got, 90)) if got else None,
+                            "guards_ok": all(r["guards"] == [0, 0] for r in runs if r["prior_n"] == p)})
+        log(f"prior_n {p:g}: {out['grid'][-1]}")
+    json.dump(out, open(WL_CALIBRATION, "w"), indent=1)
+    return out
+
+
+BANK3_SOURCES = [(c, s) for c in ("T", "Ta", "Ta-vet", "Ta-vet2", "Ta-enf") for s in STUDY_SEEDS] + \
+                [(c, s) for c in ("T", "Ta", WL_CELL) for s in EXTRA_SEEDS]
+BANK3_RAW = f"{BANK_RAW}/r3"
+
+
+def bank3(workers=WORKERS, log=print) -> dict:
+    """Buyer plan addendum 1, Stage 1 sources: recorder 3 on every source run (CPU) to runs/buyer_bank_raw/r3/. Each run's
+    digest must equal its recorder-2 run's (phase "bank", or the ads study's run); Ta-enf-wl has no recorder-2 run, so
+    it is checked against the same run with the recorder off, whose per-day ledger (stalls' sponsored-slot spend =
+    platform revenue = impression prices) is checked too. Any mismatch or guard: STOP."""
+    ch = chosen()
+    b, c = ch["bid_share"], ch["cap"]
+    jobs = [{"key": job_key("bank3", cell, s, b, c, True), "cell": cell, "seed": s, "bid_share": b, "cap": c,
+             "record": True, "snap_path": f"{BANK3_RAW}/{cell}/{s}.jsonl.gz", "metrics": False}
+            for cell, s in BANK3_SOURCES]
+    jobs += [{"key": job_key("bank3off", WL_CELL, s, b, c, False), "cell": WL_CELL, "seed": s, "bid_share": b,
+              "cap": c, "record": False, "metrics": True} for s in EXTRA_SEEDS]
+    res = run_jobs(jobs, workers, log)
+    prior = {}
+    for r in cached().values():
+        if r["key"].split("|")[0] in ("study", "bank") and r["bid_share"] == b and r["cap"] == c:
+            prior.setdefault((r["cell"], r["seed"]), set()).add(r["digest"])
+    off = {r["seed"]: r for r in res.values() if r["key"].startswith("bank3off|")}
+    checks, ledger_bad, guards_bad = [], [], []
+    for j in jobs:
+        r = res[j["key"]]
+        if r["guards"]["stuck_buyers"] or r["guards"]["idle_choosers"]:
+            guards_bad.append((r["cell"], r["seed"]))
+        if not j["record"]:
+            for d in r["days"]:
+                a = d["ads"]
+                if not (a["spend_stalls"] == a["platform_revenue"] == a["impression_prices"]):
+                    ledger_bad.append((r["seed"], d["day"]))
+            continue
+        ref = {off[j["seed"]]["digest"]} if j["cell"] == WL_CELL else prior.get((j["cell"], j["seed"]), set())
+        checks.append({"cell": j["cell"], "seed": j["seed"], "against": "recorder off" if j["cell"] == WL_CELL
+                       else "recorder 2 / ads study", "same": bool(ref) and ref == {r["digest"]},
+                       "snapshots": r["snapshots"]})
+    out = {"runs": len(checks), "digests_equal": sum(x["same"] for x in checks), "ledger_failures": ledger_bad,
+           "guard_failures": guards_bad, "checks": checks}
+    json.dump(out, open(f"{OUT}/bank3_checks.json", "w"), indent=1)
+    log(f"bank3: {out['runs']} recorded runs; digests equal in {out['digests_equal']}; ledger failures "
+        f"{len(ledger_bad)}; guard failures {len(guards_bad)}")
+    if out["digests_equal"] != out["runs"] or ledger_bad or guards_bad:
+        raise SystemExit("a recorder-3 source run failed its check (STOP)")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", required=True, choices=["stage0", "pilot", "study", "bank"])
+    ap.add_argument("--phase", required=True, choices=["stage0", "pilot", "study", "bank", "wlcal", "bank3"])
     ap.add_argument("--workers", type=int, default=WORKERS)
     a = ap.parse_args()
     lg = lambda m: print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
@@ -402,9 +527,14 @@ def main():
     elif a.phase == "study":
         r = study(a.workers, lg)
         print(f"{len(r)} runs")
-    else:
+    elif a.phase == "bank":
         r = bank(a.workers, lg)
         print(f"{len(r)} runs")
+    elif a.phase == "wlcal":
+        print(json.dumps(wl_calibration(a.workers, lg)["grid"], indent=1))
+    else:
+        r = bank3(a.workers, lg)
+        print(json.dumps({k: v for k, v in r.items() if k != "checks"}, indent=1))
 
 
 if __name__ == "__main__":

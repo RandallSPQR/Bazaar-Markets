@@ -82,7 +82,8 @@ def test_snapshot_fields_match_the_engine():
     with rec.capturing():
         DAYS.run_span(cfg, log, state, 1, DAYS_SHORT, tap=tap)
     assert sum(seen.values()) > 0
-    assert all(r["recorder"] == 2 for r in rec.records)
+    assert all(r["recorder"] == BS.RECORDER_VERSION == 3 for r in rec.records)
+    assert all(s["white_label"] is False for r in rec.records for s in r["shortlist"])   # licensing off
     # every snapshot's buyer had a sponsored stall; no buyer without one is recorded
     assert all(any(s["sponsored"] for s in r["shortlist"]) for r in rec.records)
 
