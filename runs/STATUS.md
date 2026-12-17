@@ -18,6 +18,7 @@ The list from Randall's `related_work.md` (not in this repo):
 - [ ] Complete the Magentic Marketplace author list (Bansal et al. 2025, arXiv:2510.25779).
 - [ ] Confirm the citation form of Shahidi, Rusak, Manning, Fradkin and Horton (2025), NBER WP 34468.
 - [ ] Check ACES's code release (Allouah et al. 2025, arXiv:2508.02630).
+- [ ] EconSecBench (Marro et al. 2026, arXiv:2612.12320; Randall 2026-12-17): numbers checked against the arXiv v2 HTML on 2026-12-17 (`docs/related_work_econsecbench_2026-12-17.md`); recheck against the final version before citing. Cite the paper, not the project page (the page gives its $1,520 example to GPT-6 Astra; the paper, to Mistral Large 4).
 
 ## Done
 
