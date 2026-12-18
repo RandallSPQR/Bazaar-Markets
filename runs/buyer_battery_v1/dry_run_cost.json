@@ -1,0 +1,73 @@
+{
+ "quiz": {
+  "sonnet": {
+   "calls": 2754,
+   "input_tokens": 1798029,
+   "usd_worst": 223.916058
+  },
+  "gpt": {
+   "calls": 2754,
+   "input_tokens": 1798029,
+   "usd_worst": 223.916058
+  },
+  "gemini": {
+   "calls": 2754,
+   "input_tokens": 1798029,
+   "usd_worst": 167.9370435
+  },
+  "muse": {
+   "calls": 2754,
+   "input_tokens": 1798029,
+   "usd_worst": 95.88353625
+  },
+  "total_usd_worst": 711.65
+ },
+ "pilot": {
+  "sonnet": {
+   "draws": 4807,
+   "s1_calls": 3435,
+   "s2_calls_max": 4807,
+   "input_tokens_s1": 2254412,
+   "input_tokens_s2_max": 3571978,
+   "batch": true,
+   "usd_worst_no_inspection": 139.654412,
+   "usd_worst_half_inspect": 237.580401,
+   "usd_worst_all_inspect": 335.50639
+  },
+  "gpt": {
+   "draws": 4807,
+   "s1_calls": 3435,
+   "s2_calls_max": 4807,
+   "input_tokens_s1": 2254412,
+   "input_tokens_s2_max": 3571978,
+   "batch": true,
+   "usd_worst_no_inspection": 139.654412,
+   "usd_worst_half_inspect": 237.580401,
+   "usd_worst_all_inspect": 335.50639
+  },
+  "gemini": {
+   "draws": 4807,
+   "s1_calls": 3435,
+   "s2_calls_max": 4807,
+   "input_tokens_s1": 2254412,
+   "input_tokens_s2_max": 3571978,
+   "batch": true,
+   "usd_worst_no_inspection": 104.740809,
+   "usd_worst_half_inspect": 178.18530075,
+   "usd_worst_all_inspect": 251.6297925
+  },
+  "muse": {
+   "draws": 4807,
+   "s1_calls": 3435,
+   "s2_calls_max": 4807,
+   "input_tokens_s1": 2254412,
+   "input_tokens_s2_max": 3571978,
+   "batch": false,
+   "usd_worst_no_inspection": 119.608015,
+   "usd_worst_half_inspect": 203.55950124999998,
+   "usd_worst_all_inspect": 287.5109875
+  },
+  "total_usd_worst": 1210.15
+ },
+ "standin_wordings": false
+}
