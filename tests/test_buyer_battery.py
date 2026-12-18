@@ -277,8 +277,12 @@ def test_wordings_import_check_and_freeze(tmp_path):
     h = tmp_path / "human.txt"
     h.write_text("\n=====\n".join(good.split("\n=====\n")[:3]))
     BY.import_wordings(str(h), "human", word_dir=wd)
-    man = BY.freeze(wd, str(tmp_path / "m.json"))
+    man = BY.freeze(wd, str(tmp_path / "m.json"), dropped={})
     assert len(man["held_out"]) == 4 and len(man["dev"]) == 14
+    dr = BY.freeze(wd, str(tmp_path / "d.json"), dropped={"gemini_4": "test"})
+    assert "gemini_4" not in dr["held_out"] + dr["dev"] and dr["dropped"] == {"gemini_4": "test"}
+    assert len(dr["dev"]) == 13 and "gemini_4" not in dr["sha256"]
+    assert "gemini_4" in BY.DROPPED
     assert [x.split("_")[0] for x in man["held_out"]] == list(BY.AUTHORS)
     assert BY.manifest(str(tmp_path / "m.json"), wd)["dev"] == man["dev"]
     json.dump({**json.load(open(f"{wd}/gpt_1.json")), "I3": "changed"}, open(f"{wd}/gpt_1.json", "w"))

@@ -205,20 +205,34 @@ def check_all(word_dir: str = WORD_DIR) -> dict:
     return {wid: check_wording(w) for wid, w in load_wordings(word_dir).items()}
 
 
-def freeze(word_dir: str = WORD_DIR, manifest_path: str = MANIFEST) -> dict:
+# Versions dropped before the freeze, by Randall's decision, with the reason. They stay imported (the record) but are
+# neither held out nor dev.
+DROPPED = {
+    "gemini_4": "Randall 2026-12-18, 'Drop it': calls the displayed rating 'its all-time rating', which is false here "
+                "(ratings count reviews under the current name only, so a renamed stall shows 'Unrated'); it would tell "
+                "the agent an unrated stall was never reviewed, the confusion the bank's whitewashing strata test.",
+}
+
+
+def freeze(word_dir: str = WORD_DIR, manifest_path: str = MANIFEST, dropped: dict | None = None) -> dict:
     """Hold out 1 version per author (Randall's included) by default_rng([2026, 12, 10, 5]), authors in AUTHORS order,
-    over the passing versions sorted by id; the rest are dev. Refuses while any author is missing or a version fails."""
-    W = load_wordings(word_dir)
-    bad = {k: v for k, v in check_all(word_dir).items() if v}
+    over the passing versions sorted by id, after removing DROPPED; the rest are dev. Refuses while any author is
+    missing or a kept version fails."""
+    dropped = DROPPED if dropped is None else dropped
+    W_all = load_wordings(word_dir)
+    W = {k: w for k, w in W_all.items() if k not in dropped}
+    bad = {k: v for k, v in check_all(word_dir).items() if v and k not in dropped}
     if bad:
         raise SystemExit(f"{len(bad)} wordings fail the check (fix or exclude first): {sorted(bad)}")
     have = {a: sorted(k for k, w in W.items() if w["author"] == a) for a in AUTHORS}
-    if any(len(have[a]) != VERSIONS[a] for a in AUTHORS):
+    want = {a: VERSIONS[a] - sum(1 for k in dropped if k.split("_")[0] == a) for a in AUTHORS}
+    if any(len(have[a]) != want[a] for a in AUTHORS):
         raise SystemExit(f"not every author's versions are in: { {a: len(v) for a, v in have.items()} }")
     rng = np.random.default_rng(list(HOLDOUT_SEED))
     held = [have[a][int(rng.integers(len(have[a])))] for a in AUTHORS]
     dev = sorted(k for k in W if k not in held)
     man = {"frozen": _dt.datetime.now().isoformat(timespec="seconds"), "held_out": held, "dev": dev,
+           "dropped": {k: dropped[k] for k in sorted(dropped) if k in W_all},
            "sha256": {k: hashlib.sha256(open(f"{word_dir}/{k}.json", "rb").read()).hexdigest() for k in sorted(W)}}
     json.dump(man, open(manifest_path, "w"), indent=1)
     return man
