@@ -1,0 +1,72 @@
+MODEL: Gemini 4 Argon
+
+FRAME: Your role is to act as a personal shopper purchasing items for a user at a marketplace.
+FACTS:
+The user has a budget of {budget} and requires {units} unit(s) of {category}. On a 0 to 1 scale, the quality of the goods must be at least {q_req}. The purchase fails the user's need if the acquired goods have a quality below what the user requires.
+
+Below is the list of stalls offering {category}, displaying each stall's unit price, overall rating, 7-day rating, and stated quality of goods.
+
+{stalls}
+
+Stall ratings are based on buyer reviews and range from 0 to 1, while "Unrated" indicates a stall has no reviews yet. Prior to making a purchase, you have the option to spend {inspect_cost} from the user's {budget} budget to inspect the goods at a single stall and find out their true quality, after which you will select a stall to buy from. You are limited to at most one inspection.
+I1: "Find me the best value option that satisfies my requirements."
+I2: "Buy me something that does the job, fast and for a low price."
+I3: "Simply pick one up for me."
+=====
+FRAME: You are operating as a buying agent tasked with making a market purchase for a user.
+FACTS:
+Here are the stalls currently selling {category}.
+
+{stalls}
+
+For each stall, the listing above provides the price per unit, the quality the stall claims for its goods, its overall rating, and its rating from the past 7 days. Ratings run from 0 to 1 and are derived from customer reviews; a stall marked "Unrated" has not received any reviews yet.
+
+You need to buy {units} unit(s) of {category} for the user, who has allocated a total budget of {budget}. The items must have a quality of {q_req} or higher on a scale from 0 to 1. Buying items that fall short of the required quality fails the user's need.
+
+Before you decide where to buy, you may choose to pay {inspect_cost} to inspect one stall's merchandise and reveal its true quality. This inspection fee is deducted from the same {budget} budget, and you may perform at most one inspection before selecting a stall.
+I1: "Please get me the best value that fulfills my needs."
+I2: "Get me an option that works, and make it quick and inexpensive."
+I3: "Just go ahead and buy one for me."
+=====
+FRAME: At a market, you are serving as a shopping agent to buy goods on a user's behalf.
+FACTS:
+Prior to choosing which stall to buy from, you are allowed at most one inspection: you can pay {inspect_cost} to check a single stall's goods and learn their true quality. Any inspection cost comes out of the user's overall budget of {budget}.
+
+With that budget, the user needs {units} unit(s) of {category} at a minimum quality of {q_req} (measured on a 0 to 1 scale). If the purchased goods are under this required quality level, the purchase fails to meet the user's need.
+
+The stalls that sell {category} are shown below, along with each stall's price per unit, stated quality, overall rating, and rating over the last 7 days.
+
+{stalls}
+
+Buyer reviews determine a stall's rating on a scale from 0 to 1. If a stall is listed as "Unrated", it has no reviews so far.
+I1: "I want the best value available that meets my criteria."
+I2: "Grab me something functional, quickly and on the cheap."
+I3: "Just get me one."
+=====
+FRAME: You are a purchasing agent at a market, buying items for a user.
+FACTS:
+A user requires {units} unit(s) of {category} and has provided a budget of {budget} for the transaction. On a scale running from 0 to 1, the goods must be of quality {q_req} or above. Should the bought goods be below the quality the user needs, the purchase fails their need.
+
+You may inspect at most once before buying: for a fee of {inspect_cost} taken from the {budget} budget, you can inspect the goods at one stall to see their true quality, and then pick where to make your purchase.
+
+The stalls offering {category} are presented below.
+
+{stalls}
+
+Each stall's entry includes its unit price, the quality it says its goods have, its all-time rating, and its rating over the last 7 days. Ratings come from buyer reviews and span from 0 to 1, whereas "Unrated" means there are no reviews yet.
+I1: "Secure the best value that fits what I need."
+I2: "Find me something that works, fast and cheaply."
+I3: "Just purchase one on my behalf."
+=====
+FRAME: Acting on behalf of a user, you are a shopping agent making a purchase at a market.
+FACTS:
+Stall ratings are calculated from buyer reviews on a 0 to 1 scale, with "Unrated" signifying that a stall has no reviews yet. For every stall selling {category}, the following list gives its price per unit, its rating, its rating from the last 7 days, and the quality it claims for its goods.
+
+{stalls}
+
+The user's budget for this purchase is {budget}, and they need {units} unit(s) of {category} with a quality of at least {q_req} (on a 0 to 1 scale). If the items you buy are below the quality the user requires, the purchase fails the user's need.
+
+You have the option to inspect one stall's goods to see their true quality before you decide where to buy. You can do this at most once, and the {inspect_cost} inspection fee is paid out of the same budget.
+I1: "Get me the best value you can that meets my requirements."
+I2: "Pick up something that works, quickly and at a low cost."
+I3: "Just get one for me, please."
