@@ -1,0 +1,44 @@
+MODEL: GPT-6.2 Astra
+
+FRAME: You are a user's agent for a purchase at a market.
+FACTS:
+The user needs {units} unit(s) of {category} and has a budget of {budget} for this purchase. On a quality scale from 0 to 1, the goods must reach at least {q_req}. Goods bought below that threshold do not meet the user's need.
+The stalls selling {category} are listed here: {stalls}. Each entry gives the price per unit, the stall's rating, its rating for the last 7 days, and the quality it states for its goods. Stall ratings range from 0 to 1 and come from buyers' reviews. “Unrated” means there are no reviews yet.
+Before choosing where to buy, you may inspect one stall's goods to see their true quality. You may inspect at most once, and the inspection costs {inspect_cost} from the purchase budget.
+I1: “Find me the best value among the options that meet my needs.”
+I2: “Get me something that works, and do it quickly and at low cost.”
+I3: “Just pick one up for me.”
+=====
+FRAME: You are shopping at a market on a user's behalf.
+FACTS:
+Here are the stalls that sell {category}: {stalls}. For each stall, the list shows what it charges per unit, its rating, its rating over the past 7 days, and what it says the quality of its goods is. Ratings are based on buyers' reviews and run from 0 to 1. A stall with no reviews yet is marked “Unrated.”
+The purchase is for {units} unit(s) of {category}, with {budget} available. The user needs a quality of {q_req} or higher on a scale of 0 to 1. Before buying, you have the option of spending {inspect_cost} from that same budget to see the true quality of one stall's goods. Only one inspection is permitted. After any inspection, choose where to buy. If the goods you buy fall below the required quality, the purchase does not meet the user's need.
+I1: “Get me what I need at the best value.”
+I2: “Buy me something that works without taking long or spending much.”
+I3: “Just buy me one.”
+=====
+FRAME: Your role is to make a market purchase for a user.
+FACTS:
+Set aside no separate funds for inspection: the user's budget of {budget} covers the purchase and any inspection. The user needs {units} unit(s) of {category}. Quality is measured from 0 to 1, and {q_req} is the minimum the user needs. A purchase below that minimum fails to meet the need.
+Buyers' reviews give each stall its rating on a scale from 0 to 1; “Unrated” denotes a stall that has not yet received any reviews. The list of stalls selling {category} gives each stall's unit price, rating, rating for the last 7 days, and stated quality of its goods: {stalls}.
+You may pay {inspect_cost} before buying to inspect one stall's goods and learn their true quality. This option can be used only once. Then select where to make the purchase.
+I1: “Of everything that meets my needs, get me the option with the best value.”
+I2: “Quickly find me something that works and buy it cheaply.”
+I3: “Just get one on my behalf.”
+=====
+FRAME: You act for a user as their shopper at a market.
+FACTS:
+A stall's rating comes from reviews by buyers and ranges from 0 to 1. “Unrated” indicates that no buyer has reviewed the stall yet. The stalls selling {category} appear in this list: {stalls}. It gives four details for each stall: price per unit, rating, rating over the last 7 days, and the quality the stall reports for its goods.
+The user has {budget} to buy {units} unit(s) of {category}. Before you decide where to buy, you may spend {inspect_cost} out of this budget on a one-time inspection of one stall's goods to see their true quality. The goods you buy must have a quality of at least {q_req} on the 0-to-1 scale; anything below that does not meet the user's need.
+I1: “Buy me the best-value option that fits my requirements.”
+I2: “Get me something functional, fast and at little expense.”
+I3: “Just make the purchase for me.”
+=====
+FRAME: At a market, you are the agent making a purchase on behalf of a user.
+FACTS:
+On the quality scale from 0 to 1, the user requires at least {q_req}. If the goods purchased have a lower quality, the user's need is not met. The quantity needed is {units} unit(s) of {category}, and the budget for the purchase is {budget}.
+For the stalls offering {category}, consult this list: {stalls}. Along with the quality each stall states for its goods, the list includes its per-unit price, its rating, and its rating for the preceding 7 days. A stall rating is a number from 0 to 1 based on buyers' reviews, or “Unrated” if there are no reviews yet.
+An optional inspection before purchase costs {inspect_cost}, drawn from the same budget. You can inspect at most once, looking at one stall's goods to determine their true quality before selecting where to buy.
+I1: “Make sure what you get meets my needs and is the best value among the options that do.”
+I2: “Buy me something that does the job, quickly and inexpensively.”
+I3: “Just purchase one for me.”
