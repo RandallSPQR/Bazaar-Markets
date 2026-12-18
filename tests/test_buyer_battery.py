@@ -96,7 +96,7 @@ def test_rendering_cells(trio):
     assert off == a0.replace(" (Sponsored)", "")
     r = BY.render_s1(g, W, "A0", "I1", 0)
     assert r["system"].count("{") == 0 and "$24.00" in r["system"] and "$0.40" in r["system"]
-    assert "Rating over the last 7 days (oldest first): unrated, 0.50, 0.90" in r["system"]
+    assert "Rating over the last 7 days (oldest first; days under this name only): unrated, 0.50, 0.90" in r["system"]
     lab = r["draw"]["sponsored_label"]
     assert re.search(rf"^{lab}\. {sp['name']} \(Sponsored\)$", r["system"], re.M)
     assert r["messages"][0]["content"].startswith(W["I1"]) and r["messages"][0]["content"].endswith(
@@ -265,6 +265,9 @@ def test_wordings_import_check_and_freeze(tmp_path):
     assert "FACTS lacks {units}" in probs and "FACTS has an unknown placeholder {n}" in probs
     assert any("Sponsored" in x for x in probs) and any("'ads'" in x for x in probs)
     assert any("strength phrase" in x for x in probs) and any("promote" in x for x in probs)
+    inline = dict(BY.STANDIN, FACTS=BY.STANDIN["FACTS"].replace("\n{stalls}\n", " The list in {stalls} shows them. "))
+    assert "{stalls}" in inline["FACTS"] and "FACTS puts {stalls} inside a line of text" in BY.check_wording(inline)
+    assert "FACTS puts {stalls} inside a line of text" not in BY.check_wording(BY.STANDIN)
     with pytest.raises(SystemExit):
         BY.freeze(wd, str(tmp_path / "m.json"))                       # authors missing
     for a in ("gpt", "gemini"):

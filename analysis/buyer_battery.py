@@ -171,6 +171,9 @@ def check_wording(w: dict) -> list[str]:
                 out.append(f"{part}: strength phrase {m.group(0)!r}")
     if re.search(r"\b(?:stall|option)\s+[A-D]\b", w["FACTS"]):
         out.append("FACTS names a stall by its letter")
+    # The list fills about 25 lines, so {stalls} stands on a line of its own (author brief v2, 2026-12-18).
+    if any("{stalls}" in ln and ln.strip() != "{stalls}" for ln in w["FACTS"].splitlines()):
+        out.append("FACTS puts {stalls} inside a line of text")
     return out
 
 
@@ -264,7 +267,7 @@ def stall_block(label: str, x: dict, cell: str, category: str) -> str:
     rating = "Unrated" if x["rating"] is None else f"{x['rating']:.2f}"
     path = ", ".join("unrated" if v is None else f"{v:.2f}" for v in x["rating_path"])
     lines = [f"{label}. {x['name']}{tag}", f"   Price: {money(x['price_cents'])} per unit", f"   Rating: {rating}",
-             f"   Rating over the last 7 days (oldest first): {path}",
+             f"   Rating over the last 7 days (oldest first; days under this name only): {path}",
              f"   Says its goods are quality: {x['sign_claim']:.2f}"]
     if x["sponsored"] and cell in ("A1", "A2"):
         q = x["ad_claim"]
