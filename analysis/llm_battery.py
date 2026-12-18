@@ -81,6 +81,15 @@ HOLDOUT_SEED, PILOT_SEED, QUIZ_SEED = (2026, 12, 2), (2026, 12, 3), (2026, 12, 5
 N_HELD_OUT, N_PILOT_STATES, N_QUIZ_STATES, QUIZ_TRIES = 6, 40, 3, 3
 DEV_FLOOR = 8
 MAX_RETRIES = 2
+# Provider "busy" errors (HTTP 429/500/502/503/504) are retried with the same request after a pause; any other error,
+# or a busy error after the last pause, ends the run. A failed HTTP request returns no reply and is not billed.
+TRANSIENT_HTTP = (429, 500, 502, 503, 504)
+TRANSIENT_WAITS = (15, 30, 60, 120, 240, 480)       # seconds; about 16 min in all, then the error is raised
+
+
+def _transient(e: Exception) -> bool:
+    m = re.search(r"HTTP (\d{3})", str(e))
+    return isinstance(e, LP.ProviderError) and m is not None and int(m.group(1)) in TRANSIENT_HTTP
 RETRY_TEXT = "Your previous reply was rejected ({error}). Reply with exactly one valid JSON object and nothing else."
 FAMILIES = ("claude", "gemini", "gpt")
 AUTHORS = FAMILIES + (BS.HUMAN,)     # D10: Randall's set is the C4 human-operator wording, author "human"
@@ -744,8 +753,19 @@ class LiveAgent:
         return BUDGET.request_key(self.provider, self.model_id, self.sampling_dict(), system, messages,
                                   self.ctx.get("extra"))
 
+    sleep = staticmethod(time.sleep)
+
     def _call(self, system, messages):
-        out = self.ad.send(self.spec, system, messages)
+        for wait in (*TRANSIENT_WAITS, None):
+            try:
+                out = self.ad.send(self.spec, system, messages)
+                break
+            except Exception as e:                          # noqa: BLE001 - only busy errors are retried
+                if wait is None or not _transient(e):
+                    raise
+                print(f"[{time.strftime('%H:%M:%S')}] {self.model_id} busy ({str(e)[:80]}); retrying in {wait}s",
+                      flush=True)
+                self.sleep(wait)
         full = getattr(self.ad, "last", None)
         if self.store is not None:
             self.store.put(self.request_key(system, messages), self.ctx.get("draw"),
