@@ -41,6 +41,12 @@ def _as_v100(d: dict) -> dict:
     assert d["buyers"].pop("too_good_to_be_true") == {"enabled": False, "threshold": 0.5,
                                                        "profiles": ["tourist", "local", "expert"]}, \
         "buyers.too_good_to_be_true"
+    # Key added at 1.3.3, at its default (removed the same way).
+    assert d["stalls"].pop("cheap_supply_q") is None, "stalls.cheap_supply_q"
+    # Keys added at 1.4.0 (paid advertising), at their defaults (removed the same way).
+    assert d.pop("ads") == {"enabled": False, "slots": 1, "auction": "first", "reserve_frac": 0.0,
+                            "targeting": "none", "label": True, "sponsored_is_pushy": True, "vetting_prob": 0.0,
+                            "daily_budget_frac": None, "bid_share": 0.3}, "ads"
     if d["sellers"] == {}:
         del d["sellers"]
     return d

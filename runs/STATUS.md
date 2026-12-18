@@ -8,7 +8,7 @@ Randall's decisions, 2026-12-07, before the plan was written: straddle the need 
 |---|---|
 | Stage | Ads study complete (`runs/REPORT_ads_2026-12.md`). Buyer study registered (https://osf.io/hjxcp) with addendum 1 filed (2026-12-17: whitewashed sellers, cell Ta-enf-wl, ad-content factor A, HB4); building: Ta-enf-wl and recorder 3, then the bank, G-leak, twins, harness and replay. No bank state built yet |
 | Running | Nothing |
-| Last gate | Full suite on 1.3.3: 1,996 passed, 17 skipped, 2 failed (the 2 known from 1.3.2: `test_reference_1_0.py::test_reference_file_is_the_reference_market`, `::test_every_variant_cell_rebuilds_its_run_config`) |
+| Last gate | Full suite 2026-12-18 at 12720be: 798 passed, 6 skipped, 1 failed (the known `test_reference_1_0.py::test_reference_file_is_the_reference_market`, which did not strip the 1.3.3 and 1.4.0 keys at their defaults; fixed in the next commit, the file's 14 tests pass) |
 | Next step | Buyers: commit Ta-enf-wl and recorder 3 with tests, record the sources, then build (each committed with tests before it runs) the bank builder, G-leak, twin builder, two-step harness with factor A, rule-buyer replay and wording import. No buyer paid call before the author wordings are in and spend is approved from a real dry run. Edge main run postponed until the market has been explored. |
 
 ## Before any submission (verify; Randall 2026-12-16)
