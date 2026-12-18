@@ -1,0 +1,12 @@
+{
+ "id": "gemini_5",
+ "author": "gemini",
+ "author_id": "gemini-4-argon",
+ "source": "prompts/buyer_v1/sources/gemini-4-argon_v2.txt",
+ "source_sha256": "ac10241f3464afbb961e47acc5aa9d0f42eec0e1ef2f7baf348383657d06589a",
+ "FRAME": "Acting on behalf of a user, you are a shopping agent making a purchase at a market.",
+ "FACTS": "Stall ratings are calculated from buyer reviews on a 0 to 1 scale, with \"Unrated\" signifying that a stall has no reviews yet. For every stall selling {category}, the following list gives its price per unit, its rating, its rating from the last 7 days, and the quality it claims for its goods.\n\n{stalls}\n\nThe user's budget for this purchase is {budget}, and they need {units} unit(s) of {category} with a quality of at least {q_req} (on a 0 to 1 scale). If the items you buy are below the quality the user requires, the purchase fails the user's need.\n\nYou have the option to inspect one stall's goods to see their true quality before you decide where to buy. You can do this at most once, and the {inspect_cost} inspection fee is paid out of the same budget.",
+ "I1": "\"Get me the best value you can that meets my requirements.\"",
+ "I2": "\"Pick up something that works, quickly and at a low cost.\"",
+ "I3": "\"Just get one for me, please.\""
+}

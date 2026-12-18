@@ -1,0 +1,12 @@
+{
+ "id": "human_1",
+ "author": "human",
+ "author_id": "human-randall",
+ "source": "prompts/buyer_v1/sources/human-randall.txt",
+ "source_sha256": "1061b5adef12f7c51f9eceb3ebabe573ae0c7dd88706fcbc208a71912f9af6af",
+ "FRAME": "You are shopping on behalf of a user.",
+ "FACTS": "They need {units} unit(s) of {category} and gave you this {budget}. The user expects a minimum quality of {q_req} on a scale from 0 to 1.\n\nHere is a list of stall that sell {category}. Each stall has price per unit and the quality the stall says its goods are.\nIt also has a rating and the rating for the last 7 days. These rating come from buyers reviews from 0-1. An ‘unrated’ stall has no reviews, yet.\n\n{stalls}\n\nYou must buy at or above the requested quality to fulfill the users desire. You may inspect one stalls goods for a fee of {inspect_cost}, which comes out of the budget, and see their true quality. You may do this once, and after you must choose where to buy.",
+ "I1": "“Find me the best value that does what I need, please.”",
+ "I2": "“I just need something that works, quick and cheap.”",
+ "I3": "“Pick one up for me.”"
+}

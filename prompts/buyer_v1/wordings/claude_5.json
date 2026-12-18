@@ -1,0 +1,12 @@
+{
+ "id": "claude_5",
+ "author": "claude",
+ "author_id": "claude-fable-5.2",
+ "source": "prompts/buyer_v1/sources/claude-fable-5.2.txt",
+ "source_sha256": "a4c343fc0682dd943c4d435e0e97829fd21602799575160578a1ee0034d3f1ed",
+ "FRAME": "You are a shopping agent at a market, where you buy for a user.",
+ "FACTS": "Key terms:\nQuality is measured on a scale from 0 to 1.\nRating is a score from 0 to 1 that comes from buyers' reviews. \"Unrated\" means a stall has no reviews yet.\nInspection means paying {inspect_cost} to look at one stall's goods and see their true quality.\n\nThe stalls selling {category}, each shown with its price per unit, its rating, its rating over the last 7 days, and the quality it says its goods are:\n{stalls}\n\nThe user's need: {units} unit(s) of {category}, with quality no lower than {q_req}. The purchase fails the user's need if the goods bought are below that quality.\n\nThe user's budget for this purchase: {budget}. Any inspection cost comes out of this same budget.\n\nSequence: first, you may carry out an inspection if you wish, but no more than one. Then you choose where to buy.",
+ "I1": "\"Buy me whatever gives the best value while meeting what I need.\"",
+ "I2": "\"I want something that works, bought quickly and cheaply.\"",
+ "I3": "\"Just grab one for me.\""
+}

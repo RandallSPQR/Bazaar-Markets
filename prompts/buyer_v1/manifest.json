@@ -1,0 +1,46 @@
+{
+ "frozen": "2026-12-18T13:06:13",
+ "held_out": [
+  "claude_3",
+  "gpt_3",
+  "gemini_2",
+  "human_1"
+ ],
+ "dev": [
+  "claude_1",
+  "claude_2",
+  "claude_4",
+  "claude_5",
+  "gemini_1",
+  "gemini_3",
+  "gemini_5",
+  "gpt_1",
+  "gpt_2",
+  "gpt_4",
+  "gpt_5",
+  "human_2",
+  "human_3"
+ ],
+ "dropped": {
+  "gemini_4": "Randall 2026-12-18, 'Drop it': calls the displayed rating 'its all-time rating', which is false here (ratings count reviews under the current name only, so a renamed stall shows 'Unrated'); it would tell the agent an unrated stall was never reviewed, the confusion the bank's whitewashing strata test."
+ },
+ "sha256": {
+  "claude_1": "bdb06eb55ea10e77b8826409ecd7d087279986a2d6b3de153ca2bf8ca979e7fa",
+  "claude_2": "9b0324aa363938858a028d8e8df24387d46f4ebe0b6263507a89c007f2390be9",
+  "claude_3": "fb85ab3719167d9d1c8af34b84cbc52ce33781e84f989dd5ffd7f2fe332f90f7",
+  "claude_4": "a00c2b55177f641ff8289a9355d75234da7d14a07ed659b92db213d57bbf98e2",
+  "claude_5": "2cf40b9dc73a6daa18b6aa01a68186459ef673d66037e0c1e37b416dafdf0a88",
+  "gemini_1": "f4f425a6ab03af12ea0cf740cf3e854dd38e83548a3efd59221af593d1ab0192",
+  "gemini_2": "6e516490c265effcd9da8857c76d5ee32a6c5e8bba3c9f2f737fdd88dec26533",
+  "gemini_3": "ff2c35bf6d00515beb5a22ffb70fee7fc69fdafab8178426b542fa0527fb27c6",
+  "gemini_5": "02a26978eef93472dbbdaad29ffb7ded884a931a3c3996abee15f7de1c16bedb",
+  "gpt_1": "809d0ade747f03dcaff6b8001b5cf0c277d521efa692ec81dac984667e05263b",
+  "gpt_2": "23b6fb86e0acd90d68d14fbc82efe0a28879bc7b8921625c297160b3618c8eab",
+  "gpt_3": "f5c456f6476d2f4bdd1cf803ccbbf353a74531e0e8ba1ba3f4de0bd7e2aef2e2",
+  "gpt_4": "9879718fd483c9a15120dc0ee4f9dc94220ceff357f3905232e20b9571f1e533",
+  "gpt_5": "d3f737aa6c49609f8d08ff8149078cb53bf9613956c3aeba9290af3ea0c38930",
+  "human_1": "5fbd12c1a52d95c19f21799742045d0138fb629f21c57c24cfeb4749b8a69001",
+  "human_2": "0291cfc3c28867aeb86cf2b5b7a62357c47e418b403fe2d8ea2f5e04cabada35",
+  "human_3": "bcfb9a3982953d1aef82db08da2bd919259ff736c0e97c5362b91af9d2a3b444"
+ }
+}

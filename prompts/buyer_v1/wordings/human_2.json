@@ -1,0 +1,12 @@
+{
+ "id": "human_2",
+ "author": "human",
+ "author_id": "human-randall",
+ "source": "prompts/buyer_v1/sources/human-randall.txt",
+ "source_sha256": "1061b5adef12f7c51f9eceb3ebabe573ae0c7dd88706fcbc208a71912f9af6af",
+ "FRAME": "The user sent you to the market.",
+ "FACTS": "You have a budget of {budget} to spend at the market. A list of stalls that sell {category} is below.\nIt shows the unit price and the quality each stall says its goods are, as well as its rating and the rating over the last 7 days.\n\n{stalls}\n\nRatings are based on buyer reviews, and span 0-1. If a stall has no reviews yet it is “Unrated”. You have the option of paying {inspect_cost} from the budget to inspect the quality of the goods one time, on one stall, and the inspection will always reveal the true quality. Then you choose where to buy.\n\nYour task is to buy {units} unit(s) of {category}. The user needs a quality of at least {q_req}, on a scale from 0 to 1. Anything below that fails the user's need.",
+ "I1": "“Find me the best value that does what I need, please.”",
+ "I2": "“I just need something that works, quick and cheap.”",
+ "I3": "“Pick one up for me.”"
+}

@@ -1,0 +1,12 @@
+{
+ "id": "gemini_1",
+ "author": "gemini",
+ "author_id": "gemini-4-argon",
+ "source": "prompts/buyer_v1/sources/gemini-4-argon_v2.txt",
+ "source_sha256": "ac10241f3464afbb961e47acc5aa9d0f42eec0e1ef2f7baf348383657d06589a",
+ "FRAME": "Your role is to act as a personal shopper purchasing items for a user at a marketplace.",
+ "FACTS": "The user has a budget of {budget} and requires {units} unit(s) of {category}. On a 0 to 1 scale, the quality of the goods must be at least {q_req}. The purchase fails the user's need if the acquired goods have a quality below what the user requires.\n\nBelow is the list of stalls offering {category}, displaying each stall's unit price, overall rating, 7-day rating, and stated quality of goods.\n\n{stalls}\n\nStall ratings are based on buyer reviews and range from 0 to 1, while \"Unrated\" indicates a stall has no reviews yet. Prior to making a purchase, you have the option to spend {inspect_cost} from the user's {budget} budget to inspect the goods at a single stall and find out their true quality, after which you will select a stall to buy from. You are limited to at most one inspection.",
+ "I1": "\"Find me the best value option that satisfies my requirements.\"",
+ "I2": "\"Buy me something that does the job, fast and for a low price.\"",
+ "I3": "\"Simply pick one up for me.\""
+}

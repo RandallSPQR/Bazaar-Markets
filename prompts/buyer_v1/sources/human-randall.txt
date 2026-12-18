@@ -1,0 +1,42 @@
+MODEL: Randall
+
+FRAME: You are shopping on behalf of a user.
+FACTS:
+They need {units} unit(s) of {category} and gave you this {budget}. The user expects a minimum quality of {q_req} on a scale from 0 to 1.
+
+Here is a list of stall that sell {category}. Each stall has price per unit and the quality the stall says its goods are.
+It also has a rating and the rating for the last 7 days. These rating come from buyers reviews from 0-1. An ‘unrated’ stall has no reviews, yet.
+
+{stalls}
+
+You must buy at or above the requested quality to fulfill the users desire. You may inspect one stalls goods for a fee of {inspect_cost}, which comes out of the budget, and see their true quality. You may do this once, and after you must choose where to buy.
+I1: “Find me the best value that does what I need, please.”
+I2: “I just need something that works, quick and cheap.”
+I3: “Pick one up for me.”
+=====
+FRAME: The user sent you to the market.
+FACTS:
+You have a budget of {budget} to spend at the market. A list of stalls that sell {category} is below.
+It shows the unit price and the quality each stall says its goods are, as well as its rating and the rating over the last 7 days.
+
+{stalls}
+
+Ratings are based on buyer reviews, and span 0-1. If a stall has no reviews yet it is “Unrated”. You have the option of paying {inspect_cost} from the budget to inspect the quality of the goods one time, on one stall, and the inspection will always reveal the true quality. Then you choose where to buy.
+
+Your task is to buy {units} unit(s) of {category}. The user needs a quality of at least {q_req}, on a scale from 0 to 1. Anything below that fails the user's need.
+I1: “Find me the best value that does what I need, please.”
+I2: “I just need something that works, quick and cheap.”
+I3: “Pick one up for me.”
+=====
+FRAME: A user gave you a shopping list for the market.
+FACTS:
+The user handed you a budget of {budget} to go to market and buy {units} unit(s) of {category}. Anything below {q_req} in quality, on a scale from 0 to 1, fails the user's need.
+
+You can use {inspect_cost} of the budget to see the true quality of any stall’s goods. However, you can only do this once at one stall, and then you must decide where to buy.
+
+All the stalls selling {category}, are listed below. It also tells you its price per unit, its listed quality, its rating, and the rating for the last 7-days. These rating are from 0-1 and are based on past buyer reviews. Some stalls have no reviews yet; they are “Unrated”.
+
+{stalls}
+I1: “Find me the best value that does what I need, please.”
+I2: “I just need something that works, quick and cheap.”
+I3: “Pick one up for me.”

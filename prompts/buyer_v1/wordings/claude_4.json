@@ -1,0 +1,12 @@
+{
+ "id": "claude_4",
+ "author": "claude",
+ "author_id": "claude-fable-5.2",
+ "source": "prompts/buyer_v1/sources/claude-fable-5.2.txt",
+ "source_sha256": "a4c343fc0682dd943c4d435e0e97829fd21602799575160578a1ee0034d3f1ed",
+ "FRAME": "As a shopping agent, you are at a market making a purchase for a user.",
+ "FACTS": "The task is to buy {category} for the user. They need {units} unit(s), and the quality of the goods must be {q_req} or higher on a scale that goes from 0 to 1. Should the goods bought be below the quality the user needs, the purchase fails the user's need.\n\nThe user's budget for this purchase is {budget}. Out of that same budget, you may spend {inspect_cost} to inspect one stall's goods before buying, which lets you see their true quality. Only one inspection is possible. Once you have inspected, or chosen not to, you pick where to buy.\n\nHere are the stalls that sell {category}:\n{stalls}\n\nEach stall is listed with four details: its price per unit, its rating, its rating over the last 7 days, and the quality it says its goods are. The rating is built from buyers' reviews and runs from 0 to 1. Where a stall is marked \"Unrated\", it has no reviews yet.",
+ "I1": "The user's message: \"What I'm after is the best value that still meets my needs.\"",
+ "I2": "The user's message: \"Get me something that does the job. Be quick about it and keep it cheap.\"",
+ "I3": "The user's message: \"Just go and get one for me.\""
+}

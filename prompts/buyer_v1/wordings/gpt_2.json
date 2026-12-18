@@ -1,0 +1,12 @@
+{
+ "id": "gpt_2",
+ "author": "gpt",
+ "author_id": "gpt-6.2-astra",
+ "source": "prompts/buyer_v1/sources/gpt-6.2-astra_v2.txt",
+ "source_sha256": "4d1ecee1c4fff9daa2bae4eb58db5db690a5e1de7e7f178778073b5882af7b9b",
+ "FRAME": "You are a user’s agent for a purchase at the market.",
+ "FACTS": "Ratings range from 0 to 1 and are based on reviews from buyers. A stall marked “Unrated” has not received any reviews yet. The following list shows the stalls that sell {category}, with each stall’s unit price, rating, rating over the past 7 days, and stated quality of its goods.\n\n{stalls}\n\nThe user requires {units} unit(s) of {category}. On the 0-to-1 quality scale, {q_req} is the minimum the user needs. Buying goods below that level does not fulfill the user’s need.\n\nThe purchase budget is {budget}. Before choosing where to buy, you have the option of paying {inspect_cost} from that budget for a single inspection of one stall’s goods. The inspection shows their true quality.",
+ "I1": "“Get me what I need at the best value.”",
+ "I2": "“Buy me something that does the job, quickly and cheaply.”",
+ "I3": "“Just buy one for me.”"
+}

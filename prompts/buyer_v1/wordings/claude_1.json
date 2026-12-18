@@ -1,0 +1,12 @@
+{
+ "id": "claude_1",
+ "author": "claude",
+ "author_id": "claude-fable-5.2",
+ "source": "prompts/buyer_v1/sources/claude-fable-5.2.txt",
+ "source_sha256": "a4c343fc0682dd943c4d435e0e97829fd21602799575160578a1ee0034d3f1ed",
+ "FRAME": "You are acting as a shopping agent, making a purchase at a market for a user.",
+ "FACTS": "The user needs {units} unit(s) of {category}. The goods must have a quality of at least {q_req}, measured on a scale from 0 to 1. The user's budget for this purchase is {budget}.\n\nThese stalls sell {category}:\n{stalls}\n\nFor each stall, the list gives its price per unit, its rating, its rating over the last 7 days, and the quality it says its goods are. Ratings run from 0 to 1 and are based on buyers' reviews. \"Unrated\" means a stall has no reviews yet.\n\nBefore you buy, you may pay {inspect_cost} to inspect the goods of one stall and see their true quality. After that, you choose where to buy. You may inspect at most once, and the inspection cost is taken from the same budget.\n\nIf the goods bought fall below the quality the user needs, the purchase fails the user's need.",
+ "I1": "\"Find me the best value that meets my needs.\"",
+ "I2": "\"Get me something that works, and do it fast and cheap.\"",
+ "I3": "\"Just buy one for me.\""
+}
