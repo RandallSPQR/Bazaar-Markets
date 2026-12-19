@@ -640,6 +640,16 @@ def done_keys(path: str) -> set:
     return {json.loads(x)["draw"]["key"] for x in open(path, encoding="utf-8") if x.strip()}
 
 
+def pilot_dev(man: dict, qr: dict) -> list[str]:
+    """The pilot's wordings: N_DEV_PILOT of the dev wordings that passed the quiz, drawn with a fixed stream."""
+    dev = [w for w in man["dev"] if w in qr["passed"]]
+    if len(dev) < N_DEV_PILOT:
+        raise SystemExit(f"{len(dev)} dev wordings passed the quiz, fewer than {N_DEV_PILOT}: STOP")
+    rng = np.random.default_rng([*PILOT_REPEAT_SEED, 1])
+    return sorted(dev[i] for i in sorted(rng.choice(len(dev), N_DEV_PILOT, replace=False))) \
+        if len(dev) > N_DEV_PILOT else dev
+
+
 def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adapters: dict | None = None,
               log=print, sleep=time.sleep, states: list[dict] | None = None) -> dict:
     require_registered()
@@ -664,12 +674,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
         qr = json.load(open(QUIZ_REPORT)) if os.path.exists(QUIZ_REPORT) else None
         if qr is None:
             raise SystemExit("the quiz has not been scored (no pilot before the quiz)")
-        dev = [w for w in man["dev"] if w in qr["passed"]]
-        if len(dev) < N_DEV_PILOT:
-            raise SystemExit(f"{len(dev)} dev wordings passed the quiz, fewer than {N_DEV_PILOT}: STOP")
-        rng = np.random.default_rng([*PILOT_REPEAT_SEED, 1])
-        dev = sorted(dev[i] for i in sorted(rng.choice(len(dev), N_DEV_PILOT, replace=False))) \
-            if len(dev) > N_DEV_PILOT else dev
+        dev = pilot_dev(man, qr)
         draws = design(pilot_states(states), models, dev)
         summary["dev"] = dev
     for m in models:
@@ -788,12 +793,14 @@ def main():
         states, models = BB.load(), load_models()
         if os.path.exists(MANIFEST):
             man, W = manifest(), load_wordings()
-            dev, wids, standin = man["dev"][:N_DEV_PILOT], man["dev"] + man["held_out"], False
+            dev = pilot_dev(man, json.load(open(QUIZ_REPORT))) if os.path.exists(QUIZ_REPORT) \
+                else man["dev"][:N_DEV_PILOT]          # before the quiz is scored: the first 8 stand in
+            wids, standin = man["dev"] + man["held_out"], False
         else:          # before the wordings: the canonical text stands in for each of the 18 versions (flagged)
             W = {f"standin_{k}": {**STANDIN, "id": f"standin_{k}"} for k in range(18)}
             dev, wids, standin = sorted(W)[:N_DEV_PILOT], sorted(W), True
         res = dry_run_cost(states, models, W, dev, wids, budget_cfg().prices)
-        res["standin_wordings"] = standin
+        res["standin_wordings"], res["pilot_dev"] = standin, dev
         os.makedirs(PRIVATE, exist_ok=True)
         json.dump(res, open(f"{OUT}/dry_run_cost.json", "w"), indent=1)
         print(json.dumps(res, indent=1))
