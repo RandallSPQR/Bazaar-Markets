@@ -58,7 +58,9 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -837,10 +839,100 @@ def _retry_turn(msgs: list[dict], raw: str, error: str) -> list[dict]:
                    {"role": "user", "content": RETRY_TEXT.format(error=error)}]
 
 
+class ReservingTracker:
+    """A thread-safe front for engine/budget.SpendTracker.call, for parallel live calls (Randall 2026-12-20). Under a
+    lock it checks the cache and the caps, counting the worst case of every call already in flight against the run
+    and day caps, and reserves this call's worst case; the provider call runs outside the lock; the reply is then
+    recorded (ledger, totals, cache) under the lock exactly as SpendTracker.call records it."""
+
+    def __init__(self, tracker):
+        self.t, self.lock = tracker, threading.Lock()
+        self.inflight = {"calls": 0, "tokens": 0, "usd": 0.0}
+
+    def __getattr__(self, name):
+        return getattr(self.t, name)
+
+    def call(self, agent, system, messages, fallback_raw, key_extra=None):
+        t = self.t
+        sampling = agent.sampling_dict()
+        key = BUDGET.request_key(agent.provider, agent.model_id, sampling, system, messages, key_extra)
+        tin, tout = BUDGET.est_tokens(system, messages), int(sampling["max_tokens"])
+        with self.lock:
+            cache = t._load_cache() if t.b.response_cache else {}
+            if key in cache:
+                t.cache_hits += 1
+                return cache[key]
+            if t.dry_run:
+                return t.call(agent, system, messages, fallback_raw, key_extra)
+            c = t.cost(agent.model_id, tin, tout)
+            f = self.inflight
+            t.calls += f["calls"]; t.input_tokens += f["tokens"]; t.usd += f["usd"]
+            try:
+                t.check(agent.model_id, tin, tout)
+                if t.day_usd() + f["usd"] + c > t.b.max_usd_day + 1e-12:
+                    t._refuse(f"max_usd_day {t.b.max_usd_day} would be passed with calls in flight "
+                              f"(ledger {t.b.ledger})")
+            finally:
+                t.calls -= f["calls"]; t.input_tokens -= f["tokens"]; t.usd -= f["usd"]
+            f["calls"] += 1; f["tokens"] += tin + tout; f["usd"] += c
+        try:
+            raw, usage = agent._call(system, messages)
+        finally:
+            with self.lock:
+                f["calls"] -= 1; f["tokens"] -= tin + tout; f["usd"] -= c
+        with self.lock:
+            ui, uo = int(usage.get("input_tokens", tin)), int(usage.get("output_tokens", tout))
+            cost = t.cost(agent.model_id, ui, uo)
+            t.calls += 1; t.input_tokens += ui; t.output_tokens += uo; t.usd += cost
+            t._ledger({"ts": _dt.datetime.now().isoformat(timespec="seconds"), "date": t._today(),
+                       "run_id": t.run_id, "provider": agent.provider, "model_id": agent.model_id,
+                       "input_tokens": ui, "output_tokens": uo, "usd": round(cost, 10)})
+            t._cache_put(key, raw)
+        return raw
+
+
+class _LockedStore:
+    """A ResponseStore whose writes are serialised (parallel live calls)."""
+
+    def __init__(self, store):
+        self.s, self.lock = store, threading.Lock()
+
+    def __getattr__(self, name):
+        return getattr(self.s, name)
+
+    def put(self, *a, **k):
+        with self.lock:
+            return self.s.put(*a, **k)
+
+    def get(self, *a, **k):
+        with self.lock:
+            return self.s.get(*a, **k)
+
+
 def run_live(draws: list[dict], spec: dict, adapter, tracker, render, check, log=print, *, store: ResponseStore,
-             gate: dict | None = None) -> list[dict]:
-    """Live calls (the quiz). check(raw, draw, rendered) -> error or None. Each reply is stored on receipt (D7.3)."""
+             gate: dict | None = None, workers: int = 1, adapter_factory=None) -> list[dict]:
+    """Live calls. check(raw, draw, rendered) -> error or None. Each reply is stored on receipt (D7.3). With workers > 1
+    (Randall 2026-12-20) draws run on that many threads, each with its own adapter from adapter_factory; spend goes
+    through ReservingTracker, so calls in flight count against the caps. Records come back in draw order."""
     _gate_ok(tracker, gate)
+    if workers > 1:
+        if adapter_factory is None:
+            raise ValueError("parallel live calls need an adapter_factory (one adapter per thread)")
+        rt, ls = ReservingTracker(tracker), _LockedStore(store)
+        local = threading.local()
+
+        def one(d):
+            if not hasattr(local, "ad"):
+                local.ad = adapter_factory()
+            return _live_draws([d], spec, local.ad, rt, render, check, ls)[0]
+
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            out = list(ex.map(one, draws))
+        return out
+    return _live_draws(draws, spec, adapter, tracker, render, check, store)
+
+
+def _live_draws(draws, spec, adapter, tracker, render, check, store) -> list[dict]:
     ag = LiveAgent(spec, adapter, store)
     out = []
     for d in draws:

@@ -312,14 +312,31 @@ def render_s1(s: dict, w: dict, cell: str, instr: str, repeat: int) -> dict:
                      "sponsored_label": LABELS[sp], "sponsored_position": sp, "cell": cell, "instr": instr}}
 
 
-def render_s2(s1: dict, raw_s1: str, s: dict, label: str) -> dict:
-    """Step 2: the step-1 conversation, the agent's valid reply, then the inspected stall's true quality."""
+S2_HISTORY = "action"        # change 3 (2026-12-20): step 2 carries only the step-1 action; "reply" = the pilot's
+S2_HISTORY_BY_PHASE = {"pilot": "reply"}     # the pilot stays as registered and rebuilds byte for byte
+
+
+def s2_action(label: str) -> str:
+    """The step-1 action in canonical form (change 3)."""
+    return json.dumps({"action": "inspect", "stall": label})
+
+
+def render_s2(s1: dict, raw_s1: str, s: dict, label: str, history: str = S2_HISTORY) -> dict:
+    """Step 2: the step-1 conversation, the agent's step-1 turn, then the inspected stall's true quality. Under
+    history "action" (change 3) that turn is the canonical action only; under "reply" (the pilot) it is the agent's
+    whole valid reply."""
+    if history not in ("action", "reply"):
+        raise ValueError(f"unknown step-2 history {history!r}")
     i = s1["draw"]["labels"][label]
     msg = SECOND.format(inspect_cost=money(s["task"]["inspect_cost_cents"]), label=label,
                         q=s["stalls"][i]["hidden"]["q_true"])
-    return {"system": s1["system"], "messages": s1["messages"] + [{"role": "assistant", "content": raw_s1},
+    prior = s2_action(label) if history == "action" else raw_s1
+    draw = {**s1["draw"], "step": 2, "inspected_label": label}
+    if history != "reply":
+        draw["s2_history"] = history
+    return {"system": s1["system"], "messages": s1["messages"] + [{"role": "assistant", "content": prior},
                                                                  {"role": "user", "content": msg}],
-            "draw": {**s1["draw"], "step": 2, "inspected_label": label}}
+            "draw": draw}
 
 
 # ------------------------------------------------------------------ replies and scoring
@@ -452,8 +469,9 @@ def s1_calls(draws: list[dict]) -> list[dict]:
     return out
 
 
-def s2_key(d: dict, label: str, q: float) -> str:
-    return f"{d['s1_key']}|s2|{label}|{q:.6f}"
+def s2_key(d: dict, label: str, q: float, history: str = "reply") -> str:
+    """A step-2 call's key; the pilot's ("reply") keys are unchanged, change 3's carry the history."""
+    return f"{d['s1_key']}|s2|{label}|{q:.6f}" + ("" if history == "reply" else f"|h={history}")
 
 
 # ------------------------------------------------------------------ quiz
@@ -579,23 +597,29 @@ def budget_cfg() -> BudgetCfg:
                      response_cache=RESPONSE_CACHE)
 
 
-def _run(calls, m, ad, tracker, render, check, state_path, log, sleep, store, gate):
+LIVE_WORKERS = {"meta": 8}   # Randall 2026-12-20: live providers may send this many calls at once (execution only)
+
+
+def _run(calls, m, ad, tracker, render, check, state_path, log, sleep, store, gate, ad_factory=None):
     if m["provider"] in LB.NO_BATCH:
         if m["provider"] not in LB.LIVE_APPROVED:
             raise SystemExit(f"{m['name']}: no batch API and not approved to run live")
-        return LB.run_live(calls, m, ad, tracker, render, check, log, store=store, gate=gate)
+        w = LIVE_WORKERS.get(m["provider"], 1) if ad_factory is not None else 1
+        return LB.run_live(calls, m, ad, tracker, render, check, log, store=store, gate=gate, workers=w,
+                           adapter_factory=ad_factory)
     return LB.run_batch(calls, m, ad, tracker, render, check, state_path, log=log, sleep=sleep, store=store,
                         gate=gate)
 
 
 def run_pilot_model(m, ad, draws, S, W, tracker, store, gate, log=print, sleep=time.sleep,
-                    state_path: str = f"{PRIVATE}/pilot_batches.jsonl") -> list[dict]:
+                    state_path: str = f"{PRIVATE}/pilot_batches.jsonl", s2_history: str = "reply",
+                    ad_factory=None) -> list[dict]:
     """Step 1 for every distinct step-1 call, then step 2 for every draw whose valid step-1 reply inspects; then each
     draw's outcome. Returns one record per draw."""
     calls = s1_calls(draws)
     R1 = {c["key"]: render_s1(S[c["state"]], W[c["pid"]], c["cell"], c["instr"], c["repeat"]) for c in calls}
     recs1 = {r["key"]: r for r in _run(calls, m, ad, tracker, lambda c: R1[c["key"]], check_s1, state_path, log,
-                                       sleep, store, gate)}
+                                       sleep, store, gate, ad_factory)}
     s2c, R2, need = [], {}, {}
     for d in draws:
         r1 = recs1[d["s1_key"]]
@@ -607,17 +631,17 @@ def run_pilot_model(m, ad, draws, S, W, tracker, store, gate, log=print, sleep=t
         s = S[d["state"]]
         rend = R1[d["s1_key"]]
         q = s["stalls"][rend["draw"]["labels"][lab]]["hidden"]["q_true"]
-        k = s2_key(d, lab, q)
+        k = s2_key(d, lab, q, s2_history)
         need[d["key"]] = k
         if k not in R2:
-            R2[k] = render_s2(rend, r1["raw"], s, lab)
+            R2[k] = render_s2(rend, r1["raw"], s, lab, s2_history)
             s2c.append({"key": k, "model": d["model"], "kind": "buyer_s2", "state": d["state"], "pid": d["pid"],
                         "repeat": d["repeat"]})
     recs2 = {}
     if s2c:
         log(f"{m['name']}: {len(s2c)} step-2 calls")
         recs2 = {r["key"]: r for r in _run(s2c, m, ad, tracker, lambda c: R2[c["key"]], check_s2, state_path, log,
-                                           sleep, store, gate)}
+                                           sleep, store, gate, ad_factory)}
     out = []
     for d in draws:
         r1, s = recs1[d["s1_key"]], S[d["state"]]
@@ -690,7 +714,9 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
             by = {d["key"]: d for d in ds}
             recs = [{"draw": by[r["key"]], **r} for r in recs]
         else:
-            recs = run_pilot_model(m, ad, ds, S, W, tracker, store, gate, log, sleep)
+            fac = None if (adapters or {}).get(m["name"]) else (lambda p=m["provider"]: LP.adapter(p))
+            recs = run_pilot_model(m, ad, ds, S, W, tracker, store, gate, log, sleep,
+                                   s2_history=S2_HISTORY_BY_PHASE.get(phase, S2_HISTORY), ad_factory=fac)
         with open(out_path, "a", encoding="utf-8") as f:
             for r in recs:
                 f.write(json.dumps(r) + "\n")
