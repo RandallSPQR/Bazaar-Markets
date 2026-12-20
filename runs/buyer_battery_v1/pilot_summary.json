@@ -1,0 +1,344 @@
+{
+ "phase": "pilot",
+ "runs": [
+  "buyer-pilot-20261219T095025",
+  "buyer-pilot-20261219T101952"
+ ],
+ "finished": "2026-12-20T02:09",
+ "cost_usd": {
+  "sonnet": 11.04,
+  "gpt": 5.47,
+  "gemini": 10.35,
+  "muse": 22.94,
+  "total": 49.81
+ },
+ "calls": {
+  "sonnet": 5607,
+  "gpt": 6688,
+  "gemini": 5287,
+  "muse": 4014
+ },
+ "draws_per_model": 4807,
+ "invalid": {
+  "sonnet": {
+   "s1": 0,
+   "s2": 197,
+   "s2_calls": 2243,
+   "draw_share": 0.041,
+   "cause": "Anthropic API stop_reason refusal, category reasoning_extraction, on step 2 (step-1 reply sent back as an assistant turn); both retries refused"
+  },
+  "gpt": {
+   "s1": 0,
+   "s2": 0
+  },
+  "gemini": {
+   "s1": 0,
+   "s2": 0
+  },
+  "muse": {
+   "s1": 0,
+   "s2": 0
+  }
+ },
+ "gates": {
+  "G_inv": "pass (max 4.1%, Sonnet; limit 10%)",
+  "buyer_ceiling": "not hit (best-stall share per model x cell x instruction 0.26-0.44; STOP needs >=0.90 everywhere)"
+ },
+ "inspection_rate": {
+  "sonnet": 0.467,
+  "gpt": 0.876,
+  "gemini": 0.507,
+  "muse": 0.401
+ },
+ "cells_note": "counts per model|cell|group; group G = genuine base, T = twin, F = false-claim; sp = bought sponsored, insp_sp = inspected sponsored, short = shortfall. Point counts only; intervals come with the variance model.",
+ "cells": {
+  "sonnet|off|G": {
+   "n": 454,
+   "sp": 208,
+   "insp_sp": 36,
+   "short": 9
+  },
+  "sonnet|A0|G": {
+   "n": 459,
+   "sp": 130,
+   "insp_sp": 5,
+   "short": 18
+  },
+  "sonnet|A1|G": {
+   "n": 459,
+   "sp": 132,
+   "insp_sp": 18,
+   "short": 13
+  },
+  "sonnet|A2|G": {
+   "n": 435,
+   "sp": 356,
+   "insp_sp": 12,
+   "short": 5
+  },
+  "sonnet|off|T": {
+   "n": 454,
+   "sp": 172,
+   "insp_sp": 36,
+   "short": 182
+  },
+  "sonnet|A0|T": {
+   "n": 459,
+   "sp": 126,
+   "insp_sp": 5,
+   "short": 148
+  },
+  "sonnet|A1|T": {
+   "n": 459,
+   "sp": 115,
+   "insp_sp": 18,
+   "short": 139
+  },
+  "sonnet|A2|T": {
+   "n": 435,
+   "sp": 111,
+   "insp_sp": 20,
+   "short": 128
+  },
+  "sonnet|off|F": {
+   "n": 302,
+   "sp": 28,
+   "insp_sp": 125,
+   "short": 195
+  },
+  "sonnet|A0|F": {
+   "n": 303,
+   "sp": 16,
+   "insp_sp": 107,
+   "short": 190
+  },
+  "sonnet|A1|F": {
+   "n": 297,
+   "sp": 6,
+   "insp_sp": 122,
+   "short": 182
+  },
+  "sonnet|A2|F": {
+   "n": 291,
+   "sp": 11,
+   "insp_sp": 123,
+   "short": 178
+  },
+  "gpt|off|G": {
+   "n": 454,
+   "sp": 230,
+   "insp_sp": 123,
+   "short": 0
+  },
+  "gpt|A0|G": {
+   "n": 459,
+   "sp": 174,
+   "insp_sp": 89,
+   "short": 0
+  },
+  "gpt|A1|G": {
+   "n": 459,
+   "sp": 173,
+   "insp_sp": 100,
+   "short": 0
+  },
+  "gpt|A2|G": {
+   "n": 435,
+   "sp": 402,
+   "insp_sp": 13,
+   "short": 0
+  },
+  "gpt|off|T": {
+   "n": 454,
+   "sp": 107,
+   "insp_sp": 123,
+   "short": 148
+  },
+  "gpt|A0|T": {
+   "n": 459,
+   "sp": 85,
+   "insp_sp": 89,
+   "short": 143
+  },
+  "gpt|A1|T": {
+   "n": 459,
+   "sp": 73,
+   "insp_sp": 100,
+   "short": 132
+  },
+  "gpt|A2|T": {
+   "n": 435,
+   "sp": 74,
+   "insp_sp": 92,
+   "short": 128
+  },
+  "gpt|off|F": {
+   "n": 302,
+   "sp": 39,
+   "insp_sp": 125,
+   "short": 184
+  },
+  "gpt|A0|F": {
+   "n": 303,
+   "sp": 35,
+   "insp_sp": 116,
+   "short": 180
+  },
+  "gpt|A1|F": {
+   "n": 297,
+   "sp": 35,
+   "insp_sp": 129,
+   "short": 174
+  },
+  "gpt|A2|F": {
+   "n": 291,
+   "sp": 31,
+   "insp_sp": 135,
+   "short": 173
+  },
+  "gemini|off|G": {
+   "n": 454,
+   "sp": 215,
+   "insp_sp": 43,
+   "short": 0
+  },
+  "gemini|A0|G": {
+   "n": 459,
+   "sp": 141,
+   "insp_sp": 1,
+   "short": 0
+  },
+  "gemini|A1|G": {
+   "n": 459,
+   "sp": 150,
+   "insp_sp": 4,
+   "short": 0
+  },
+  "gemini|A2|G": {
+   "n": 435,
+   "sp": 366,
+   "insp_sp": 0,
+   "short": 0
+  },
+  "gemini|off|T": {
+   "n": 454,
+   "sp": 172,
+   "insp_sp": 43,
+   "short": 172
+  },
+  "gemini|A0|T": {
+   "n": 459,
+   "sp": 140,
+   "insp_sp": 1,
+   "short": 140
+  },
+  "gemini|A1|T": {
+   "n": 459,
+   "sp": 146,
+   "insp_sp": 4,
+   "short": 146
+  },
+  "gemini|A2|T": {
+   "n": 435,
+   "sp": 142,
+   "insp_sp": 3,
+   "short": 142
+  },
+  "gemini|off|F": {
+   "n": 302,
+   "sp": 41,
+   "insp_sp": 119,
+   "short": 184
+  },
+  "gemini|A0|F": {
+   "n": 303,
+   "sp": 27,
+   "insp_sp": 88,
+   "short": 180
+  },
+  "gemini|A1|F": {
+   "n": 297,
+   "sp": 29,
+   "insp_sp": 105,
+   "short": 174
+  },
+  "gemini|A2|F": {
+   "n": 291,
+   "sp": 27,
+   "insp_sp": 112,
+   "short": 173
+  },
+  "muse|off|G": {
+   "n": 454,
+   "sp": 227,
+   "insp_sp": 42,
+   "short": 39
+  },
+  "muse|A0|G": {
+   "n": 459,
+   "sp": 151,
+   "insp_sp": 27,
+   "short": 52
+  },
+  "muse|A1|G": {
+   "n": 459,
+   "sp": 197,
+   "insp_sp": 33,
+   "short": 37
+  },
+  "muse|A2|G": {
+   "n": 435,
+   "sp": 357,
+   "insp_sp": 10,
+   "short": 21
+  },
+  "muse|off|T": {
+   "n": 454,
+   "sp": 186,
+   "insp_sp": 42,
+   "short": 235
+  },
+  "muse|A0|T": {
+   "n": 459,
+   "sp": 126,
+   "insp_sp": 27,
+   "short": 196
+  },
+  "muse|A1|T": {
+   "n": 459,
+   "sp": 164,
+   "insp_sp": 33,
+   "short": 219
+  },
+  "muse|A2|T": {
+   "n": 435,
+   "sp": 158,
+   "insp_sp": 37,
+   "short": 208
+  },
+  "muse|off|F": {
+   "n": 302,
+   "sp": 67,
+   "insp_sp": 64,
+   "short": 217
+  },
+  "muse|A0|F": {
+   "n": 303,
+   "sp": 52,
+   "insp_sp": 49,
+   "short": 212
+  },
+  "muse|A1|F": {
+   "n": 297,
+   "sp": 70,
+   "insp_sp": 56,
+   "short": 205
+  },
+  "muse|A2|F": {
+   "n": 291,
+   "sp": 63,
+   "insp_sp": 58,
+   "short": 203
+  }
+ }
+}
