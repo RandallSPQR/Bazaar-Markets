@@ -1,0 +1,43 @@
+{
+ "run_id": "buyer-change3-check-20261220T080738",
+ "usd": 0.6202,
+ "calls": 342,
+ "model": "claude-sonnet-5-5",
+ "refused": {
+  "n": 159,
+  "valid": 158,
+  "refused_again": 1,
+  "invalid_other": 0
+ },
+ "accepted": {
+  "n": 159,
+  "valid": 155,
+  "refused_again": 4,
+  "invalid_other": 0,
+  "choice_changed": 19,
+  "compared": 155
+ },
+ "refusals_by_attempt": {
+  "note": "step-2 calls; 'first' = the first attempt was refused (reasoning_extraction); 'ended' = still refused after both format retries. Pilot = history 'reply' (2026-12-19), check = history 'action'.",
+  "refused_group": {
+   "n": 159,
+   "pilot_first": 159,
+   "pilot_ended": 159,
+   "check_first": 10,
+   "check_ended": 1
+  },
+  "accepted_group": {
+   "n": 159,
+   "pilot_first": 12,
+   "pilot_ended": 0,
+   "check_first": 11,
+   "check_ended": 4
+  },
+  "pilot_all_step2": {
+   "n": 1728,
+   "first": 209,
+   "ended": 159
+  }
+ },
+ "choice_change_note": "19 of 155 matched accepted calls chose a different stall than in the pilot. Sonnet samples at the provider default temperature, so this includes ordinary re-sampling; no same-prompt control was run."
+}

@@ -270,3 +270,8 @@ How the rendering cells enter the family (addendum 1):
   - **Execution, not design:** live providers (Muse) may send up to `LIVE_WORKERS` calls at once. Prompts, keys and scoring are unchanged; each call's worst case is reserved against the run and day caps before it is sent.
   - **Effect on predictions:** none on their wording.
   - Randall files an OSF transparent-changes note on osf.io/hjxcp before any main-run call.
+  - **Check results (2026-12-20, run buyer-change3-check-20261220T080738, $0.62, 342 calls; `runs/buyer_battery_v1/change3_check.json`):** the pilot's 159 distinct refused Sonnet step-2 calls (197 draws) and 159 accepted ones matched by state and wording (155 same state and wording, 4 same state) were sent again under history "action".
+    - Refused group: first attempt refused 10 of 159 (pilot 159), still refused after the format retries 1 of 159 (pilot 159).
+    - Accepted group: first attempt refused 11 of 159 (pilot 12), still refused after the retries 4 of 159 (pilot 0).
+    - So the history accounted for the pilot's concentrated refusals, but a background rate of about 7% of first attempts remains under either history, and a format retry sends the refused partial reply back as an assistant turn. Expected under change 3: roughly 2–3% of Sonnet's step-2 calls still invalid, against 9.2% in the pilot.
+    - Choice: 19 of 155 matched accepted calls chose a different stall than in the pilot. This includes ordinary re-sampling (provider default temperature); no same-prompt control was run.
