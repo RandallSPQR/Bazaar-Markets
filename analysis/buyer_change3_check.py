@@ -28,6 +28,7 @@ from engine import budget as BUDGET
 
 MODEL = "sonnet"
 MAX_USD = 5.0                      # this check's own ceiling (expected about $1)
+PER_BATCH = 100                    # each batch's worst case (every reply at max_tokens) stays under MAX_USD
 SEED = [2026, 12, 20]              # the matching draw
 OUT = f"{BY.PRIVATE}/change3_check_records.jsonl"
 STATE = f"{BY.PRIVATE}/change3_check_batches.jsonl"
@@ -97,7 +98,7 @@ def main():
                              run_id=f"buyer-change3-check-{_dt.datetime.now():%Y%m%dT%H%M%S}")
     print(f"{len(bad)} refused + {len(matched)} matched accepted step-2 calls; cap ${cfg.max_usd_run}", flush=True)
     out = LB.run_batch(calls, m, LP.adapter(m["provider"]), tr, lambda c: R2[c["key"]], BY.check_s2, STATE,
-                       store=LB.ResponseStore(BY.RESPONSES), gate=gate, sleep=time.sleep)
+                       store=LB.ResponseStore(BY.RESPONSES), gate=gate, sleep=time.sleep, max_per_batch=PER_BATCH)
     rows = []
     with open(OUT, "w", encoding="utf-8") as f:
         for r in out:
