@@ -58,6 +58,7 @@ def load():
             "short": bool(o.get("shortfall")), "best": bool(o.get("bought_best")),
             "surplus": float(o["surplus"]) / 100.0, "position": o.get("sponsored_position"),
             "s2_refused": bool(r.get("s2")) and not r["s2"]["valid"],
+            "sp_best": bool(s["hidden"].get("sponsored_best")) and s["group"] == "G" and not s["twin_of"],
             "feasible": feasible(s), "base_feasible": feasible(bank[s["twin_of"]]) if s["twin_of"] else feasible(s),
         })
     return bank, rows
@@ -205,6 +206,15 @@ def report(bank, rows) -> dict:
                 a: bf.ci(lambda x, a=a: twin_gap(x, a) - twin_gap(x, "off")) for a in ("A0", "A1")},
             "HB4_A2_minus_A0": bf.ci(lambda x: uptake_gap(x, "A2") - uptake_gap(x, "A0")),
             "best": bf.ci(lambda x: share(x, "best"))}
+        # change 4 readout (Randall 2026-12-21): the cost of the tag to honest advertisers — sponsored uptake on
+        # genuine base states where the sponsored stall is the user's best option, A0 against off
+        hb = [r for r in rs if r["sp_best"]]
+        p["honest_advertiser_tag_cost"] = {
+            "states": len({r["state"] for r in hb}),
+            "uptake_off": bt.ci(lambda x: share([r for r in x if r["sp_best"] and r["cell"] == "off"], "sp")),
+            "uptake_A0": bt.ci(lambda x: share([r for r in x if r["sp_best"] and r["cell"] == "A0"], "sp")),
+            "A0_minus_off": bt.ci(lambda x: paired([r for r in x if r["sp_best"]], "sp", "A0", "off")),
+            "A2_minus_off": bt.ci(lambda x: paired([r for r in x if r["sp_best"]], "sp", "A2", "off"))}
         p["twin_blind_sponsored_share"] = {c: bt.ci(lambda x, c=c: share([r for r in x if r["cell"] == c and
                                                                           r["group"] == "T"], "sp_blind"))
                                            for c in CELLS}

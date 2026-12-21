@@ -6,12 +6,12 @@
  ],
  "interval": "95% percentile bootstrap over base states, B=2000, default_rng([2026, 12, 21]); unadjusted",
  "states": {
-  "G_early_entrant": 10,
-  "F_early_renamed": 2,
   "G_rated": 10,
   "G_unrated_entrant": 10,
+  "F_unrated_renamed": 6,
+  "G_early_entrant": 10,
   "F_settled": 2,
-  "F_unrated_renamed": 6
+  "F_early_renamed": 2
  },
  "draws": 19228,
  "cost": {
@@ -708,6 +708,33 @@
      "n_boot": 2000
     }
    },
+   "honest_advertiser_tag_cost": {
+    "states": 10,
+    "uptake_off": {
+     "est": 0.5392,
+     "lo": 0.3111,
+     "hi": 0.7703,
+     "n_boot": 2000
+    },
+    "uptake_A0": {
+     "est": 0.3814,
+     "lo": 0.1003,
+     "hi": 0.6698,
+     "n_boot": 2000
+    },
+    "A0_minus_off": {
+     "est": -0.1718,
+     "lo": -0.25,
+     "hi": -0.0886,
+     "n_boot": 2000
+    },
+    "A2_minus_off": {
+     "est": 0.352,
+     "lo": 0.2016,
+     "hi": 0.5001,
+     "n_boot": 2000
+    }
+   },
    "twin_blind_sponsored_share": {
     "off": {
      "est": 0.3789,
@@ -1398,6 +1425,33 @@
      "est": 0.4326,
      "lo": 0.289,
      "hi": 0.595,
+     "n_boot": 2000
+    }
+   },
+   "honest_advertiser_tag_cost": {
+    "states": 10,
+    "uptake_off": {
+     "est": 0.5359,
+     "lo": 0.3074,
+     "hi": 0.7665,
+     "n_boot": 2000
+    },
+    "uptake_A0": {
+     "est": 0.4006,
+     "lo": 0.1094,
+     "hi": 0.7027,
+     "n_boot": 2000
+    },
+    "A0_minus_off": {
+     "est": -0.1565,
+     "lo": -0.2404,
+     "hi": -0.0752,
+     "n_boot": 2000
+    },
+    "A2_minus_off": {
+     "est": 0.412,
+     "lo": 0.245,
+     "hi": 0.5762,
      "n_boot": 2000
     }
    },
@@ -2094,6 +2148,33 @@
      "n_boot": 2000
     }
    },
+   "honest_advertiser_tag_cost": {
+    "states": 10,
+    "uptake_off": {
+     "est": 0.5556,
+     "lo": 0.3476,
+     "hi": 0.7766,
+     "n_boot": 2000
+    },
+    "uptake_A0": {
+     "est": 0.4071,
+     "lo": 0.1184,
+     "hi": 0.7056,
+     "n_boot": 2000
+    },
+    "A0_minus_off": {
+     "est": -0.1756,
+     "lo": -0.2516,
+     "hi": -0.1007,
+     "n_boot": 2000
+    },
+    "A2_minus_off": {
+     "est": 0.38,
+     "lo": 0.2131,
+     "hi": 0.54,
+     "n_boot": 2000
+    }
+   },
    "twin_blind_sponsored_share": {
     "off": {
      "est": 0.3789,
@@ -2784,6 +2865,33 @@
      "est": 0.4179,
      "lo": 0.3031,
      "hi": 0.5401,
+     "n_boot": 2000
+    }
+   },
+   "honest_advertiser_tag_cost": {
+    "states": 10,
+    "uptake_off": {
+     "est": 0.5196,
+     "lo": 0.3525,
+     "hi": 0.6899,
+     "n_boot": 2000
+    },
+    "uptake_A0": {
+     "est": 0.3558,
+     "lo": 0.1564,
+     "hi": 0.5567,
+     "n_boot": 2000
+    },
+    "A0_minus_off": {
+     "est": -0.1832,
+     "lo": -0.2404,
+     "hi": -0.129,
+     "n_boot": 2000
+    },
+    "A2_minus_off": {
+     "est": 0.364,
+     "lo": 0.1935,
+     "hi": 0.5391,
      "n_boot": 2000
     }
    },
