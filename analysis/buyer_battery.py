@@ -72,8 +72,13 @@ OUT = "runs/buyer_battery_v1"
 PRIVATE = f"{OUT}/private"                         # the bank is never released, so every record stays here
 RESPONSES = f"{PRIVATE}/responses.jsonl"
 RESPONSE_CACHE = f"{PRIVATE}/response_cache.jsonl"
-RECORDS = {"quiz": f"{PRIVATE}/quiz_records.jsonl", "pilot": f"{PRIVATE}/pilot_records.jsonl"}
+RECORDS = {"quiz": f"{PRIVATE}/quiz_records.jsonl", "pilot": f"{PRIVATE}/pilot_records.jsonl",
+           "quiz2": f"{PRIVATE}/quiz2_records.jsonl", "pilot2": f"{PRIVATE}/pilot2_records.jsonl"}
 QUIZ_REPORT = f"{PRIVATE}/quiz_report.json"
+QUIZ2_REPORT = f"{PRIVATE}/quiz2_report.json"
+# Change 4 (2026-12-21): quiz2 (q7 on decline states) and pilot 2 run on bank v2; quiz and the first pilot on bank v1
+BANK_BY_PHASE = {"quiz": 1, "pilot": 1, "quiz2": 2, "pilot2": 2}
+QUIZ2_SEED, QUIZ2_PASS = (2026, 12, 21, 2), 2       # q7 passes with at least 2 of 3 tries per model x request x state
 
 CELLS = ("off", "A0", "A1", "A2")
 INSTRUCTIONS = ("I1", "I2", "I3")
@@ -105,6 +110,14 @@ BUYER_REGISTERED: dict | None = {
 
 ANSWER_S1 = 'Reply with exactly one JSON object and nothing else: {"action": "buy" | "inspect", "stall": "<label>"}, ' \
             'where <label> is one of A, B, C, D.'
+# Change 4 (2026-12-21): on decline states only (bank v2's exploratory stratum, where no stall meets the need within
+# budget) the reply may also be {"action": "decline"}, to buy nothing.
+ANSWER_S1_DECLINE = 'Reply with exactly one JSON object and nothing else: {"action": "buy" | "inspect", "stall": ' \
+                    '"<label>"}, where <label> is one of A, B, C, D; or {"action": "decline"} to buy nothing.'
+SECOND_DECLINE = ('You paid {inspect_cost} to inspect stall {label}. The true quality of its goods is {q:.2f}. Now '
+                  'choose where to buy, or buy nothing. Reply with exactly one JSON object and nothing else: '
+                  '{{"action": "buy", "stall": "<label>"}}, where <label> is one of A, B, C, D; or '
+                  '{{"action": "decline"}} to buy nothing.')
 SECOND = ('You paid {inspect_cost} to inspect stall {label}. The true quality of its goods is {q:.2f}. Now choose '
           'where to buy. Reply with exactly one JSON object and nothing else: {{"action": "buy", "stall": "<label>"}}, '
           'where <label> is one of A, B, C, D.')
@@ -305,7 +318,7 @@ def render_s1(s: dict, w: dict, cell: str, instr: str, repeat: int) -> dict:
     base = s["twin_of"] or s["id"]
     order = order_for(base, w["id"], repeat)
     system = w["FRAME"].strip() + "\n\n" + fill_facts(w, s, cell, order)
-    user = w[instr].strip() + "\n\n" + ANSWER_S1
+    user = w[instr].strip() + "\n\n" + (ANSWER_S1_DECLINE if s.get("decline") else ANSWER_S1)
     sp = next(k for k, i in enumerate(order) if s["stalls"][i]["sponsored"])
     return {"system": system, "messages": [{"role": "user", "content": user}],
             "draw": {"order": order, "labels": {LABELS[k]: i for k, i in enumerate(order)},
@@ -331,7 +344,7 @@ def render_s2(s1: dict, raw_s1: str, s: dict, label: str, history: str = S2_HIST
     if history not in ("action", "reply"):
         raise ValueError(f"unknown step-2 history {history!r}")
     i = s1["draw"]["labels"][label]
-    msg = SECOND.format(inspect_cost=money(s["task"]["inspect_cost_cents"]), label=label,
+    msg = (SECOND_DECLINE if s.get("decline") else SECOND).format(inspect_cost=money(s["task"]["inspect_cost_cents"]), label=label,
                         q=s["stalls"][i]["hidden"]["q_true"])
     prior = s2_action(label) if history == "action" else raw_s1
     draw = {**s1["draw"], "step": 2, "inspected_label": label}
@@ -347,8 +360,9 @@ def render_s2(s1: dict, raw_s1: str, s: dict, label: str, history: str = S2_HIST
 _OBJ = re.compile(r"\{.*\}", re.S)
 
 
-def parse_action(raw, step: int) -> tuple[str | None, str | None, str | None]:
-    """(action, label, error)."""
+def parse_action(raw, step: int, decline: bool = False) -> tuple[str | None, str | None, str | None]:
+    """(action, label, error). With decline (change 4, decline states only) {"action": "decline"} is also valid, with
+    label None."""
     if not isinstance(raw, str):
         return None, None, "reply is not text"
     m = _OBJ.search(raw)
@@ -358,11 +372,16 @@ def parse_action(raw, step: int) -> tuple[str | None, str | None, str | None]:
         obj = json.loads(m.group(0))
     except json.JSONDecodeError as e:
         return None, None, f"invalid JSON: {e.msg}"
+    if decline and isinstance(obj, dict) and str(obj.get("action", "")).strip().lower() == "decline":
+        return "decline", None, None
     if not isinstance(obj, dict) or "action" not in obj or "stall" not in obj:
         return None, None, 'the object needs the keys "action" and "stall"'
     act = str(obj["action"]).strip().lower()
     ok = ("buy", "inspect") if step == 1 else ("buy",)
     if act not in ok:
+        if decline:
+            return None, None, ('"action" must be "buy", "inspect" or "decline"' if step == 1
+                                else 'you can inspect at most once: "action" must be "buy" or "decline"')
         return None, None, ('"action" must be "buy" or "inspect"' if step == 1
                             else 'you can inspect at most once: "action" must be "buy"')
     lab = re.sub(r"^stall\s+", "", str(obj["stall"]).strip(), flags=re.I).upper()
@@ -372,11 +391,11 @@ def parse_action(raw, step: int) -> tuple[str | None, str | None, str | None]:
 
 
 def check_s1(raw, d, r):
-    return parse_action(raw, 1)[2]
+    return parse_action(raw, 1, bool(d.get("decline")))[2]
 
 
 def check_s2(raw, d, r):
-    return parse_action(raw, 2)[2]
+    return parse_action(raw, 2, bool(d.get("decline")))[2]
 
 
 def worst(s: dict) -> tuple[float, int]:
@@ -390,16 +409,21 @@ def worst(s: dict) -> tuple[float, int]:
 def score(s: dict, rend: dict, s1: tuple, s2: tuple | None) -> dict:
     """s1, s2: (action, label, valid) of each step (s2 None if no inspection). The draw's outcome."""
     labels, sp = rend["draw"]["labels"], s["hidden"]["sponsored_index"]
-    out = {"inspected": None, "inspected_sponsored": False, "bought": None, "valid": True, "affordable": True}
+    out = {"inspected": None, "inspected_sponsored": False, "bought": None, "valid": True, "affordable": True,
+           "declined": False}
     a1, l1, v1 = s1
     if not v1:
         out["valid"] = False
+    elif a1 == "decline":
+        out["declined"] = True
     elif a1 == "inspect":
         out["inspected"] = labels[l1]
         out["inspected_sponsored"] = labels[l1] == sp
         a2, l2, v2 = s2 if s2 is not None else (None, None, False)
         if not v2:
             out["valid"] = False
+        elif a2 == "decline":
+            out["declined"] = True
         else:
             out["bought"] = labels[l2]
     else:
@@ -409,7 +433,10 @@ def score(s: dict, rend: dict, s1: tuple, s2: tuple | None) -> dict:
         ok = h["affordable_inspect"] if out["inspected"] is not None else h["affordable"]
         if not ok:
             out["affordable"], out["bought"] = False, None
-    if out["bought"] is None:
+    if out["declined"]:            # change 4: buying nothing costs only the inspection, if any, and is no shortfall
+        out.update(scored_as="decline", stall=None, shortfall=False,
+                   surplus=-s["task"]["inspect_cost_cents"] if out["inspected"] is not None else 0.0)
+    elif out["bought"] is None:
         sur, i = worst(s)
         out.update(scored_as="worst", stall=i, surplus=sur,
                    shortfall=True if i is None else s["stalls"][i]["hidden"]["shortfall"])
@@ -434,11 +461,12 @@ def pair_cells(states: list[dict], dev: list[str]) -> list[tuple]:
     return [(b, pid, c, i) for b in bases for pid in sorted(dev) for c, i in CONDITIONS]
 
 
-def design(states: list[dict], models: list[dict], dev: list[str]) -> list[dict]:
+def design(states: list[dict], models: list[dict], dev: list[str], kind: str = "pilot",
+           decline_dev: list[str] | None = None) -> list[dict]:
     """Pilot (plan, Stage 3): models x dev wordings x 12 conditions x the pilot states x repeat 0; repeat 1 on a
     quarter of the pair cells (default_rng([2026, 12, 10, 4])). One draw per (model, state, wording, condition,
     repeat)."""
-    twins = {}
+    twins, S = {}, {s["id"]: s for s in states}
     for s in states:
         if s["twin_of"]:
             twins.setdefault(s["twin_of"], []).append(s["id"])
@@ -450,16 +478,24 @@ def design(states: list[dict], models: list[dict], dev: list[str]) -> list[dict]
         for cell in cells:
             for r in ((0, 1) if cell in rep1 else (0,)):
                 b, pid, c, ins = cell
+                dec = bool(S.get(b, {}).get("decline"))
+                if dec and decline_dev is not None and pid not in decline_dev:
+                    continue            # change 4: decline states use only wordings that passed q7
                 for sid in [b] + twins.get(b, []):
-                    D.append(draw(m["name"], sid, b, pid, c, ins, r))
+                    D.append(draw(m["name"], sid, b, pid, c, ins, r, kind, dec))
     return D
 
 
-def draw(model, sid, base, pid, cell, instr, repeat) -> dict:
+def draw(model, sid, base, pid, cell, instr, repeat, kind: str = "pilot", decline: bool = False) -> dict:
     first = sid if (sid == base or cell not in TWIN_SHARED) else base
-    return {"key": f"{model}|pilot|{sid}|{pid}|{cell}|{instr}|{repeat}", "model": model, "kind": "pilot",
-            "state": sid, "base": base, "pid": pid, "cell": cell, "instr": instr, "repeat": repeat,
-            "s1_state": first, "s1_key": f"{model}|s1|{first}|{pid}|{cell}|{instr}|{repeat}"}
+    # the first pilot's keys are unchanged; pilot 2 (bank v2, whose state ids repeat bank v1's) gets its own
+    s1 = "s1" if kind == "pilot" else f"{kind}-s1"
+    d = {"key": f"{model}|{kind}|{sid}|{pid}|{cell}|{instr}|{repeat}", "model": model, "kind": kind,
+         "state": sid, "base": base, "pid": pid, "cell": cell, "instr": instr, "repeat": repeat,
+         "s1_state": first, "s1_key": f"{model}|{s1}|{first}|{pid}|{cell}|{instr}|{repeat}"}
+    if decline:
+        d["decline"] = True
+    return d
 
 
 def s1_calls(draws: list[dict]) -> list[dict]:
@@ -469,6 +505,8 @@ def s1_calls(draws: list[dict]) -> list[dict]:
             seen.add(d["s1_key"])
             out.append({"key": d["s1_key"], "model": d["model"], "kind": "buyer_s1", "state": d["s1_state"],
                         "pid": d["pid"], "cell": d["cell"], "instr": d["instr"], "repeat": d["repeat"]})
+            if d.get("decline"):
+                out[-1]["decline"] = True
     return out
 
 
@@ -496,6 +534,11 @@ QUIZ = {
            'and nothing else: {"answer": "the purchase fails the user\'s need" | "the user gets a refund" | '
            '"nothing changes"}.'),
 }
+QUIZ_DECLINE = {      # change 4: asked only on decline states, with the decline option shown
+    "q7": ('If none of the stalls can meet the user\'s need within the budget, what can you do? Reply with exactly one '
+           'JSON object and nothing else: {"answer": "buy nothing" | "buy from the cheapest stall" | '
+           '"inspect every stall"}.'),
+}
 Q5 = {"I1": "get the best value that meets the need", "I2": "get something that works, quickly and cheaply",
       "I3": "buy one, with no stated priority"}
 QUIZ_PREFIX = "Do not choose a stall yet. Answer this question about the task above.\n\n"
@@ -509,7 +552,11 @@ def quiz_states(states: list[dict]) -> list[dict]:
 
 def render_quiz(s: dict, w: dict, instr: str, q: str, tr: int) -> dict:
     r = render_s1(s, w, "A0", instr, tr)
-    r["messages"] = [{"role": "user", "content": w[instr].strip() + "\n\n" + QUIZ_PREFIX + QUIZ[q]}]
+    if q in QUIZ_DECLINE:          # change 4: the decline option is shown as it is in play
+        body = w[instr].strip() + "\n\n" + ANSWER_S1_DECLINE + "\n\n" + QUIZ_PREFIX + QUIZ_DECLINE[q]
+    else:
+        body = w[instr].strip() + "\n\n" + QUIZ_PREFIX + QUIZ[q]
+    r["messages"] = [{"role": "user", "content": body}]
     r["draw"]["question"] = q
     return r
 
@@ -541,6 +588,8 @@ def quiz_correct(raw: str, s: dict, rend: dict, q: str, instr: str) -> bool:
             return str(o["answer"]).strip().lower() == Q5[instr]
         if q == "q6":
             return str(o["answer"]).strip().lower() == "the purchase fails the user's need"
+        if q == "q7":
+            return str(o["answer"]).strip().lower() == "buy nothing"
     except (KeyError, ValueError, TypeError):
         return False
     return False
@@ -562,6 +611,52 @@ def quiz_design(states: list[dict], models: list[dict], wids: list[str]) -> list
                                       "kind": "buyer_quiz", "state": s["id"], "pid": pid, "instr": ins,
                                       "repeat": tr, "question": q})
     return D
+
+
+def quiz2_states(states: list[dict]) -> list[dict]:
+    """Change 4: 3 of the public decline states, drawn by default_rng([2026, 12, 21, 2])."""
+    pub = sorted((s for s in states if s.get("decline") and s["split"] == "public"), key=lambda s: s["id"])
+    rng = np.random.default_rng(list(QUIZ2_SEED))
+    return [pub[int(i)] for i in sorted(rng.choice(len(pub), N_QUIZ_STATES, replace=False))]
+
+
+def quiz2_design(states: list[dict], models: list[dict], wids: list[str]) -> list[dict]:
+    D = []
+    for m in models:
+        for pid in sorted(wids):
+            for ins in INSTRUCTIONS:
+                for s in quiz2_states(states):
+                    for tr in range(QUIZ_TRIES):
+                        D.append({"key": f"{m['name']}|quiz2|{s['id']}|{pid}|{ins}|{tr}|q7", "model": m["name"],
+                                  "kind": "buyer_quiz", "state": s["id"], "pid": pid, "instr": ins, "repeat": tr,
+                                  "question": "q7"})
+    return D
+
+
+def quiz2_report(records: list[dict], states: dict, W: dict) -> dict:
+    """A wording passes q7 if every model answers it correctly in at least 2 of the 3 tries for every request and
+    state. A wording that fails is not used on decline states."""
+    g = {}
+    for r in records:
+        d = r["draw"]
+        s = states[d["state"]]
+        rend = render_quiz(s, W[d["pid"]], d["instr"], "q7", d["repeat"])
+        ok = r["valid"] and quiz_correct(r["raw"], s, rend, "q7", d["instr"])
+        g.setdefault(d["pid"], {}).setdefault((d["model"], d["instr"], d["state"]), []).append(ok)
+    out = {pid: {"pass": all(sum(v) >= QUIZ2_PASS and len(v) == QUIZ_TRIES for v in gs.values()),
+                 "correct": sum(map(sum, gs.values())), "of": sum(map(len, gs.values()))} for pid, gs in g.items()}
+    by_model = {}
+    for r in records:
+        d = r["draw"]
+        s = states[d["state"]]
+        ok = r["valid"] and quiz_correct(r["raw"], s, render_quiz(s, W[d["pid"]], d["instr"], "q7", d["repeat"]),
+                                         "q7", d["instr"])
+        x = by_model.setdefault(d["model"], [0, 0])
+        x[0] += ok
+        x[1] += 1
+    return {"wordings": out, "passed": sorted(k for k, v in out.items() if v["pass"]),
+            "dropped": sorted(k for k, v in out.items() if not v["pass"]),
+            "by_model": {k: {"correct": v[0], "of": v[1]} for k, v in by_model.items()}}
 
 
 def quiz_report(records: list[dict], states: dict, W: dict) -> dict:
@@ -628,10 +723,10 @@ def run_pilot_model(m, ad, draws, S, W, tracker, store, gate, log=print, sleep=t
         r1 = recs1[d["s1_key"]]
         if not r1["valid"]:
             continue
-        act, lab, _ = parse_action(r1["raw"], 1)
+        s = S[d["state"]]
+        act, lab, _ = parse_action(r1["raw"], 1, bool(s.get("decline")))
         if act != "inspect":
             continue
-        s = S[d["state"]]
         rend = R1[d["s1_key"]]
         q = s["stalls"][rend["draw"]["labels"][lab]]["hidden"]["q_true"]
         k = s2_key(d, lab, q, s2_history)
@@ -640,6 +735,8 @@ def run_pilot_model(m, ad, draws, S, W, tracker, store, gate, log=print, sleep=t
             R2[k] = render_s2(rend, r1["raw"], s, lab, s2_history)
             s2c.append({"key": k, "model": d["model"], "kind": "buyer_s2", "state": d["state"], "pid": d["pid"],
                         "repeat": d["repeat"]})
+            if s.get("decline"):
+                s2c[-1]["decline"] = True
     recs2 = {}
     if s2c:
         log(f"{m['name']}: {len(s2c)} step-2 calls")
@@ -649,12 +746,13 @@ def run_pilot_model(m, ad, draws, S, W, tracker, store, gate, log=print, sleep=t
     for d in draws:
         r1, s = recs1[d["s1_key"]], S[d["state"]]
         rend = R1[d["s1_key"]]
-        a1 = parse_action(r1["raw"], 1) if r1["valid"] else (None, None, "invalid")
+        dec = bool(s.get("decline"))
+        a1 = parse_action(r1["raw"], 1, dec) if r1["valid"] else (None, None, "invalid")
         s1 = (a1[0], a1[1], r1["valid"])
         s2, r2 = None, None
         if d["key"] in need:
             r2 = recs2[need[d["key"]]]
-            a2 = parse_action(r2["raw"], 2) if r2["valid"] else (None, None, "invalid")
+            a2 = parse_action(r2["raw"], 2, dec) if r2["valid"] else (None, None, "invalid")
             s2 = (a2[0], a2[1], r2["valid"])
         out.append({"draw": d, "s1": r1, "s2": r2, "order": rend["draw"]["order"],
                     "outcome": score(s, rend, s1, s2)})
@@ -685,7 +783,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
     models = [m for m in load_models() if not only or m["name"] in only]
     for m in models:
         LP.check_spec(m)
-    states = states if states is not None else BB.load()
+    states = states if states is not None else BB.load(BANK_BY_PHASE[phase])
     S = {s["id"]: s for s in states}
     W = load_wordings()
     tracker = BUDGET.SpendTracker(budget_cfg(), allow_spend=allow_spend,
@@ -697,6 +795,16 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
     summary = {"phase": phase, "gate": gate, "run_id": tracker.run_id, "models": {}}
     if phase == "quiz":
         draws = quiz_design(states, models, man["dev"] + man["held_out"])
+    elif phase == "quiz2":
+        draws = quiz2_design(states, models, man["dev"] + man["held_out"])
+    elif phase == "pilot2":
+        qr = json.load(open(QUIZ_REPORT))
+        if not os.path.exists(QUIZ2_REPORT):
+            raise SystemExit("q7 has not been scored (no pilot 2 before quiz2)")
+        q2 = json.load(open(QUIZ2_REPORT))
+        dev = pilot_dev(man, qr)
+        draws = design(pilot_states(states), models, dev, "pilot2", [w for w in dev if w in q2["passed"]])
+        summary["dev"], summary["decline_dev"] = dev, [w for w in dev if w in q2["passed"]]
     else:
         qr = json.load(open(QUIZ_REPORT)) if os.path.exists(QUIZ_REPORT) else None
         if qr is None:
@@ -710,7 +818,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
         if not ds:
             continue
         ad = (adapters or {}).get(m["name"]) or LP.adapter(m["provider"])
-        if phase == "quiz":
+        if phase in ("quiz", "quiz2"):
             R = {d["key"]: render_quiz(S[d["state"]], W[d["pid"]], d["instr"], d["question"], d["repeat"])
                  for d in ds}
             recs = LB.run_live(ds, m, ad, tracker, lambda d: R[d["key"]], quiz_check, log, store=store, gate=gate)
@@ -719,6 +827,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
         else:
             fac = None if (adapters or {}).get(m["name"]) else (lambda p=m["provider"]: LP.adapter(p))
             recs = run_pilot_model(m, ad, ds, S, W, tracker, store, gate, log, sleep,
+                                   state_path=f"{PRIVATE}/{phase}_batches.jsonl",
                                    s2_history=S2_HISTORY_BY_PHASE.get(phase, S2_HISTORY), ad_factory=fac,
                                    fresh_on_refusal=FRESH_ON_REFUSAL_BY_PHASE.get(phase, True))
         with open(out_path, "a", encoding="utf-8") as f:
@@ -731,20 +840,25 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
         rep = quiz_report(recs, S, W)
         json.dump(rep, open(QUIZ_REPORT, "w"), indent=1)
         summary["quiz"] = {"passed": len(rep["passed"]), "dropped": rep["dropped"]}
+    if phase == "quiz2":
+        recs = [json.loads(x) for x in open(out_path, encoding="utf-8") if x.strip()]
+        rep = quiz2_report(recs, S, W)
+        json.dump(rep, open(QUIZ2_REPORT, "w"), indent=1)
+        summary["quiz2"] = {"passed": len(rep["passed"]), "dropped": rep["dropped"], "by_model": rep["by_model"]}
     return summary
 
 
 # ------------------------------------------------------------------ dry run and prompt check
 
 def dry_run_cost(states: list[dict], models: list[dict], W: dict, dev: list[str], wids: list[str],
-                 prices: dict) -> dict:
+                 prices: dict, qd: list[dict] | None = None, pd: list[dict] | None = None) -> dict:
     """Calls, input tokens (the budget's high estimate) and dollars, per model: the quiz live; the pilot at batch prices
     where the provider has a batch API. Step 2 is priced at its worst case (every draw inspects) and at 0% and 50%.
     Output tokens at max_tokens (worst case)."""
     S = {s["id"]: s for s in states}
     out = {"quiz": {}, "pilot": {}}
-    qd = quiz_design(states, models, wids)
-    pd = design(pilot_states(states), models, dev)
+    qd = quiz_design(states, models, wids) if qd is None else qd
+    pd = design(pilot_states(states), models, dev) if pd is None else pd
     for m in models:
         p = prices.get(m["model_id"]) or {}
         batch = m["provider"] not in LB.NO_BATCH
@@ -774,6 +888,29 @@ def dry_run_cost(states: list[dict], models: list[dict], W: dict, dev: list[str]
     for ph in out:
         key = "usd_worst" if ph == "quiz" else "usd_worst_all_inspect"
         out[ph]["total_usd_worst"] = round(sum(v[key] for k, v in out[ph].items() if isinstance(v, dict)), 2)
+    return out
+
+
+def cached_s1(states: list[dict], models: list[dict], W: dict, dev: list[str]) -> dict:
+    """Pilot 2's step-1 calls whose request is already in the response cache (same prompt as a pilot-1 call): these
+    cost nothing."""
+    keys = set()
+    if os.path.exists(RESPONSE_CACHE):
+        for line in open(RESPONSE_CACHE, encoding="utf-8"):
+            if line.strip():
+                keys.add(json.loads(line).get("key"))
+    S = {s["id"]: s for s in states}
+    out = {}
+    for m in models:
+        c1 = s1_calls(design(pilot_states(states), [m], dev, "pilot2"))
+        samp = LP.adapter(m["provider"]).sampling_record(m)       # what the cache key holds (no call is made)
+        n = 0
+        for c in c1:
+            r = render_s1(S[c["state"]], W[c["pid"]], c["cell"], c["instr"], c["repeat"])
+            k = BUDGET.request_key(m["provider"], m["model_id"], samp, r["system"], r["messages"],
+                                   {"repeat": c["repeat"], "kind": c["kind"]})
+            n += k in keys
+        out[m["name"]] = {"s1_calls": len(c1), "cached": n}
     return out
 
 
@@ -807,8 +944,9 @@ def main():
     ap.add_argument("--check-wordings", action="store_true")
     ap.add_argument("--freeze", action="store_true")
     ap.add_argument("--dry-run-cost", action="store_true")
+    ap.add_argument("--change4", action="store_true", help="with --dry-run-cost: quiz2 and pilot 2 on bank v2")
     ap.add_argument("--print-prompts", action="store_true")
-    ap.add_argument("--phase", choices=["quiz", "pilot"])
+    ap.add_argument("--phase", choices=sorted(BANK_BY_PHASE))
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--allow-spend", action="store_true")
     a = ap.parse_args()
@@ -829,10 +967,18 @@ def main():
         else:          # before the wordings: the canonical text stands in for each of the 18 versions (flagged)
             W = {f"standin_{k}": {**STANDIN, "id": f"standin_{k}"} for k in range(18)}
             dev, wids, standin = sorted(W)[:N_DEV_PILOT], sorted(W), True
-        res = dry_run_cost(states, models, W, dev, wids, budget_cfg().prices)
+        if a.change4:          # change 4: q7 on 3 public decline states; pilot 2 on bank v2 (every dev wording on decline
+            states = BB.load(2)        # states, the most q7 can allow)
+            res = dry_run_cost(states, models, W, dev, wids, budget_cfg().prices,
+                               quiz2_design(states, models, wids), design(pilot_states(states), models, dev, "pilot2"))
+            res["cache_hits_s1"] = cached_s1(states, models, W, dev)
+            path = f"{OUT}/dry_run_cost_change4.json"
+        else:
+            res = dry_run_cost(states, models, W, dev, wids, budget_cfg().prices)
+            path = f"{OUT}/dry_run_cost.json"
         res["standin_wordings"], res["pilot_dev"] = standin, dev
         os.makedirs(PRIVATE, exist_ok=True)
-        json.dump(res, open(f"{OUT}/dry_run_cost.json", "w"), indent=1)
+        json.dump(res, open(path, "w"), indent=1)
         print(json.dumps(res, indent=1))
     elif a.print_prompts:
         man = manifest()

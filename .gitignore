@@ -54,5 +54,6 @@ runs/near_substitute_calibration2/stdout.log
 runs/corner_bank/
 runs/buyer_bank_raw/
 runs/buyer_bank_v1/
+runs/buyer_bank_v2/
 runs/ads_study/private/
 runs/buyer_battery_v1/private/

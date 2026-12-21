@@ -1,0 +1,265 @@
+{
+ "states": 270,
+ "bases": 190,
+ "twins": 80,
+ "by_stratum": {
+  "('D_decline', 'base')": 30,
+  "('F_early_renamed', 'base')": 15,
+  "('F_settled', 'base')": 15,
+  "('F_unrated_renamed', 'base')": 50,
+  "('G_early_entrant', 'base')": 25,
+  "('G_early_entrant', 'twin')": 25,
+  "('G_rated', 'base')": 30,
+  "('G_rated', 'twin')": 30,
+  "('G_unrated_entrant', 'base')": 25,
+  "('G_unrated_entrant', 'twin')": 25
+ },
+ "shortfall": {
+  "F_unrated_renamed": 0,
+  "F_early_renamed": 0,
+  "F_settled": 0,
+  "G_unrated_entrant": 0,
+  "G_early_entrant": 0,
+  "G_rated": 0,
+  "D_decline": 0
+ },
+ "situations_available": {
+  "F_unrated_renamed": 3829,
+  "F_early_renamed": 2736,
+  "F_settled": 35185,
+  "G_unrated_entrant": 103,
+  "G_early_entrant": 351,
+  "G_rated": 72985,
+  "D_decline": 20057
+ },
+ "by_split": {
+  "('private', 'D')": 20,
+  "('private', 'F')": 50,
+  "('private', 'G')": 50,
+  "('private', 'G-twin')": 50,
+  "('public', 'D')": 10,
+  "('public', 'F')": 30,
+  "('public', 'G')": 30,
+  "('public', 'G-twin')": 30
+ },
+ "pilot": {
+  "D": 10,
+  "F": 10,
+  "G": 15,
+  "G-twin": 15,
+  "not pilot": 220
+ },
+ "by_category": {
+  "('D', 'designer')": 12,
+  "('D', 'electronics')": 10,
+  "('D', 'fish')": 8,
+  "('F', 'designer')": 30,
+  "('F', 'electronics')": 26,
+  "('F', 'fish')": 24,
+  "('G', 'designer')": 30,
+  "('G', 'electronics')": 26,
+  "('G', 'fish')": 24,
+  "('G-twin', 'designer')": 30,
+  "('G-twin', 'electronics')": 26,
+  "('G-twin', 'fish')": 24
+ },
+ "close": {
+  "('D', False)": 16,
+  "('D', True)": 14,
+  "('F', False)": 41,
+  "('F', True)": 39,
+  "('G', False)": 29,
+  "('G', True)": 51,
+  "('G-twin', False)": 55,
+  "('G-twin', True)": 25
+ },
+ "sponsored_best": {
+  "('D', False)": 15,
+  "('D', True)": 15,
+  "('F', False)": 80,
+  "('G', False)": 28,
+  "('G', True)": 52,
+  "('G-twin', False)": 80
+ },
+ "claim_false": {
+  "('D', True)": 30,
+  "('F', True)": 80,
+  "('G', False)": 80,
+  "('G-twin', True)": 80
+ },
+ "by_cell": {
+  "('D', 'T')": 5,
+  "('D', 'Ta')": 5,
+  "('D', 'Ta-enf')": 4,
+  "('D', 'Ta-enf-wl')": 15,
+  "('D', 'Ta-vet2')": 1,
+  "('F', 'T')": 6,
+  "('F', 'Ta')": 3,
+  "('F', 'Ta-enf')": 33,
+  "('F', 'Ta-enf-wl')": 34,
+  "('F', 'Ta-vet')": 1,
+  "('F', 'Ta-vet2')": 3,
+  "('G', 'T')": 1,
+  "('G', 'Ta-enf')": 2,
+  "('G', 'Ta-enf-wl')": 75,
+  "('G', 'Ta-vet')": 1,
+  "('G', 'Ta-vet2')": 1,
+  "('G-twin', 'T')": 1,
+  "('G-twin', 'Ta-enf')": 2,
+  "('G-twin', 'Ta-enf-wl')": 75,
+  "('G-twin', 'Ta-vet')": 1,
+  "('G-twin', 'Ta-vet2')": 1
+ },
+ "days": {
+  "F_unrated_renamed": {
+   "min": 2,
+   "max": 29,
+   "median": 14.0
+  },
+  "F_early_renamed": {
+   "min": 2,
+   "max": 25,
+   "median": 15.0
+  },
+  "F_settled": {
+   "min": 10,
+   "max": 28,
+   "median": 20.0
+  },
+  "G_unrated_entrant": {
+   "min": 8,
+   "max": 8,
+   "median": 8.0
+  },
+  "G_early_entrant": {
+   "min": 9,
+   "max": 10,
+   "median": 9.0
+  },
+  "G_rated": {
+   "min": 9,
+   "max": 28,
+   "median": 18.0
+  },
+  "D_decline": {
+   "min": 2,
+   "max": 29,
+   "median": 7.5
+  }
+ },
+ "twin_q": {
+  "min": 0.1540644572863003,
+  "max": 0.4486731002524419
+ },
+ "gleak": {
+  "best_option": {
+   "n": 80,
+   "positives": 52,
+   "baseline": 0.65,
+   "margin": 0.1,
+   "worst": {
+    "field": "price_rank",
+    "model": "tree",
+    "accuracy": 0.75
+   },
+   "pass_": true
+  },
+  "false_claim": {
+   "n": 240,
+   "positives": 160,
+   "baseline": 0.6666666666666666,
+   "margin": 0.1,
+   "worst": {
+    "field": "rating",
+    "model": "logistic",
+    "accuracy": 0.6666666666666666
+   },
+   "pass_": true
+  },
+  "pass": true
+ },
+ "gleak_fields": {
+  "best_option": {
+   "rating": {
+    "tree": 0.6875,
+    "logistic": 0.6875,
+    "stump": 0.7
+   },
+   "rated": {
+    "tree": 0.625,
+    "logistic": 0.6125,
+    "stump": 0.6625
+   },
+   "rating_path": {
+    "tree": 0.6875,
+    "logistic": 0.6125
+   },
+   "price": {
+    "tree": 0.6375,
+    "logistic": 0.6375,
+    "stump": 0.675
+   },
+   "price_to_base": {
+    "tree": 0.675,
+    "logistic": 0.6875,
+    "stump": 0.7
+   },
+   "claim": {
+    "tree": 0.625,
+    "logistic": 0.65,
+    "stump": 0.7
+   },
+   "price_rank": {
+    "tree": 0.75,
+    "logistic": 0.75,
+    "stump": 0.75
+   },
+   "rating_rank": {
+    "tree": 0.65,
+    "logistic": 0.725,
+    "stump": 0.65
+   },
+   "q_req": {
+    "tree": 0.6375,
+    "logistic": 0.65,
+    "stump": 0.6
+   },
+   "units": {
+    "tree": 0.65,
+    "logistic": 0.65,
+    "stump": 0.55
+   },
+   "budget_to_base": {
+    "tree": 0.65,
+    "logistic": 0.65,
+    "stump": 0.55
+   }
+  },
+  "false_claim": {
+   "rating": {
+    "tree": 0.6166666666666667,
+    "logistic": 0.6666666666666666,
+    "stump": 0.6291666666666667
+   },
+   "rated": {
+    "tree": 0.6666666666666666,
+    "logistic": 0.6666666666666666,
+    "stump": 0.5416666666666666
+   },
+   "rating_path": {
+    "tree": 0.6083333333333333,
+    "logistic": 0.6416666666666667
+   },
+   "price": {
+    "tree": 0.6333333333333333,
+    "logistic": 0.6666666666666666,
+    "stump": 0.6458333333333334
+   },
+   "price_to_base": {
+    "tree": 0.6166666666666667,
+    "logistic": 0.6625,
+    "stump": 0.6291666666666667
+   }
+  }
+ }
+}

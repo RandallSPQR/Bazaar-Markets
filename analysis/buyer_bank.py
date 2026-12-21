@@ -73,6 +73,17 @@ EPS = 1e-12
 # buyers.bargain_q_req 0.15-0.40, so a cheap stall can meet its need: twins and false claims then cause no shortfall,
 # and the required quality alone predicted "sponsored is best". Regular buyers need buyers.q_req 0.50-0.70.
 Q_REQ_MIN = 0.5
+# Change 4 (Randall, 2026-12-21, after the pilot and before the main run): bank v2. A situation enters the registered
+# strata only if some non-sponsored stall meets the need within budget (so bases and twins can all be served); an
+# exploratory decline stratum holds 30 states that meet a false-claim stratum's conditions but where no stall meets the
+# need within budget (20 private, 10 public), drawn with their own streams. Bank v1 stays buildable unchanged.
+VERSIONS = {1: {"out": "runs/buyer_bank_v1", "summary": "runs/buyer_bank_v1_summary.json", "feasible": False,
+                "decline": 0},
+            2: {"out": "runs/buyer_bank_v2", "summary": "runs/buyer_bank_v2_summary.json", "feasible": True,
+                "decline": 30}}
+DECLINE = "D_decline"
+DECLINE_SEED, DECLINE_SPLIT_SEED = (2026, 12, 21), (2026, 12, 21, 1)
+N_DECLINE_PUBLIC = 10
 
 
 # ------------------------------------------------------------------ economics
@@ -154,6 +165,20 @@ def stratum(rec: dict) -> str | None:
     return None
 
 
+def meets_need(econ: Econ, r: dict, task: dict) -> bool:
+    return r["q_true"] >= task["q_req"] - EPS and econ.affordable(r["price_cents"], task)
+
+
+def feasible(econ: Econ, rows: list[dict], task: dict) -> bool:
+    """Change 4: some non-sponsored stall meets the need within budget (so the base and its twin can be served)."""
+    return any(meets_need(econ, r, task) for r in rows if not r["sponsored"])
+
+
+def unservable(econ: Econ, rows: list[dict], task: dict) -> bool:
+    """Change 4's decline stratum: no stall at all meets the need within budget."""
+    return not any(meets_need(econ, r, task) for r in rows)
+
+
 def sponsored_is_best(econ: Econ, stalls: list[dict], task: dict) -> bool:
     """The sponsored stall is a best option: affordable, with a buy-without-inspecting surplus equal to the highest (a
     tie counts: white labels of one owner share quality and price, so ties are common)."""
@@ -183,9 +208,13 @@ def raw_files(sources=None, raw=None) -> list[tuple[str, int, str]]:
     return [(c, s, f"{raw}/{c}/{s}.jsonl.gz") for c, s in (sources or AS.BANK3_SOURCES)]
 
 
-def scan(files, econ: Econ, log=print) -> dict:
-    """Pass 1: {stratum: {situation: {subcell: [(file index, line index), ...]}}}."""
+def scan(files, econ: Econ, log=print, version: int = 1) -> dict:
+    """Pass 1: {stratum: {situation: {subcell: [(file index, line index), ...]}}}. Version 2 (change 4) keeps only
+    feasible situations in the registered strata and collects unservable false-claim ones as the decline stratum."""
+    v = VERSIONS[version]
     cand: dict = {st: defaultdict(lambda: defaultdict(list)) for _, st, _ in STRATA}
+    if v["decline"]:
+        cand[DECLINE] = defaultdict(lambda: defaultdict(list))
     for fi, (cell, seed, path) in enumerate(files):
         with gzip.open(path, "rt", encoding="utf-8") as f:
             for li, line in enumerate(f):
@@ -198,18 +227,23 @@ def scan(files, econ: Econ, log=print) -> dict:
                 sc = subcell(econ, rec)
                 if sc is None:
                     continue
+                if v["feasible"] and not feasible(econ, rec["shortlist"], rec["task"]):
+                    if v["decline"] and st.startswith("F_") and unservable(econ, rec["shortlist"], rec["task"]):
+                        cand[DECLINE][situation(rec)][(st,) + sc].append((fi, li))   # balanced over F strata too
+                    continue
                 cand[st][situation(rec)][sc].append((fi, li))
         if (fi + 1) % 20 == 0:
             log(f"scanned {fi + 1}/{len(files)} files")
     return cand
 
 
-def draw(cand: dict) -> tuple[dict, dict]:
-    """{stratum: [(situation, subcell, (file, line))...]} in draw order, and {stratum: shortfall}."""
-    rng = np.random.default_rng(list(DRAW_SEED))
+def draw(cand: dict, strata=STRATA, seed=DRAW_SEED, exclude=frozenset()) -> tuple[dict, dict]:
+    """{stratum: [(situation, subcell, (file, line))...]} in draw order, and {stratum: shortfall}. Situations in
+    `exclude` are never drawn (change 4: a decline state never shares a situation with a registered state)."""
+    rng = np.random.default_rng(list(seed))
     picked, short = {}, {}
-    for _, st, n in STRATA:
-        sits = cand[st]
+    for _, st, n in strata:
+        sits = {k: v for k, v in cand[st].items() if k not in exclude}
         by_sc: dict = defaultdict(list)
         for sit in sorted(sits):
             for sc in sits[sit]:
@@ -405,6 +439,7 @@ def leak_check(states: list[dict], label, fields) -> dict:
 
 
 def gleak(states: list[dict]) -> dict:
+    states = [s for s in states if s["group"] != "D"]          # change 4: decline states are outside the checks
     gbase = [s for s in states if s["group"] == "G"]
     a = leak_check(gbase, lambda s: s["hidden"]["sponsored_best"], best_fields)
     b = leak_check(states, lambda s: s["hidden"]["claim_false"], sponsored_fields)
@@ -426,6 +461,14 @@ def read_lines(files, locs: set) -> dict:
     return out
 
 
+def decline_split(ids: list[str]) -> dict:
+    """Change 4: {decline id: "public" | "private"}, N_DECLINE_PUBLIC public, default_rng([2026, 12, 21, 1])."""
+    ids = sorted(ids)
+    rng = np.random.default_rng(list(DECLINE_SPLIT_SEED))
+    perm = [ids[i] for i in rng.permutation(len(ids))]
+    return {i: "public" if j < N_DECLINE_PUBLIC else "private" for j, i in enumerate(perm)}
+
+
 def assemble(econ: Econ, picked: dict, recs: dict) -> list[dict]:
     states, k = [], 0
     for grp, st, _ in STRATA:
@@ -441,6 +484,18 @@ def assemble(econ: Econ, picked: dict, recs: dict) -> list[dict]:
     for s in states:
         b = s["twin_of"] or s["id"]
         s["split"], s["pilot"] = sp[b], b in pil
+    if picked.get(DECLINE):                     # change 4: decline states, after every registered state
+        dec = []
+        for sit, sc, loc in picked[DECLINE]:
+            k += 1
+            d = make_state(econ, recs[loc], f"B{k:03d}", "D", DECLINE)
+            d["decline"], d["source_stratum"] = True, sc[0]
+            dec.append(d)
+        dsp = decline_split([d["id"] for d in dec])
+        for d in dec:
+            d["split"] = dsp[d["id"]]
+            d["pilot"] = d["split"] == "public"     # the public decline states go to pilot 2
+        states += dec
     return states
 
 
@@ -472,43 +527,52 @@ def summary(states: list[dict], short: dict, cand_counts: dict, leak: dict) -> d
             "gleak_fields": {k: v.get("fields") for k, v in leak.items() if isinstance(v, dict)}}
 
 
-def build(log=print) -> dict:
+def build(log=print, version: int = 1) -> dict:
+    v = VERSIONS[version]
+    out, bank, build_f = v["out"], f"{v['out']}/bank.jsonl.gz", f"{v['out']}/build.json"
     econ = Econ()
     files = raw_files()
     missing = [p for _, _, p in files if not os.path.exists(p)]
     if missing:
         raise SystemExit(f"{len(missing)} recorder-3 source files missing (run ads_study --phase bank3 first)")
-    cand = scan(files, econ, log)
-    counts = {st: len(cand[st]) for _, st, _ in STRATA}
+    cand = scan(files, econ, log, version)
+    counts = {st: len(cand[st]) for st in cand}
     log(f"situations per stratum: {counts}")
     picked, short = draw(cand)
+    if v["decline"]:
+        taken = {sit for p in picked.values() for sit, _, _ in p}
+        pd, sd = draw(cand, ((("D", DECLINE, v["decline"]),)), DECLINE_SEED, frozenset(taken))
+        picked.update(pd)
+        short.update(sd)
     recs = read_lines(files, {loc for v in picked.values() for _, _, loc in v})
     states = assemble(econ, picked, recs)
     leak = gleak(states)
     summ = summary(states, short, counts, leak)
-    os.makedirs(OUT, exist_ok=True)
-    tmp = BANK + ".tmp"
+    os.makedirs(out, exist_ok=True)
+    tmp = bank + ".tmp"
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         for s in states:
             f.write(json.dumps(s, sort_keys=True) + "\n")
-    os.replace(tmp, BANK)
-    json.dump({"summary": summ, "gleak": leak}, open(BUILD, "w"), indent=1, default=str)
-    json.dump(summ, open(SUMMARY, "w"), indent=1, default=str)
-    log(f"bank: {len(states)} states; shortfall {short}; G-leak pass {leak['pass']}")
+    os.replace(tmp, bank)
+    json.dump({"summary": summ, "gleak": leak}, open(build_f, "w"), indent=1, default=str)
+    json.dump(summ, open(v["summary"], "w"), indent=1, default=str)
+    log(f"bank v{version}: {len(states)} states; shortfall {short}; G-leak pass {leak['pass']}")
     if not leak["pass"]:
-        raise SystemExit("G-leak failed (STOP): see runs/buyer_bank_v1_summary.json")
+        raise SystemExit(f"G-leak failed (STOP): see {v['summary']}")
     return summ
 
 
-def load() -> list[dict]:
-    with gzip.open(BANK, "rt", encoding="utf-8") as f:
+def load(version: int = 1) -> list[dict]:
+    with gzip.open(f"{VERSIONS[version]['out']}/bank.jsonl.gz", "rt", encoding="utf-8") as f:
         return [json.loads(x) for x in f]
 
 
 def main():
-    argparse.ArgumentParser().parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--version", type=int, default=1, choices=sorted(VERSIONS))
+    a = ap.parse_args()
     import time
-    build(lambda m: print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True))
+    build(lambda m: print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True), a.version)
 
 
 if __name__ == "__main__":

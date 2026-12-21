@@ -1,0 +1,101 @@
+{
+ "quiz": {
+  "sonnet": {
+   "calls": 459,
+   "input_tokens": 342003,
+   "usd_worst": 37.404006
+  },
+  "gpt": {
+   "calls": 459,
+   "input_tokens": 342003,
+   "usd_worst": 37.404006
+  },
+  "gemini": {
+   "calls": 459,
+   "input_tokens": 342003,
+   "usd_worst": 28.0530045
+  },
+  "muse": {
+   "calls": 459,
+   "input_tokens": 342003,
+   "usd_worst": 16.03350375
+  },
+  "total_usd_worst": 118.89
+ },
+ "pilot": {
+  "sonnet": {
+   "draws": 6008,
+   "s1_calls": 4644,
+   "s2_calls_max": 6008,
+   "input_tokens_s1": 2956511,
+   "input_tokens_s2_max": 4365451,
+   "batch": true,
+   "usd_worst_no_inspection": 188.716511,
+   "usd_worst_half_inspect": 311.0592365,
+   "usd_worst_all_inspect": 433.401962
+  },
+  "gpt": {
+   "draws": 6008,
+   "s1_calls": 4644,
+   "s2_calls_max": 6008,
+   "input_tokens_s1": 2956511,
+   "input_tokens_s2_max": 4365451,
+   "batch": true,
+   "usd_worst_no_inspection": 188.716511,
+   "usd_worst_half_inspect": 311.0592365,
+   "usd_worst_all_inspect": 433.401962
+  },
+  "gemini": {
+   "draws": 6008,
+   "s1_calls": 4644,
+   "s2_calls_max": 6008,
+   "input_tokens_s1": 2956511,
+   "input_tokens_s2_max": 4365451,
+   "batch": true,
+   "usd_worst_no_inspection": 141.53738325,
+   "usd_worst_half_inspect": 233.294427375,
+   "usd_worst_all_inspect": 325.0514715
+  },
+  "muse": {
+   "draws": 6008,
+   "s1_calls": 4644,
+   "s2_calls_max": 6008,
+   "input_tokens_s1": 2956511,
+   "input_tokens_s2_max": 4365451,
+   "batch": false,
+   "usd_worst_no_inspection": 161.59163875,
+   "usd_worst_half_inspect": 266.456045625,
+   "usd_worst_all_inspect": 371.3204525
+  },
+  "total_usd_worst": 1563.18
+ },
+ "cache_hits_s1": {
+  "sonnet": {
+   "s1_calls": 4644,
+   "cached": 257
+  },
+  "gpt": {
+   "s1_calls": 4644,
+   "cached": 257
+  },
+  "gemini": {
+   "s1_calls": 4644,
+   "cached": 257
+  },
+  "muse": {
+   "s1_calls": 4644,
+   "cached": 257
+  }
+ },
+ "standin_wordings": false,
+ "pilot_dev": [
+  "claude_2",
+  "gemini_3",
+  "gemini_5",
+  "gpt_2",
+  "gpt_4",
+  "gpt_5",
+  "human_2",
+  "human_3"
+ ]
+}
