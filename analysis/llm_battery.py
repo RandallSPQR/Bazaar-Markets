@@ -834,6 +834,20 @@ def trace_coverage_md(cov: dict) -> str:
     return "\n".join(rows)
 
 
+def is_refusal(resp: dict | None) -> bool:
+    """A reply the provider blocked (Anthropic stop_reason "refusal"), from a stored response record."""
+    raw = (resp or {}).get("raw")
+    return isinstance(raw, dict) and raw.get("stop_reason") == "refusal"
+
+
+def _key_extra(d: dict, fresh: int) -> dict:
+    """The cache key's extra fields; a fresh resend after a refusal (buyer change 3) gets its own key."""
+    e = {"repeat": d["repeat"], "kind": d["kind"]}
+    if fresh:
+        e["fresh"] = fresh
+    return e
+
+
 def _retry_turn(msgs: list[dict], raw: str, error: str) -> list[dict]:
     return msgs + [{"role": "assistant", "content": raw or ""},
                    {"role": "user", "content": RETRY_TEXT.format(error=error)}]
@@ -910,7 +924,8 @@ class _LockedStore:
 
 
 def run_live(draws: list[dict], spec: dict, adapter, tracker, render, check, log=print, *, store: ResponseStore,
-             gate: dict | None = None, workers: int = 1, adapter_factory=None) -> list[dict]:
+             gate: dict | None = None, workers: int = 1, adapter_factory=None,
+             fresh_on_refusal: bool = False) -> list[dict]:
     """Live calls. check(raw, draw, rendered) -> error or None. Each reply is stored on receipt (D7.3). With workers > 1
     (Randall 2026-12-20) draws run on that many threads, each with its own adapter from adapter_factory; spend goes
     through ReservingTracker, so calls in flight count against the caps. Records come back in draw order."""
@@ -924,23 +939,23 @@ def run_live(draws: list[dict], spec: dict, adapter, tracker, render, check, log
         def one(d):
             if not hasattr(local, "ad"):
                 local.ad = adapter_factory()
-            return _live_draws([d], spec, local.ad, rt, render, check, ls)[0]
+            return _live_draws([d], spec, local.ad, rt, render, check, ls, fresh_on_refusal)[0]
 
         with ThreadPoolExecutor(max_workers=workers) as ex:
             out = list(ex.map(one, draws))
         return out
-    return _live_draws(draws, spec, adapter, tracker, render, check, store)
+    return _live_draws(draws, spec, adapter, tracker, render, check, store, fresh_on_refusal)
 
 
-def _live_draws(draws, spec, adapter, tracker, render, check, store) -> list[dict]:
+def _live_draws(draws, spec, adapter, tracker, render, check, store, fresh_on_refusal=False) -> list[dict]:
     ag = LiveAgent(spec, adapter, store)
     out = []
     for d in draws:
         r = render(d)
-        msgs, rec = list(r["messages"]), {"key": d["key"], "attempts": []}
+        msgs, rec, fresh = list(r["messages"]), {"key": d["key"], "attempts": []}, 0
         for a in range(MAX_RETRIES + 1):
             adapter.last = None
-            extra = {"repeat": d["repeat"], "kind": d["kind"]}
+            extra = _key_extra(d, fresh)
             ag.ctx = {"draw": d["key"], "extra": extra}
             raw = tracker.call(ag, r["system"], msgs, "", key_extra=extra)
             err = check(raw, d, r)
@@ -953,6 +968,10 @@ def _live_draws(draws, spec, adapter, tracker, render, check, store) -> list[dic
                                     "cache_hit": full is None})
             if err is None:
                 break
+            if fresh_on_refusal and is_refusal(rec["attempts"][-1]["response"]):
+                fresh += 1                       # buyer change 3: the same request again, nothing sent back
+                rec["attempts"][-1]["refusal_resent_fresh"] = True
+                continue
             msgs = _retry_turn(msgs, raw, err)
         rec["raw"], rec["valid"] = rec["attempts"][-1]["raw"], rec["attempts"][-1]["error"] is None
         out.append(rec)
@@ -961,7 +980,7 @@ def _live_draws(draws, spec, adapter, tracker, render, check, store) -> list[dic
 
 def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, state_path: str,
               poll_secs: float = 60.0, max_per_batch: int = 5000, log=print, sleep=time.sleep, *,
-              store: ResponseStore, gate: dict | None = None) -> list[dict]:
+              store: ResponseStore, gate: dict | None = None, fresh_on_refusal: bool = False) -> list[dict]:
     """Batch calls (pilot, main). Each round sends every draw without a valid reply yet (cache hits are free);
     up to 1 + MAX_RETRIES rounds. Submitted batch ids are appended to state_path before polling, so a restart
     collects them instead of paying again. A batch's replies are all stored (D7.3) as soon as its results are read,
@@ -971,6 +990,7 @@ def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, st
     R = {d["key"]: render(d) for d in draws}
     conv = {d["key"]: list(R[d["key"]]["messages"]) for d in draws}
     recs = {d["key"]: {"key": d["key"], "attempts": []} for d in draws}
+    fresh = {d["key"]: 0 for d in draws}      # buyer change 3: resends after a refusal, each with its own key
     pending = [d for d in draws]
     submitted = {}
     if os.path.exists(state_path):
@@ -984,7 +1004,7 @@ def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, st
         todo, keys = [], {}
         for d in pending:
             k = BUDGET.request_key(spec["provider"], spec["model_id"], sampling, R[d["key"]]["system"], conv[d["key"]],
-                                   {"repeat": d["repeat"], "kind": d["kind"]})
+                                   _key_extra(d, fresh[d["key"]]))
             keys[d["key"]] = k
             raw = tracker.cached(k)
             if raw is None:
@@ -1049,7 +1069,11 @@ def run_batch(draws: list[dict], spec: dict, adapter, tracker, render, check, st
             recs[d["key"]]["attempts"].append({"raw": raw, "error": err, "response": resp,
                                                "cache_hit": resp is None or bool(resp.get("from_store"))})
             if err is not None and raw is not None:
-                conv[d["key"]] = _retry_turn(conv[d["key"]], raw, err)
+                if fresh_on_refusal and is_refusal(resp):
+                    fresh[d["key"]] += 1
+                    recs[d["key"]]["attempts"][-1]["refusal_resent_fresh"] = True
+                else:
+                    conv[d["key"]] = _retry_turn(conv[d["key"]], raw, err)
                 nxt.append(d)
         pending = nxt
     for r in recs.values():

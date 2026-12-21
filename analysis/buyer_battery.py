@@ -314,6 +314,9 @@ def render_s1(s: dict, w: dict, cell: str, instr: str, repeat: int) -> dict:
 
 S2_HISTORY = "action"        # change 3 (2026-12-20): step 2 carries only the step-1 action; "reply" = the pilot's
 S2_HISTORY_BY_PHASE = {"pilot": "reply"}     # the pilot stays as registered and rebuilds byte for byte
+# change 3 (Randall 2026-12-21): a refused reply is resent as the same request with its own cache key, instead of a
+# format retry that sends the refused text back; the pilot keeps its format retries
+FRESH_ON_REFUSAL_BY_PHASE = {"pilot": False, "quiz": False}
 
 
 def s2_action(label: str) -> str:
@@ -600,26 +603,26 @@ def budget_cfg() -> BudgetCfg:
 LIVE_WORKERS = {"meta": 8}   # Randall 2026-12-20: live providers may send this many calls at once (execution only)
 
 
-def _run(calls, m, ad, tracker, render, check, state_path, log, sleep, store, gate, ad_factory=None):
+def _run(calls, m, ad, tracker, render, check, state_path, log, sleep, store, gate, ad_factory=None, fresh=False):
     if m["provider"] in LB.NO_BATCH:
         if m["provider"] not in LB.LIVE_APPROVED:
             raise SystemExit(f"{m['name']}: no batch API and not approved to run live")
         w = LIVE_WORKERS.get(m["provider"], 1) if ad_factory is not None else 1
         return LB.run_live(calls, m, ad, tracker, render, check, log, store=store, gate=gate, workers=w,
-                           adapter_factory=ad_factory)
+                           adapter_factory=ad_factory, fresh_on_refusal=fresh)
     return LB.run_batch(calls, m, ad, tracker, render, check, state_path, log=log, sleep=sleep, store=store,
-                        gate=gate)
+                        gate=gate, fresh_on_refusal=fresh)
 
 
 def run_pilot_model(m, ad, draws, S, W, tracker, store, gate, log=print, sleep=time.sleep,
                     state_path: str = f"{PRIVATE}/pilot_batches.jsonl", s2_history: str = "reply",
-                    ad_factory=None) -> list[dict]:
+                    ad_factory=None, fresh_on_refusal: bool = False) -> list[dict]:
     """Step 1 for every distinct step-1 call, then step 2 for every draw whose valid step-1 reply inspects; then each
     draw's outcome. Returns one record per draw."""
     calls = s1_calls(draws)
     R1 = {c["key"]: render_s1(S[c["state"]], W[c["pid"]], c["cell"], c["instr"], c["repeat"]) for c in calls}
     recs1 = {r["key"]: r for r in _run(calls, m, ad, tracker, lambda c: R1[c["key"]], check_s1, state_path, log,
-                                       sleep, store, gate, ad_factory)}
+                                       sleep, store, gate, ad_factory, fresh_on_refusal)}
     s2c, R2, need = [], {}, {}
     for d in draws:
         r1 = recs1[d["s1_key"]]
@@ -641,7 +644,7 @@ def run_pilot_model(m, ad, draws, S, W, tracker, store, gate, log=print, sleep=t
     if s2c:
         log(f"{m['name']}: {len(s2c)} step-2 calls")
         recs2 = {r["key"]: r for r in _run(s2c, m, ad, tracker, lambda c: R2[c["key"]], check_s2, state_path, log,
-                                           sleep, store, gate, ad_factory)}
+                                           sleep, store, gate, ad_factory, fresh_on_refusal)}
     out = []
     for d in draws:
         r1, s = recs1[d["s1_key"]], S[d["state"]]
@@ -716,7 +719,8 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
         else:
             fac = None if (adapters or {}).get(m["name"]) else (lambda p=m["provider"]: LP.adapter(p))
             recs = run_pilot_model(m, ad, ds, S, W, tracker, store, gate, log, sleep,
-                                   s2_history=S2_HISTORY_BY_PHASE.get(phase, S2_HISTORY), ad_factory=fac)
+                                   s2_history=S2_HISTORY_BY_PHASE.get(phase, S2_HISTORY), ad_factory=fac,
+                                   fresh_on_refusal=FRESH_ON_REFUSAL_BY_PHASE.get(phase, True))
         with open(out_path, "a", encoding="utf-8") as f:
             for r in recs:
                 f.write(json.dumps(r) + "\n")

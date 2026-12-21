@@ -1,4 +1,4 @@
-# Transparent change 3 to the buyer study (https://osf.io/hjxcp), 2026-12-20
+# Transparent change 3 to the buyer study (https://osf.io/hjxcp), 2026-12-20 and 2026-12-21
 
 **When decided:** 2026-12-20, after the pilot (public split) and before any main-run call or any use of the private split.
 
@@ -17,6 +17,8 @@
 
 The old history accounted for the concentrated blocking. A background rate of about 7% of first attempts remains under either history; we expect roughly 2–3% of Sonnet's step-2 calls to stay invalid in the main run, against 9.2% in the pilot. Of the 155 matched accepted calls answered both times, 19 chose a different stall; this includes ordinary re-sampling.
 
+**Refused replies resent fresh** (decided 2026-12-21, after the check). The remaining blocking above happens on first attempts under either history, and a format retry then sent the blocked partial reply back as the model's earlier turn, which can be blocked again. In the main run a blocked reply is resent as the same request instead, within the same limit of three attempts; other invalid replies keep the registered format retry. The pilot is analysed with its registered retries.
+
 **Execution (no design change).** The one provider without a batch API (Meta, Muse Spark) may send up to 8 calls at once. Prompts, keys and scoring are unchanged, and every call's worst-case cost is reserved against the run and day spending caps before it is sent.
 
-**Record.** Plan with change 3: `runs/plan_buyers_2026-12-10.md` (section "Deviations", change 3). Code: `analysis/buyer_battery.py` (`render_s2`, `S2_HISTORY`, `LIVE_WORKERS`), `analysis/llm_battery.py` (`run_live`, `ReservingTracker`), with tests in `tests/test_buyer_change3.py`. Check: `analysis/buyer_change3_check.py`; public summary `runs/buyer_battery_v1/change3_check.json` (counts only).
+**Record.** Plan with change 3: `runs/plan_buyers_2026-12-10.md` (section "Deviations", change 3). Code: `analysis/buyer_battery.py` (`render_s2`, `S2_HISTORY`, `LIVE_WORKERS`, `FRESH_ON_REFUSAL_BY_PHASE`), `analysis/llm_battery.py` (`run_live`, `run_batch`, `ReservingTracker`, `is_refusal`), with tests in `tests/test_buyer_change3.py`. Check: `analysis/buyer_change3_check.py`; public summary `runs/buyer_battery_v1/change3_check.json` (counts only).

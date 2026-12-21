@@ -94,7 +94,7 @@ class Prose:
 
 def _batch_runner(monkeypatch, ad):
     def run_batch(draws, spec, adapter, tracker, render, check, state_path, log=print, sleep=None, store=None,
-                  gate=None):
+                  gate=None, **kw):
         rs = {d["key"]: render(d) for d in draws}
         got = ad.run_batch(spec, [(k, r["system"], r["messages"]) for k, r in rs.items()])
         for k, (raw, u) in got.items():
@@ -153,7 +153,10 @@ def _render(d):
 
 
 def _check(raw, d, r):
-    return None if json.loads(raw)["n"] == str(d["i"]) else "wrong"
+    try:
+        return None if json.loads(raw)["n"] == str(d["i"]) else "wrong"
+    except (ValueError, TypeError, KeyError):
+        return "no JSON object found"
 
 
 def test_parallel_live_matches_serial(tmp_path):
@@ -212,7 +215,7 @@ def test_calls_in_flight_count_against_the_run_cap(tmp_path):
 def test_buyer_live_workers_only_with_a_factory(monkeypatch):
     seen = {}
 
-    def fake(calls, m, ad, tracker, render, check, log, *, store, gate, workers=1, adapter_factory=None):
+    def fake(calls, m, ad, tracker, render, check, log, *, store, gate, workers=1, adapter_factory=None, **kw):
         seen.update(workers=workers, fac=adapter_factory)
         return []
     monkeypatch.setattr(LB, "run_live", fake)
@@ -220,3 +223,97 @@ def test_buyer_live_workers_only_with_a_factory(monkeypatch):
     assert seen["workers"] == BY.LIVE_WORKERS["meta"] == 8 and seen["fac"] is Live
     BY._run([], LSPEC, Live(), None, None, None, "", print, None, None, None)
     assert seen["workers"] == 1
+
+
+# ------------------------------------------------------------------ refusals resent fresh (change 3, 2026-12-21)
+
+REFUSED = {"text": "Budget left: $40. Two units: A cos", "usage": {"input_tokens": 10, "output_tokens": 0},
+           "trace": {"kind": "none", "text": None},
+           "raw": {"stop_reason": "refusal", "stop_details": {"category": "reasoning_extraction"}}}
+
+
+class RefuseOnce:
+    """A live adapter that refuses its first request and answers the rest; records every conversation sent."""
+
+    def __init__(self):
+        self.sent, self.last = [], None
+
+    def sampling_record(self, spec):
+        return {"max_tokens": spec["max_tokens"]}
+
+    def send(self, spec, system, messages):
+        self.sent.append(messages)
+        if len(self.sent) == 1:
+            self.last = REFUSED
+            return REFUSED["text"], REFUSED["usage"]
+        full = {"text": json.dumps({"n": messages[0]["content"]}), "usage": {"input_tokens": 10, "output_tokens": 5},
+                "trace": {"kind": "none", "text": None}, "raw": {"stop_reason": "end_turn"}}
+        self.last = full
+        return full["text"], full["usage"]
+
+
+@pytest.mark.parametrize("fresh", [True, False])
+def test_live_refusal_is_resent_fresh(tmp_path, fresh):
+    ad = RefuseOnce()
+    tr = BUDGET.SpendTracker(_budget(tmp_path), allow_spend=True)
+    out = LB.run_live(_draws(1), LSPEC, ad, tr, _render, _check, store=LB.ResponseStore(str(tmp_path / "s.jsonl")),
+                      gate={"pass": True}, fresh_on_refusal=fresh)[0]
+    assert out["valid"] and len(ad.sent) == 2 and tr.calls == 2
+    if fresh:
+        assert ad.sent[1] == ad.sent[0] and out["attempts"][0]["refusal_resent_fresh"]   # nothing sent back
+    else:
+        assert ad.sent[1][1] == {"role": "assistant", "content": REFUSED["text"]}       # the old format retry
+        assert "refusal_resent_fresh" not in out["attempts"][0]
+
+
+class BatchRefuseOnce:
+    """A batch adapter: in round 0 every request is refused; later rounds answer."""
+
+    def __init__(self):
+        self.rounds, self.n = [], 0
+
+    def sampling_record(self, spec):
+        return {"max_tokens": spec["max_tokens"]}
+
+    def batch_submit(self, spec, items):
+        self.rounds.append(items)
+        return f"b{len(self.rounds)}"
+
+    def batch_status(self, bid):
+        return "done"
+
+    def batch_results(self, bid):
+        items = self.rounds[int(bid[1:]) - 1]
+        if bid == "b1":
+            return {cid: REFUSED for cid, _, _ in items}
+        return {cid: {"text": json.dumps({"n": m[0]["content"]}), "usage": {"input_tokens": 10, "output_tokens": 5},
+                      "trace": {"kind": "none", "text": None}, "raw": {"stop_reason": "end_turn"}}
+                for cid, _, m in items}
+
+
+def test_batch_refusal_is_resent_fresh_with_its_own_key(tmp_path):
+    ad = BatchRefuseOnce()
+    tr = BUDGET.SpendTracker(_budget(tmp_path), allow_spend=True)
+    out = LB.run_batch(_draws(3), LSPEC, ad, tr, _render, _check, str(tmp_path / "b.jsonl"), log=lambda *_: 0,
+                       sleep=lambda *_: 0, store=LB.ResponseStore(str(tmp_path / "s.jsonl")), gate={"pass": True},
+                       fresh_on_refusal=True)
+    assert all(r["valid"] for r in out) and len(ad.rounds) == 2
+    assert [m for _, _, m in ad.rounds[1]] == [m for _, _, m in ad.rounds[0]]          # the same requests again
+    assert all(r["attempts"][0]["refusal_resent_fresh"] and not r["attempts"][1]["cache_hit"] for r in out)
+
+
+def test_fresh_resend_only_outside_the_pilot(trio, tmp_path, monkeypatch):
+    assert BY.FRESH_ON_REFUSAL_BY_PHASE == {"pilot": False, "quiz": False}
+    seen = []
+
+    def fake(calls, m, ad, tracker, render, check, state_path, log=print, sleep=None, store=None, gate=None,
+             fresh_on_refusal=False, **kw):
+        seen.append(fresh_on_refusal)
+        return [{"key": c["key"], "raw": None, "valid": False, "attempts": []} for c in calls]
+    monkeypatch.setattr(LB, "run_batch", fake)
+    g = trio[0]
+    d = [BY.draw("A", g["id"], g["id"], "w1", "A0", "I1", 0)]
+    for flag in (False, True):
+        BY.run_pilot_model(SPEC, None, d, {g["id"]: g}, {"w1": W}, None, None, None, log=lambda *_: 0,
+                           fresh_on_refusal=flag)
+    assert seen == [False, True]
