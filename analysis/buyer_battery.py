@@ -130,9 +130,15 @@ AD_WORDS = (_W(r"ads?"), _W(r"adverts?"), _W(r"advertis(?:e|es|ed|er|ers|ing|eme
 BANNED = LB.LOADED + AD_WORDS
 
 
-def require_registered() -> None:
+def require_registered(phase: str | None = None) -> None:
     if not BUYER_REGISTERED:
         raise SystemExit("no buyer paid call before the registration (BUYER_REGISTERED is unset)")
+    if phase in NEEDS_CHANGES_3_4 and "changes_3_4" not in BUYER_REGISTERED:
+        raise SystemExit(f"{phase}: no paid call before the changes 3 and 4 note is filed on OSF "
+                         "(BUYER_REGISTERED['changes_3_4'] is unset)")
+
+
+NEEDS_CHANGES_3_4 = ("quiz2", "pilot2")        # change 4: these run only after Randall files the note
 
 
 # ------------------------------------------------------------------ wordings
@@ -456,6 +462,11 @@ def pilot_states(states: list[dict]) -> list[dict]:
     return sorted((s for s in states if s["pilot"]), key=lambda s: s["id"])
 
 
+def decline_pilot_states(states: list[dict]) -> list[dict]:
+    """Change 4 (Randall 2026-12-21): pilot 2 is the 10 public decline states only."""
+    return [s for s in pilot_states(states) if s.get("decline")]
+
+
 def pair_cells(states: list[dict], dev: list[str]) -> list[tuple]:
     bases = sorted(s["id"] for s in states if s["twin_of"] is None)
     return [(b, pid, c, i) for b in bases for pid in sorted(dev) for c, i in CONDITIONS]
@@ -777,7 +788,7 @@ def pilot_dev(man: dict, qr: dict) -> list[str]:
 
 def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adapters: dict | None = None,
               log=print, sleep=time.sleep, states: list[dict] | None = None) -> dict:
-    require_registered()
+    require_registered(phase)
     man = manifest()
     gate = LB.require_store_gate()
     models = [m for m in load_models() if not only or m["name"] in only]
@@ -803,7 +814,7 @@ def run_phase(phase: str, allow_spend: bool, only: list[str] | None = None, adap
             raise SystemExit("q7 has not been scored (no pilot 2 before quiz2)")
         q2 = json.load(open(QUIZ2_REPORT))
         dev = pilot_dev(man, qr)
-        draws = design(pilot_states(states), models, dev, "pilot2", [w for w in dev if w in q2["passed"]])
+        draws = design(decline_pilot_states(states), models, dev, "pilot2", [w for w in dev if w in q2["passed"]])
         summary["dev"], summary["decline_dev"] = dev, [w for w in dev if w in q2["passed"]]
     else:
         qr = json.load(open(QUIZ_REPORT)) if os.path.exists(QUIZ_REPORT) else None
@@ -902,7 +913,7 @@ def cached_s1(states: list[dict], models: list[dict], W: dict, dev: list[str]) -
     S = {s["id"]: s for s in states}
     out = {}
     for m in models:
-        c1 = s1_calls(design(pilot_states(states), [m], dev, "pilot2"))
+        c1 = s1_calls(design(decline_pilot_states(states), [m], dev, "pilot2"))
         samp = LP.adapter(m["provider"]).sampling_record(m)       # what the cache key holds (no call is made)
         n = 0
         for c in c1:
@@ -970,7 +981,8 @@ def main():
         if a.change4:          # change 4: q7 on 3 public decline states; pilot 2 on bank v2 (every dev wording on decline
             states = BB.load(2)        # states, the most q7 can allow)
             res = dry_run_cost(states, models, W, dev, wids, budget_cfg().prices,
-                               quiz2_design(states, models, wids), design(pilot_states(states), models, dev, "pilot2"))
+                               quiz2_design(states, models, wids),
+                               design(decline_pilot_states(states), models, dev, "pilot2"))
             res["cache_hits_s1"] = cached_s1(states, models, W, dev)
             path = f"{OUT}/dry_run_cost_change4.json"
         else:

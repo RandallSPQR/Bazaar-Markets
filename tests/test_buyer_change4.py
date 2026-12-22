@@ -163,3 +163,12 @@ def test_phases_use_bank_v2():
     assert BY.S2_HISTORY_BY_PHASE.get("pilot2", BY.S2_HISTORY) == "action"
     assert BY.FRESH_ON_REFUSAL_BY_PHASE.get("pilot2", True)
     assert BB.VERSIONS[1]["out"] == "runs/buyer_bank_v1" and not BB.VERSIONS[1]["feasible"]
+
+
+def test_pilot2_is_decline_states_only_and_gated(dstate, fstate, monkeypatch):
+    assert BY.decline_pilot_states([dstate, fstate]) == [dstate]
+    monkeypatch.setattr(BY, "BUYER_REGISTERED", {k: v for k, v in BY.BUYER_REGISTERED.items() if k != "changes_3_4"})
+    for ph in ("quiz2", "pilot2"):
+        with pytest.raises(SystemExit, match="changes 3 and 4"):
+            BY.require_registered(ph)
+    BY.require_registered("pilot")                                    # the first pilot's gate is unchanged
